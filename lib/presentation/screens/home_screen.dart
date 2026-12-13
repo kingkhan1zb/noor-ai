@@ -285,6 +285,13 @@ class _GreetingHero extends StatelessWidget {
         : hour < 17
             ? 'A calm afternoon with the Qur’an.'
             : 'A peaceful evening with the Qur’an.';
+    // The hero sky changes with the time of day, so the text colours are
+    // derived from the sky itself instead of the app theme: always AA+.
+    final sky = NoorSky.forContext(context);
+    final skyLuminance = sky.colors.first.computeLuminance();
+    final onSky = skyLuminance < 0.45 ? NoorColors.moonText : NoorColors.ink;
+    final onSkyMuted = onSky.withValues(alpha: 0.82);
+    final nameColor = skyLuminance < 0.45 ? NoorColors.moonText : NoorColors.emeraldDeep;
     return ClipRRect(
       borderRadius: BorderRadius.circular(NoorRadii.large),
       child: Stack(
@@ -314,8 +321,9 @@ class _GreetingHero extends StatelessWidget {
                             Text(
                               'Assalamu alaikum,',
                               style: theme.textTheme.bodyMedium?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                                fontWeight: FontWeight.w600,
+                                color: onSkyMuted,
+                                fontWeight: FontWeight.w700,
+                                height: 1.3,
                               ),
                             ),
                             Text(
@@ -325,14 +333,15 @@ class _GreetingHero extends StatelessWidget {
                               style: theme.textTheme.headlineMedium?.copyWith(
                                 fontFamily: NoorFonts.heading,
                                 fontWeight: FontWeight.w700,
-                                color: noor.isDark ? NoorColors.moonText : NoorColors.emeraldDeep,
+                                color: nameColor,
                               ),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               timeLine,
                               style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
+                                color: onSkyMuted,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ],
