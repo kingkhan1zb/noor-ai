@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/theme/app_theme.dart';
+import '../../core/theme/noor_icons.dart';
 import '../../state/media_controller.dart';
 
 class AvatarButton extends StatelessWidget {
@@ -10,18 +12,43 @@ class AvatarButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final media = context.watch<MediaController>();
     final theme = Theme.of(context);
+    final noor = NoorTheme.of(context);
     final url = media.avatarUrl;
 
     return IconButton(
       tooltip: 'Profile photo',
       onPressed: () => _openSheet(context),
-      icon: CircleAvatar(
-        radius: 16,
-        backgroundColor: theme.colorScheme.primary.withValues(alpha: .14),
-        backgroundImage: url == null ? null : NetworkImage(url),
-        onBackgroundImageError: url == null ? null : (_, _) {},
+      icon: Container(
+        width: 34,
+        height: 34,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: <Color>[
+              theme.colorScheme.primaryContainer,
+              noor.gold.withValues(alpha: 0.25),
+            ],
+          ),
+          border: Border.all(color: noor.gold.withValues(alpha: 0.35)),
+          image: url == null
+              ? null
+              : DecorationImage(
+                  image: NetworkImage(url),
+                  fit: BoxFit.cover,
+                  onError: (_, _) {},
+                ),
+        ),
         child: url == null
-            ? Icon(Icons.person_outline, size: 18, color: theme.colorScheme.primary)
+            ? Center(
+                child: NoorIcon(
+                  NoorGlyph.beads,
+                  size: 19,
+                  color: noor.isDark ? NoorColors.mintSoft : NoorColors.emeraldDeep,
+                  strokeWidth: 1.5,
+                ),
+              )
             : null,
       ),
     );

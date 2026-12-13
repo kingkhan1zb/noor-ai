@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/noor_icons.dart';
 import '../../../data/models/ai_models.dart';
 import '../../../data/models/quran_models.dart';
 import '../../../state/ai_controller.dart';
 import '../../../state/study_controller.dart';
+import '../../widgets/noor_ornaments.dart';
 import '../../widgets/tajweed_text.dart';
 
 class TajweedLessonScreen extends StatefulWidget {
@@ -97,80 +100,176 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
     final study = context.watch<StudyController>();
     final ai = context.watch<AiController>();
     final theme = Theme.of(context);
+    final noor = NoorTheme.of(context);
     final sample = study.quran.tajweedSample(widget.rule.exampleRef);
     final progress = study.progressForRule(widget.rule.id);
     final question = _questions[_index];
     final correct = _selected == question.correctIndex;
+    final ruleColor = _colorFromHex(widget.rule.color);
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.rule.title)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-        children: <Widget>[
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
+      appBar: AppBar(
+        title: Text(widget.rule.title),
+        actions: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: Container(
+              width: 26,
+              height: 26,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: ruleColor.withValues(alpha: 0.2),
+                border: Border.all(color: ruleColor.withValues(alpha: 0.5)),
+              ),
+              child: Center(
+                child: Container(
+                  width: 11,
+                  height: 11,
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: ruleColor),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: NoorPage(
+        scrollable: true,
+        maxWidth: 760,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            SoftCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Row(
                     children: <Widget>[
-                      CircleAvatar(backgroundColor: _colorFromHex(widget.rule.color)),
+                      Container(
+                        width: 46,
+                        height: 46,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: ruleColor.withValues(alpha: 0.16),
+                          border: Border.all(color: ruleColor.withValues(alpha: 0.45)),
+                        ),
+                        child: Center(
+                          child: Container(
+                            width: 18,
+                            height: 18,
+                            decoration: BoxDecoration(shape: BoxShape.circle, color: ruleColor),
+                          ),
+                        ),
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             Text(widget.rule.title, style: theme.textTheme.titleLarge),
-                            Text(widget.rule.arabicTitle, style: theme.textTheme.bodySmall),
+                            Text(
+                              widget.rule.arabicTitle,
+                              style: TextStyle(
+                                fontFamily: NoorFonts.arabicHeading,
+                                fontSize: 17,
+                                color: noor.goldInk,
+                              ),
+                            ),
                           ],
+                        ),
+                      ),
+                      NoorProgressRing(
+                        value: progress?.accuracy ?? 0.0,
+                        size: 46,
+                        strokeWidth: 4,
+                        color: ruleColor,
+                        semanticLabel: progress == null
+                            ? 'No quiz progress yet'
+                            : '${(progress.accuracy * 100).round()} percent correct',
+                        child: Text(
+                          progress == null ? '—' : '${(progress.accuracy * 100).round()}',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+                          ),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   Text(widget.rule.summary, style: theme.textTheme.bodyMedium),
                   const SizedBox(height: 16),
                   ...widget.rule.lesson.map(
                     (step) => Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
+                      padding: const EdgeInsets.only(bottom: 9),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          const Icon(Icons.check_circle_outline, size: 18),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 3),
+                            child: NoorIcon(NoorGlyph.star8, size: 13, color: noor.goldInk, strokeWidth: 1.6),
+                          ),
                           const SizedBox(width: 10),
-                          Expanded(child: Text(step)),
+                          Expanded(child: Text(step, style: theme.textTheme.bodyMedium)),
                         ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    progress == null
-                        ? 'Progress: not started'
-                        : 'Progress: ${progress.correctAnswers}/${progress.attempts} correct',
-                    style: theme.textTheme.bodySmall,
+                  const SizedBox(height: 6),
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          progress == null
+                              ? 'Progress: not started'
+                              : 'Progress: ${progress.correctAnswers}/${progress.attempts} correct',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
                   ),
-                  if (progress != null)
-                    LinearProgressIndicator(value: progress.accuracy, backgroundColor: theme.colorScheme.outline.withValues(alpha: .2)),
+                  if (progress != null) ...<Widget>[
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: progress.accuracy,
+                        minHeight: 5,
+                        backgroundColor: theme.colorScheme.outline.withValues(alpha: 0.22),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 16),
-          if (sample != null)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
+            const SizedBox(height: 16),
+            if (sample != null)
+              SoftCard(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text('Colour-coded sample · ${sample.ref}', style: theme.textTheme.titleMedium),
+                    Row(
+                      children: <Widget>[
+                        NoorIcon(NoorGlyph.book, size: 17, color: noor.goldInk),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text('Colour-coded sample · ${sample.ref}', style: theme.textTheme.titleSmall),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 14),
-                    TajweedText(
-                      annotatedText: sample.annotatedText,
-                      rules: study.quran.tajweedRules,
-                      fontSize: 29,
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.surfaceContainerLow,
+                        borderRadius: BorderRadius.circular(NoorRadii.medium),
+                        border: Border.all(color: noor.gold.withValues(alpha: 0.18)),
+                      ),
+                      child: TajweedText(
+                        annotatedText: sample.annotatedText,
+                        rules: study.quran.tajweedRules,
+                        fontSize: 29,
+                      ),
                     ),
                     const SizedBox(height: 12),
                     Text(
@@ -180,19 +279,18 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
                   ],
                 ),
               ),
-            ),
-          const SizedBox(height: 16),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
+            const SizedBox(height: 16),
+            SoftCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   Row(
                     children: <Widget>[
-                      Text('Practice quiz', style: theme.textTheme.titleMedium),
-                      const Spacer(),
-                      Text('${_index + 1}/${_questions.length}', style: theme.textTheme.bodySmall),
+                      NoorIcon(NoorGlyph.medallion, size: 18, color: noor.goldInk),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text('Practice quiz', style: theme.textTheme.titleMedium)),
+                      const SizedBox(width: 8),
+                      NoorBadge(label: '${_index + 1}/${_questions.length}'),
                     ],
                   ),
                   const SizedBox(height: 16),
@@ -201,30 +299,71 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
                   ...List.generate(question.options.length, (optionIndex) {
                     final selected = _selected == optionIndex;
                     final isCorrectOption = _answered && optionIndex == question.correctIndex;
+                    final isWrong = _answered && selected && !isCorrectOption;
+                    final border = isCorrectOption
+                        ? (noor.isDark ? NoorColors.mint : NoorColors.emerald)
+                        : isWrong
+                            ? theme.colorScheme.error
+                            : theme.colorScheme.outline.withValues(alpha: 0.55);
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 8),
-                      child: ListTile(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(
-                            color: isCorrectOption
-                                ? Colors.green
-                                : selected && !correct
-                                    ? theme.colorScheme.error
-                                    : theme.colorScheme.outline.withValues(alpha: .3),
+                      child: Material(
+                        color: isCorrectOption
+                            ? border.withValues(alpha: 0.08)
+                            : isWrong
+                                ? theme.colorScheme.error.withValues(alpha: 0.06)
+                                : theme.colorScheme.surfaceContainerLow,
+                        borderRadius: BorderRadius.circular(NoorRadii.medium),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(NoorRadii.medium),
+                          onTap: () => _answer(optionIndex),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(NoorRadii.medium),
+                              border: Border.all(color: border),
+                            ),
+                            child: Row(
+                              children: <Widget>[
+                                Container(
+                                  width: 24,
+                                  height: 24,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: border.withValues(alpha: 0.14),
+                                    border: Border.all(color: border.withValues(alpha: 0.6)),
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      String.fromCharCode(65 + optionIndex),
+                                      style: theme.textTheme.labelSmall?.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                        color: border,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(child: Text(question.options[optionIndex])),
+                                if (isCorrectOption)
+                                  Icon(Icons.check_circle_rounded, size: 19, color: border)
+                                else if (isWrong)
+                                  Icon(Icons.cancel_rounded, size: 19, color: border),
+                              ],
+                            ),
                           ),
                         ),
-                        title: Text(question.options[optionIndex]),
-                        onTap: () => _answer(optionIndex),
                       ),
                     );
                   }),
                   if (_answered) ...<Widget>[
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 6),
                     Text(
                       correct ? 'Correct. ${question.explanation}' : 'Not quite. ${question.explanation}',
                       style: TextStyle(
-                        color: correct ? Colors.green : theme.colorScheme.error,
+                        color: correct
+                            ? (noor.isDark ? NoorColors.mint : NoorColors.emerald)
+                            : theme.colorScheme.error,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -238,14 +377,15 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
                   const SizedBox(height: 16),
                   OutlinedButton.icon(
                     onPressed: ai.busy ? null : _generateQuiz,
-                    icon: const Icon(Icons.auto_awesome),
+                    icon: const NoorIcon(NoorGlyph.noor, size: 18),
                     label: Text(ai.busy ? 'Generating…' : 'Generate extra quiz with AI'),
                   ),
                 ],
               ),
             ),
-          ),
-        ],
+            const SizedBox(height: 12),
+          ],
+        ),
       ),
     );
   }
