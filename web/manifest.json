@@ -1,11 +1,11 @@
 {
-    "name": "noor_ai",
-    "short_name": "noor_ai",
+    "name": "Noor AI",
+    "short_name": "Noor AI",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#07120F",
+    "theme_color": "#0F6B54",
+    "description": "An offline-first Quran reading, Tajweed and Hifz study companion.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
