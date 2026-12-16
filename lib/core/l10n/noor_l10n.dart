@@ -8,6 +8,7 @@ import 'misc_strings.dart';
 import 'namaz_strings.dart';
 import 'azkar_strings.dart';
 import 'khatm_strings.dart';
+import 'qasas_strings.dart';
 import 'content_strings.dart';
 import 'companion_strings.dart';
 import 'page_mode_strings.dart';
@@ -81,6 +82,7 @@ class NoorStrings {
     return _featureStrings[key] ??
         _azkarStrings[key] ??
         _khatmStrings[key] ??
+        _qasasStrings[key] ??
         table[key] ??
         _english[key] ??
         key;
@@ -127,6 +129,20 @@ class NoorStrings {
         AppLanguage.malay => khatmStringsMs,
         AppLanguage.pashto => khatmStringsPs,
         AppLanguage.turkish => khatmStringsTr,
+      };
+
+  /// Strings for Qasas-ul-Anbiya.
+  Map<String, String> get _qasasStrings => switch (language) {
+        AppLanguage.english => qasasStringsEn,
+        AppLanguage.urdu => qasasStringsUr,
+        AppLanguage.arabic => qasasStringsAr,
+        AppLanguage.hindi => qasasStringsHi,
+        AppLanguage.bengali => qasasStringsBn,
+        AppLanguage.persian => qasasStringsFa,
+        AppLanguage.indonesian => qasasStringsId,
+        AppLanguage.malay => qasasStringsMs,
+        AppLanguage.pashto => qasasStringsPs,
+        AppLanguage.turkish => qasasStringsTr,
       };
 
   static const Map<String, String> _english = <String, String>{

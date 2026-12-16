@@ -1,0 +1,474 @@
+{
+  "version": 1,
+  "curated": false,
+  "note": "Structural scaffold only. Story prose, lessons and narration are intentionally absent until reviewed by a qualified human. Arabic Qur'an text is never stored here: ayah references open the existing reader. References are collected from the Qur'an and need human verification before release.",
+  "prophets": [
+    {
+      "id": "adam",
+      "order": 1,
+      "name": { "en": "Adam", "ur": "آدم" },
+      "arabicName": "آدم",
+      "status": "chapters",
+      "ayahRefs": [ { "surah": 2, "ayah": 30 }, { "surah": 7, "ayah": 11 }, { "surah": 20, "ayah": 115 } ],
+      "chapters": [
+        {
+          "id": "adam-in-quran",
+          "title": { "en": "Adam in the Qur'an", "ur": "آدم علیہ السلام قرآن میں" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 2, "ayah": 30 }, { "surah": 7, "ayah": 11 } ],
+          "sources": ["Qur'an 2:30-39", "Qur'an 7:11-25"],
+          "audioPath": null
+        },
+        {
+          "id": "adam-prostration",
+          "title": { "en": "The command to prostrate", "ur": "سجدے کا حکم" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 2, "ayah": 34 }, { "surah": 7, "ayah": 12 } ],
+          "sources": ["Qur'an 2:34", "Qur'an 7:12-18"],
+          "audioPath": null
+        },
+        {
+          "id": "adam-earth",
+          "title": { "en": "Life on earth", "ur": "زمین پر زندگی" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 2, "ayah": 35 }, { "surah": 20, "ayah": 123 } ],
+          "sources": ["Qur'an 2:35-39", "Qur'an 20:115-123"],
+          "audioPath": null
+        }
+      ],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "idris",
+      "order": 2,
+      "name": { "en": "Idris", "ur": "ادریس" },
+      "arabicName": "إدريس",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 19, "ayah": 56 }, { "surah": 21, "ayah": 85 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "nuh",
+      "order": 3,
+      "name": { "en": "Nuh", "ur": "نوح" },
+      "arabicName": "نوح",
+      "status": "chapters",
+      "ayahRefs": [ { "surah": 11, "ayah": 25 }, { "surah": 71, "ayah": 1 }, { "surah": 23, "ayah": 23 } ],
+      "chapters": [
+        {
+          "id": "nuh-call",
+          "title": { "en": "The call to his people", "ur": "اپنی قوم کو دعوت" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 71, "ayah": 1 }, { "surah": 11, "ayah": 25 } ],
+          "sources": ["Qur'an 71:1-28", "Qur'an 11:25-49"],
+          "audioPath": null
+        },
+        {
+          "id": "nuh-ark",
+          "title": { "en": "The ark", "ur": "کشتی" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 11, "ayah": 40 }, { "surah": 23, "ayah": 27 } ],
+          "sources": ["Qur'an 11:36-48", "Qur'an 23:23-30"],
+          "audioPath": null
+        }
+      ],
+      "kids": { "summary": null, "quizIds": ["q-nuh-surah"] }
+    },
+    {
+      "id": "hud",
+      "order": 4,
+      "name": { "en": "Hud", "ur": "ہود" },
+      "arabicName": "هود",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 11, "ayah": 50 }, { "surah": 7, "ayah": 65 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "salih",
+      "order": 5,
+      "name": { "en": "Salih", "ur": "صالح" },
+      "arabicName": "صالح",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 11, "ayah": 61 }, { "surah": 7, "ayah": 73 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "ibrahim",
+      "order": 6,
+      "name": { "en": "Ibrahim", "ur": "ابراہیم" },
+      "arabicName": "إبراهيم",
+      "status": "chapters",
+      "ayahRefs": [ { "surah": 2, "ayah": 124 }, { "surah": 14, "ayah": 35 }, { "surah": 21, "ayah": 51 } ],
+      "chapters": [
+        {
+          "id": "ibrahim-test",
+          "title": { "en": "The trial", "ur": "آزمائش" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 2, "ayah": 124 } ],
+          "sources": ["Qur'an 2:124-132"],
+          "audioPath": null
+        },
+        {
+          "id": "ibrahim-idols",
+          "title": { "en": "The idols", "ur": "بت" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 21, "ayah": 51 }, { "surah": 21, "ayah": 57 } ],
+          "sources": ["Qur'an 21:51-70", "Qur'an 6:74-83"],
+          "audioPath": null
+        },
+        {
+          "id": "ibrahim-makkah",
+          "title": { "en": "The prayer for Makkah", "ur": "مکیٰ کے لیے دعا" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 14, "ayah": 35 } ],
+          "sources": ["Qur'an 14:35-41", "Qur'an 2:125-129"],
+          "audioPath": null
+        }
+      ],
+      "kids": { "summary": null, "quizIds": ["q-ibrahim-surah"] }
+    },
+    {
+      "id": "lut",
+      "order": 7,
+      "name": { "en": "Lut", "ur": "لوط" },
+      "arabicName": "لوط",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 7, "ayah": 80 }, { "surah": 26, "ayah": 160 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "ismail",
+      "order": 8,
+      "name": { "en": "Ismail", "ur": "اسماعیل" },
+      "arabicName": "إسماعيل",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 19, "ayah": 54 }, { "surah": 2, "ayah": 125 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "ishaq",
+      "order": 9,
+      "name": { "en": "Ishaq", "ur": "اسحاق" },
+      "arabicName": "إسحاق",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 11, "ayah": 71 }, { "surah": 19, "ayah": 49 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "yaqub",
+      "order": 10,
+      "name": { "en": "Yaqub", "ur": "یعقوب" },
+      "arabicName": "يعقوب",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 12, "ayah": 6 }, { "surah": 2, "ayah": 132 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "yusuf",
+      "order": 11,
+      "name": { "en": "Yusuf", "ur": "یوسف" },
+      "arabicName": "يوسف",
+      "status": "chapters",
+      "ayahRefs": [ { "surah": 12, "ayah": 4 }, { "surah": 12, "ayah": 7 } ],
+      "chapters": [
+        {
+          "id": "yusuf-dream",
+          "title": { "en": "The dream", "ur": "خواب" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 12, "ayah": 4 } ],
+          "sources": ["Qur'an 12:4-6"],
+          "audioPath": null
+        },
+        {
+          "id": "yusuf-trial",
+          "title": { "en": "The trial", "ur": "آزمائش" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 12, "ayah": 21 } ],
+          "sources": ["Qur'an 12:7-42"],
+          "audioPath": null
+        },
+        {
+          "id": "yusuf-egypt",
+          "title": { "en": "In Egypt", "ur": "مصر میں" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 12, "ayah": 54 } ],
+          "sources": ["Qur'an 12:43-57"],
+          "audioPath": null
+        },
+        {
+          "id": "yusuf-reunion",
+          "title": { "en": "The reunion", "ur": "ملاپ" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 12, "ayah": 99 }, { "surah": 12, "ayah": 101 } ],
+          "sources": ["Qur'an 12:58-101"],
+          "audioPath": null
+        }
+      ],
+      "kids": { "summary": null, "quizIds": ["q-yusuf-surah"] }
+    },
+    {
+      "id": "ayyub",
+      "order": 12,
+      "name": { "en": "Ayyub", "ur": "ایوب" },
+      "arabicName": "أيوب",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 38, "ayah": 41 }, { "surah": 21, "ayah": 83 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "shuayb",
+      "order": 13,
+      "name": { "en": "Shu'ayb", "ur": "شعیب" },
+      "arabicName": "شعيب",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 11, "ayah": 84 }, { "surah": 7, "ayah": 85 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "musa",
+      "order": 14,
+      "name": { "en": "Musa", "ur": "موسیٰ" },
+      "arabicName": "موسى",
+      "status": "chapters",
+      "ayahRefs": [ { "surah": 20, "ayah": 9 }, { "surah": 28, "ayah": 3 }, { "surah": 7, "ayah": 103 } ],
+      "chapters": [
+        {
+          "id": "musa-birth",
+          "title": { "en": "Birth in Egypt", "ur": "مصر میں پیدائش" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 28, "ayah": 7 } ],
+          "sources": ["Qur'an 28:7-13", "Qur'an 20:38-40"],
+          "audioPath": null
+        },
+        {
+          "id": "musa-fire",
+          "title": { "en": "The voice at the fire", "ur": "آگ کی آواز" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 28, "ayah": 30 }, { "surah": 20, "ayah": 11 } ],
+          "sources": ["Qur'an 28:29-35", "Qur'an 20:9-36"],
+          "audioPath": null
+        },
+        {
+          "id": "musa-pharaoh",
+          "title": { "en": "Before Pharaoh", "ur": "فرعون کے پاس" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 20, "ayah": 24 }, { "surah": 7, "ayah": 103 } ],
+          "sources": ["Qur'an 7:103-136", "Qur'an 20:42-79"],
+          "audioPath": null
+        },
+        {
+          "id": "musa-sea",
+          "title": { "en": "Crossing the sea", "ur": "دریا عبور" },
+          "status": "pending_review",
+          "paragraphs": [],
+          "lessons": [],
+          "ayahRefs": [ { "surah": 20, "ayah": 77 }, { "surah": 26, "ayah": 63 } ],
+          "sources": ["Qur'an 20:77-82", "Qur'an 26:52-68"],
+          "audioPath": null
+        }
+      ],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "harun",
+      "order": 15,
+      "name": { "en": "Harun", "ur": "ہارون" },
+      "arabicName": "هارون",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 20, "ayah": 30 }, { "surah": 19, "ayah": 53 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "dhul-kifl",
+      "order": 16,
+      "name": { "en": "Dhul-Kifl", "ur": "ذوالکفل" },
+      "arabicName": "ذو الكفل",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 21, "ayah": 85 }, { "surah": 38, "ayah": 48 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "dawud",
+      "order": 17,
+      "name": { "en": "Dawud", "ur": "داؤد" },
+      "arabicName": "داود",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 38, "ayah": 17 }, { "surah": 2, "ayah": 251 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "sulayman",
+      "order": 18,
+      "name": { "en": "Sulayman", "ur": "سلیمان" },
+      "arabicName": "سليمان",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 27, "ayah": 15 }, { "surah": 21, "ayah": 78 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "ilyas",
+      "order": 19,
+      "name": { "en": "Ilyas", "ur": "الیاس" },
+      "arabicName": "إلياس",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 37, "ayah": 123 }, { "surah": 6, "ayah": 85 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "alyasa",
+      "order": 20,
+      "name": { "en": "Al-Yasa", "ur": "الیسع" },
+      "arabicName": "اليسع",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 38, "ayah": 48 }, { "surah": 6, "ayah": 86 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "yunus",
+      "order": 21,
+      "name": { "en": "Yunus", "ur": "یونس" },
+      "arabicName": "يونس",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 37, "ayah": 139 }, { "surah": 21, "ayah": 87 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": ["q-yunus-surah"] }
+    },
+    {
+      "id": "zakariya",
+      "order": 22,
+      "name": { "en": "Zakariya", "ur": "زکریا" },
+      "arabicName": "زكريا",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 19, "ayah": 2 }, { "surah": 3, "ayah": 37 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "yahya",
+      "order": 23,
+      "name": { "en": "Yahya", "ur": "یحییٰ" },
+      "arabicName": "يحيى",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 19, "ayah": 12 }, { "surah": 3, "ayah": 39 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "isa",
+      "order": 24,
+      "name": { "en": "Isa", "ur": "عیسیٰ" },
+      "arabicName": "عيسى",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 3, "ayah": 45 }, { "surah": 19, "ayah": 16 }, { "surah": 4, "ayah": 171 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": [] }
+    },
+    {
+      "id": "muhammad",
+      "order": 25,
+      "name": { "en": "Muhammad", "ur": "محمد" },
+      "arabicName": "محمد",
+      "status": "pending",
+      "ayahRefs": [ { "surah": 33, "ayah": 40 }, { "surah": 47, "ayah": 2 }, { "surah": 48, "ayah": 29 } ],
+      "chapters": [],
+      "kids": { "summary": null, "quizIds": ["q-muhammad-surah"] }
+    }
+  ],
+  "kidsQuiz": [
+    {
+      "id": "q-yusuf-surah",
+      "question": { "en": "Which surah is named after Prophet Yusuf?", "ur": "یوسف علیہ السلام کے نام پر کون سی سورت ہے؟" },
+      "options": [
+        { "en": "Surah Yusuf (12)", "ur": "سورۃ یوسف (12)" },
+        { "en": "Surah Nuh (71)", "ur": "سورۃ نوح (71)" },
+        { "en": "Surah Ibrahim (14)", "ur": "سورۃ ابراہیم (14)" }
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "q-nuh-surah",
+      "question": { "en": "Which surah is named after Prophet Nuh?", "ur": "نوح علیہ السلام کے نام پر کون سی سورت ہے؟" },
+      "options": [
+        { "en": "Surah Hud (11)", "ur": "سورۃ ہود (11)" },
+        { "en": "Surah Nuh (71)", "ur": "سورۃ نوح (71)" },
+        { "en": "Surah Yunus (10)", "ur": "سورۃ یونس (10)" }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "q-ibrahim-surah",
+      "question": { "en": "Which surah is named after Prophet Ibrahim?", "ur": "ابراہیم علیہ السلام کے نام پر کون سی سورت ہے؟" },
+      "options": [
+        { "en": "Surah Yusuf (12)", "ur": "سورۃ یوسف (12)" },
+        { "en": "Surah Muhammad (47)", "ur": "سورۃ محمد (47)" },
+        { "en": "Surah Ibrahim (14)", "ur": "سورۃ ابراہیم (14)" }
+      ],
+      "answerIndex": 2
+    },
+    {
+      "id": "q-yunus-surah",
+      "question": { "en": "Which surah is named after Prophet Yunus?", "ur": "یونس علیہ السلام کے نام پر کون سی سورت ہے؟" },
+      "options": [
+        { "en": "Surah Yusuf (12)", "ur": "سورۃ یوسف (12)" },
+        { "en": "Surah Yunus (10)", "ur": "سورۃ یونس (10)" },
+        { "en": "Surah Nuh (71)", "ur": "سورۃ نوح (71)" }
+      ],
+      "answerIndex": 1
+    },
+    {
+      "id": "q-muhammad-surah",
+      "question": { "en": "Which surah is named after Prophet Muhammad?", "ur": "محمد ﷺ کے نام پر کون سی سورت ہے؟" },
+      "options": [
+        { "en": "Surah Muhammad (47)", "ur": "سورۃ محمد (47)" },
+        { "en": "Surah Ibrahim (14)", "ur": "سورۃ ابراہیم (14)" },
+        { "en": "Surah Hud (11)", "ur": "سورۃ ہود (11)" }
+      ],
+      "answerIndex": 0
+    }
+  ]
+}

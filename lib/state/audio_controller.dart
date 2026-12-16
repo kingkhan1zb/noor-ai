@@ -209,8 +209,10 @@ class AudioController extends ChangeNotifier implements RecitationCommands {
   }
 
   /// Plays an arbitrary URL, used for short-lived Supabase signed URLs of the
-  /// user's own recitation recordings.
-  Future<void> playUrl(String url, {required String label}) async {
+  /// user's own recitation recordings and for Qasas narration.
+  ///
+  /// [localPath] plays an already downloaded file instead of the URL.
+  Future<void> playUrl(String url, {required String label, String? localPath}) async {
     _playToken++; // Invalidate any in-flight Qur'an verse load.
     _resetRepeat();
     _queue = const <Verse>[];
@@ -232,7 +234,11 @@ class AudioController extends ChangeNotifier implements RecitationCommands {
     _publishToHandler();
     notifyListeners();
     try {
-      await player.play(UrlSource(url));
+      await player.play(
+        localPath != null && localPath.isNotEmpty
+            ? DeviceFileSource(localPath)
+            : UrlSource(url),
+      );
       _playing = true;
       _error = null;
     } on Object catch (error) {

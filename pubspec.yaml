@@ -92,6 +92,7 @@ flutter:
     - assets/seed/hadith_sample.json
     - assets/seed/grammar_lessons.json
     - assets/seed/reading_plans.json
+    - assets/seed/qasas_anbiya.json
     - assets/seed/hajj_umrah_guide.json
     - assets/seed/janazah_guide.json
     - assets/seed/seerah_timeline.json

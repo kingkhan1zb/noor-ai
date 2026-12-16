@@ -10,6 +10,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/noor_icons.dart';
 import '../../widgets/noor_ornaments.dart';
 import 'hadith_detail_screen.dart';
+import '../qasas/qasas_screen.dart';
 import 'janazah_guide_screen.dart';
 import 'seerah_timeline_screen.dart';
 
@@ -190,9 +191,11 @@ class _HadithScreenState extends State<HadithScreen> {
             tooltip: context.strings.library('library.hadith.explore'),
             icon: const Icon(Icons.explore_outlined),
             onSelected: (value) {
-              final route = value == 'janazah'
-                  ? MaterialPageRoute<void>(builder: (_) => const JanazahGuideScreen())
-                  : MaterialPageRoute<void>(builder: (_) => const SeerahTimelineScreen());
+              final route = switch (value) {
+                'janazah' => MaterialPageRoute<void>(builder: (_) => const JanazahGuideScreen()),
+                'qasas' => MaterialPageRoute<void>(builder: (_) => const QasasScreen()),
+                _ => MaterialPageRoute<void>(builder: (_) => const SeerahTimelineScreen()),
+              };
               Navigator.of(context).push(route);
             },
             itemBuilder: (context) => <PopupMenuEntry<String>>[
@@ -216,6 +219,18 @@ class _HadithScreenState extends State<HadithScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(context.strings.library('library.hadith.openSeerah')),
+                    ),
+                  ],
+                ),
+              ),
+              PopupMenuItem<String>(
+                value: 'qasas',
+                child: Row(
+                  children: <Widget>[
+                    Icon(Icons.auto_stories_outlined, size: 20, color: noor.goldInk),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(context.strings.t('qasas.title')),
                     ),
                   ],
                 ),
