@@ -16,7 +16,9 @@ class StudyRepositoryImpl implements StudyRepository {
   String _uid = 'demo-user';
   AppSettings _settings = const AppSettings();
   final Map<int, Bookmark> _bookmarks = <int, Bookmark>{};
+  final Map<int, VerseNote> _verseNotes = <int, VerseNote>{};
   ReadingProgress? _lastRead;
+  final Map<String, int> _readingLog = <String, int>{};
   final Map<String, TajweedProgress> _tajweed = <String, TajweedProgress>{};
   final List<HifzPlan> _plans = <HifzPlan>[];
   final Map<int, MemorizedVerse> _memorized = <int, MemorizedVerse>{};
@@ -34,7 +36,13 @@ class StudyRepositoryImpl implements StudyRepository {
   List<Bookmark> get bookmarks => List.unmodifiable(_bookmarks.values.toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt)));
 
   @override
+  Map<int, VerseNote> get verseNotes => Map.unmodifiable(_verseNotes);
+
+  @override
   ReadingProgress? get lastRead => _lastRead;
+
+  @override
+  Map<String, int> get readingLog => Map.unmodifiable(_readingLog);
 
   @override
   Map<String, TajweedProgress> get tajweedProgress => Map.unmodifiable(_tajweed);
@@ -73,8 +81,20 @@ class StudyRepositoryImpl implements StudyRepository {
       ..addEntries((data['bookmarks'] ?? const <Map<String, dynamic>>[])
           .map((json) => Bookmark.fromJson(json))
           .map((b) => MapEntry(b.globalNumber, b)));
+    _verseNotes
+      ..clear()
+      ..addEntries((data['verseNotes'] ?? const <Map<String, dynamic>>[])
+          .map((json) => VerseNote.fromJson(json))
+          .where((note) => note.globalNumber > 0)
+          .map((note) => MapEntry(note.globalNumber, note)));
     final reading = data['readingProgress'] ?? const <Map<String, dynamic>>[];
     _lastRead = reading.isEmpty ? null : ReadingProgress.fromJson(reading.first);
+    _readingLog
+      ..clear()
+      ..addEntries((data['readingLog'] ?? const <Map<String, dynamic>>[])
+          .map((json) => ReadingLogEntry.fromJson(json))
+          .where((entry) => entry.date.isNotEmpty)
+          .map((entry) => MapEntry(entry.date, entry.verses)));
     _tajweed
       ..clear()
       ..addEntries((data['tajweedProgress'] ?? const <Map<String, dynamic>>[])
@@ -102,6 +122,24 @@ class StudyRepositoryImpl implements StudyRepository {
       ..clear()
       ..addAll((data['quizzes'] ?? const <Map<String, dynamic>>[])
           .map((json) => QuizAttempt.fromJson(json)));
+  }
+
+  @override
+  Future<Map<String, List<Map<String, dynamic>>>> exportAll() => _source.loadAll(_uid);
+
+  @override
+  Future<void> importAll(Map<String, List<Map<String, dynamic>>> data) async {
+    final writes = <Future<void>>[];
+    data.forEach((collection, documents) {
+      for (final document in documents) {
+        final id = document['id'];
+        final docId = id is String && id.isNotEmpty ? id : _uid;
+        // Bypass _write: a failed import must surface instead of being
+        // silently kept in memory.
+        writes.add(_source.upsert(collection: collection, docId: docId, data: document));
+      }
+    });
+    await Future.wait(writes);
   }
 
   Future<void> _write(String collection, String docId, Map<String, dynamic> json) async {
@@ -148,15 +186,65 @@ class StudyRepositoryImpl implements StudyRepository {
   }
 
   @override
+  Future<void> setBookmarkCollection(Verse verse, String collection) async {
+    final name = collection.trim();
+    final target = name.isEmpty ? Bookmark.defaultCollection : name;
+    final id = Bookmark.docId(_uid, verse.globalNumber);
+    final existing = _bookmarks[verse.globalNumber];
+    final bookmark = existing == null
+        ? Bookmark(
+            id: id,
+            uid: _uid,
+            surahNumber: verse.surahNumber,
+            verseNumber: verse.numberInSurah,
+            globalNumber: verse.globalNumber,
+            createdAt: DateTime.now(),
+            collection: target,
+          )
+        : existing.copyWith(collection: target);
+    _bookmarks[verse.globalNumber] = bookmark;
+    await _write('bookmarks', id, bookmark.toJson());
+  }
+
+  @override
+  Future<void> upsertVerseNote(VerseNote note) async {
+    final saved = VerseNote(
+      uid: _uid,
+      globalNumber: note.globalNumber,
+      surahNumber: note.surahNumber,
+      verseNumber: note.verseNumber,
+      note: note.note,
+      color: note.color,
+      updatedAt: DateTime.now(),
+    );
+    _verseNotes[saved.globalNumber] = saved;
+    await _write('verseNotes', VerseNote.docId(saved.globalNumber), saved.toJson());
+  }
+
+  @override
+  Future<void> deleteVerseNote(int globalNumber) async {
+    _verseNotes.remove(globalNumber);
+    await _remove('verseNotes', VerseNote.docId(globalNumber));
+  }
+
+  @override
   Future<void> recordReading(Verse verse) async {
+    final now = DateTime.now();
     _lastRead = ReadingProgress(
       uid: _uid,
       surahNumber: verse.surahNumber,
       verseNumber: verse.numberInSurah,
       globalNumber: verse.globalNumber,
-      updatedAt: DateTime.now(),
+      updatedAt: now,
     );
-    await _write('readingProgress', _uid, _lastRead!.toJson());
+    final date = dayKey(now);
+    final verses = (_readingLog[date] ?? 0) + 1;
+    _readingLog[date] = verses;
+    final entry = ReadingLogEntry(uid: _uid, date: date, verses: verses, updatedAt: now);
+    await Future.wait(<Future<void>>[
+      _write('readingProgress', _uid, _lastRead!.toJson()),
+      _write('readingLog', date, entry.toJson()),
+    ]);
   }
 
   @override

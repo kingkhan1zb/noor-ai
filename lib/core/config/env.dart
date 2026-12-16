@@ -26,8 +26,8 @@ class EnvConfig {
   static bool get forceDemoMode =>
       const String.fromEnvironment('NOOR_DEMO_MODE').toLowerCase() == 'true';
 
-  /// Supabase is used only for user-owned media (avatars and recitations).
-  /// Firebase remains the identity/database provider.
+  /// Supabase backs authentication, study data and user-owned media
+  /// (avatars and recitations). Firebase remains an optional legacy fallback.
   static String get supabaseUrl => const String.fromEnvironment('SUPABASE_URL');
 
   /// New Supabase projects expose a publishable key (`sb_publishable_...`).
@@ -71,6 +71,21 @@ class EnvConfig {
     defaultValue: 'gpt-4o-mini',
   );
   static const String llmApiKey = String.fromEnvironment('NOOR_LLM_API_KEY');
+
+  /// Groq hosts the Whisper speech-to-text model used for companion voice
+  /// input. The key is injected at build/run time and is never logged.
+  static String get groqApiKey => const String.fromEnvironment('NOOR_GROQ_API_KEY');
+  static String get groqModel => const String.fromEnvironment(
+        'NOOR_GROQ_MODEL',
+        defaultValue: 'whisper-large-v3-turbo',
+      );
+  static String get groqBaseUrl => const String.fromEnvironment(
+        'NOOR_GROQ_BASE_URL',
+        defaultValue: 'https://api.groq.com/openai/v1',
+      );
+
+  static bool get groqConfigured =>
+      groqApiKey.trim().isNotEmpty && groqBaseUrl.trim().isNotEmpty;
 
   // Compile-time environment values must be referenced as `const` expressions
   // (a runtime `String.fromEnvironment(name)` throws on the web release

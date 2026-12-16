@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/l10n/misc_strings.dart';
+import '../../../core/l10n/noor_l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/noor_icons.dart';
 import '../../../core/theme/noor_motion.dart';
@@ -8,7 +10,9 @@ import '../../../core/theme/waveform_painter.dart';
 import '../../../domain/entities/media.dart';
 import '../../../state/audio_controller.dart';
 import '../../../state/media_controller.dart';
+import '../../../state/study_controller.dart';
 import '../../widgets/noor_ornaments.dart';
+import 'compare_recitation_screen.dart';
 
 class RecitationsScreen extends StatelessWidget {
   const RecitationsScreen({super.key});
@@ -18,13 +22,14 @@ class RecitationsScreen extends StatelessWidget {
     final media = context.watch<MediaController>();
     final audio = context.watch<AudioController>();
     final theme = Theme.of(context);
+    final strings = context.strings;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My recitations'),
+        title: Text(strings.misc('misc.recitations.title')),
         actions: <Widget>[
           IconButton(
-            tooltip: 'Refresh',
+            tooltip: strings.misc('misc.recitations.refresh'),
             icon: const Icon(Icons.refresh_rounded),
             onPressed: media.available && !media.busy ? media.load : null,
           ),
@@ -34,9 +39,8 @@ class RecitationsScreen extends StatelessWidget {
       body: !media.available
           ? NoorEmptyState(
               glyph: NoorGlyph.headphones,
-              title: 'Media storage is not configured',
-              message:
-                  'Add SUPABASE_URL and a Supabase publishable key to .env, then restart the app.',
+              title: strings.misc('misc.recitations.storageTitle'),
+              message: strings.misc('misc.recitations.storageBody'),
             )
           : NoorPage(
               scrollable: true,
@@ -46,9 +50,9 @@ class RecitationsScreen extends StatelessWidget {
                 children: <Widget>[
                   _RecordHero(media: media),
                   const SizedBox(height: 24),
-                  const SectionHeader(
-                    title: 'Saved recordings',
-                    subtitle: 'Private to your account · never sent to the AI companion',
+                  SectionHeader(
+                    title: strings.misc('misc.recitations.savedTitle'),
+                    subtitle: strings.misc('misc.recitations.savedSubtitle'),
                   ),
                   const SizedBox(height: 12),
                   if (media.busy && media.recordings.isEmpty)
@@ -64,7 +68,7 @@ class RecitationsScreen extends StatelessWidget {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'Nothing saved yet. Record a passage and it will appear here.',
+                              strings.misc('misc.recitations.empty'),
                               style: theme.textTheme.bodyMedium,
                             ),
                           ),
@@ -95,8 +99,9 @@ class _RecordHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final noor = NoorTheme.of(context);
+    final strings = context.strings;
     return SoftCard(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+      padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 18, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -104,11 +109,11 @@ class _RecordHero extends StatelessWidget {
             children: <Widget>[
               NoorIcon(NoorGlyph.microphone, size: 21, color: noor.goldInk),
               const SizedBox(width: 8),
-              Text('Practice recording', style: theme.textTheme.titleMedium),
+              Text(strings.misc('misc.recitations.practiceTitle'), style: theme.textTheme.titleMedium),
               const Spacer(),
               if (media.isRecording)
                 NoorBadge(
-                  label: 'Live',
+                  label: strings.misc('misc.recitations.live'),
                   glyph: NoorGlyph.waveform,
                   tint: theme.colorScheme.error,
                 ),
@@ -116,9 +121,7 @@ class _RecordHero extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'Record your own recitation for private playback. '
-            'Audio is never uploaded to the AI companion and is '
-            'not used as Qur’anic source text.',
+            strings.misc('misc.recitations.heroBody'),
             style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 16),
@@ -139,13 +142,13 @@ class _RecordHero extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: media.busy ? null : media.stopAndUploadRecording,
                     icon: const Icon(Icons.stop_rounded),
-                    label: const Text('Stop & save'),
+                    label: Text(strings.misc('misc.recitations.stopSave')),
                   ),
                 ),
                 const SizedBox(width: 12),
                 TextButton(
                   onPressed: media.busy ? null : media.cancelRecording,
-                  child: const Text('Cancel'),
+                  child: Text(strings.t('common.cancel')),
                 ),
               ],
             ),
@@ -153,12 +156,12 @@ class _RecordHero extends StatelessWidget {
             FilledButton.icon(
               onPressed: media.busy || !media.recordingSupported ? null : media.startRecording,
               icon: const Icon(Icons.mic_rounded),
-              label: const Text('Start recording'),
+              label: Text(strings.misc('misc.recitations.start')),
             ),
           if (!media.recordingSupported) ...<Widget>[
             const SizedBox(height: 8),
             Text(
-              'Recording is available in the mobile apps only.',
+              strings.misc('misc.recitations.mobileOnly'),
               style: theme.textTheme.bodySmall,
             ),
           ],
@@ -261,9 +264,10 @@ class _RecordingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final noor = NoorTheme.of(context);
+    final strings = context.strings;
     final playing = audio.label == item.displayName && audio.playing;
     return SoftCard(
-      padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 6, 10),
       child: Row(
         children: <Widget>[
           Container(
@@ -294,7 +298,11 @@ class _RecordingCard extends StatelessWidget {
                 Text(item.displayName, style: theme.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 2),
                 Text(
-                  item.createdAt == null ? 'Private recording' : 'Saved ${item.createdAt!.toLocal()}',
+                  item.createdAt == null
+                      ? strings.misc('misc.recitations.privateRecording')
+                      : strings
+                          .misc('misc.recitations.savedAt')
+                          .replaceFirst('{date}', item.createdAt!.toLocal().toString()),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodySmall,
@@ -318,7 +326,12 @@ class _RecordingCard extends StatelessWidget {
               ),
             ),
           IconButton(
-            tooltip: 'Play',
+            tooltip: strings.t('home.compare'),
+            icon: const Icon(Icons.compare_arrows_rounded),
+            onPressed: () => _compare(context),
+          ),
+          IconButton(
+            tooltip: strings.misc('misc.recitations.play'),
             icon: Icon(Icons.play_arrow_rounded, color: theme.colorScheme.primary),
             onPressed: () async {
               final url = await media.signedUrl(item);
@@ -331,7 +344,7 @@ class _RecordingCard extends StatelessWidget {
             },
           ),
           IconButton(
-            tooltip: 'Delete',
+            tooltip: strings.misc('misc.recitations.delete'),
             icon: const Icon(Icons.delete_outline_rounded),
             onPressed: () => _delete(context),
           ),
@@ -340,20 +353,34 @@ class _RecordingCard extends StatelessWidget {
     );
   }
 
+  void _compare(BuildContext context) {
+    final lastRead = context.read<StudyController>().lastRead;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CompareRecitationScreen(
+          item: item,
+          initialSurahNumber: lastRead?.surahNumber,
+          initialVerseNumber: lastRead?.verseNumber,
+        ),
+      ),
+    );
+  }
+
   void _delete(BuildContext context) {
+    final strings = context.strings;
     showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete recording?'),
-        content: const Text('This cannot be undone.'),
+        title: Text(strings.misc('misc.recitations.deleteTitle')),
+        content: Text(strings.misc('misc.recitations.deleteBody')),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(strings.t('common.cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Delete'),
+            child: Text(strings.misc('misc.recitations.delete')),
           ),
         ],
       ),

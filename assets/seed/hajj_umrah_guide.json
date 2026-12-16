@@ -1,0 +1,652 @@
+{
+  "version": 1,
+  "curated": true,
+  "note": "A study guide, not a fatwa. Qur’anic Arabic is taken verbatim from the bundled verified Qur’an dataset; hadith duas are well-known texts with references. Never generated.",
+  "disclaimer": {
+    "en": "This guide is a study aid only. For fiqh details, ask a qualified scholar.",
+    "ur": "یہ رہنمائی صرف مطالعے کے لیے ہے۔ فقہی تفصیلات کے لیے مستند عالم سے رجوع کریں۔"
+  },
+  "rites": [
+    {
+      "id": "hajj",
+      "title": {
+        "en": "Hajj",
+        "ur": "حج"
+      },
+      "summary": {
+        "en": "The greater pilgrimage, performed in Dhu al-Hijjah from the 8th to the 13th, with Ihram, Arafah, Muzdalifah, Mina, stoning, sacrifice and Tawaf al-Ifadah.",
+        "ur": "حج اکبر، ذو الحجہ کی 8 سے 13 تاریخ تک: احرام، عرفہ، مزدلفہ، منیٰ، رمی، قربانی اور طوافِ افاضہ کے ساتھ ادا ہوتا ہے۔"
+      },
+      "steps": [
+        {
+          "id": "hajj-ihram",
+          "title": {
+            "en": "Ihram & intention",
+            "ur": "احرام اور نیت"
+          },
+          "summary": {
+            "en": "Enter ihram at the miqat: bathe, wear the two white sheets (men) or modest covering clothes (women), pray two rakahs and intend Hajj. The ihram restrictions now apply: no perfume, no cutting hair or nails, no marital relations, no hunting, and no tailored clothing for men.",
+            "ur": "میقات پر احرام باندھیں: غسل کریں، مرد دو سفید چادریں اوڑھیں اور عورتیں شرعی پردے والے کپڑے پہنیں، دو رکعت نماز پڑھیں اور حج کی نیت کریں۔ اب احرام کی پابندیاں شروع ہو جاتی ہیں: خوشبو نہیں، بال یا ناخن نہیں کاٹنے، ازدواجی تعلق نہیں، شکار نہیں، اور مردوں کے لیے سلے ہوئے کپڑے نہیں۔"
+          },
+          "checklist": [
+            {
+              "en": "Perform ghusl and trim nails before entering ihram.",
+              "ur": "احرام سے پہلے غسل کریں اور ناخن تراشیں۔"
+            },
+            {
+              "en": "Pray two rakahs and make the intention for Hajj at or before the miqat.",
+              "ur": "دو رکعت نماز پڑھیں اور میقات پر یا اس سے پہلے حج کی نیت کریں۔"
+            },
+            {
+              "en": "Keep the ihram prohibitions until Ramy and Halq on the 10th.",
+              "ur": "احرام کی پابندیاں دسویں تاریخ کی رمی اور حلق تک رکھیں۔"
+            },
+            {
+              "en": "Women perform the same rites in modest, covering clothes.",
+              "ur": "عورتیں شرعی پردے والے کپڑوں میں یہی احکام ادا کریں۔"
+            }
+          ],
+          "duas": []
+        },
+        {
+          "id": "hajj-talbiyah",
+          "title": {
+            "en": "Talbiyah",
+            "ur": "تلبیہ"
+          },
+          "summary": {
+            "en": "Repeat the Talbiyah from ihram until the first pebble at Jamrat al-Aqabah on the 10th. Men say it aloud; women in a voice they can hear.",
+            "ur": "احرام سے لے کر دسویں تاریخ کو جمرۂ عقبہ کی پہلی کنکری تک تلبیہ دہراتے رہیں۔ مرد بلند آواز سے، عورتیں اتنی آواز سے کہ خود سن سکیں۔"
+          },
+          "checklist": [
+            {
+              "en": "Keep the Talbiyah on your tongue on the way to Makkah and between rites.",
+              "ur": "مکہ جاتے ہوئے اور اعمال کے درمیان تلبیہ جاری رکھیں۔"
+            },
+            {
+              "en": "Stop the Talbiyah at the first pebble of Jamrat al-Aqabah.",
+              "ur": "جمرۂ عقبہ کی پہلی کنکری پر تلبیہ بند کر دیں۔"
+            }
+          ],
+          "duas": [
+            {
+              "title": {
+                "en": "The Talbiyah of the Prophet ﷺ",
+                "ur": "نبی ﷺ کا تلبیہ"
+              },
+              "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+              "transliteration": "Labbaika Allahumma labbaik, labbaika la sharika laka labbaik, innal-hamda wan-ni’mata laka wal-mulk, la sharika lak",
+              "translation": {
+                "en": "Here I am, O Allah, here I am. Here I am; You have no partner, here I am. Indeed all praise, grace and sovereignty belong to You. You have no partner.",
+                "ur": "حاضر ہوں، اے اللہ! میں حاضر ہوں۔ حاضر ہوں، تیرا کوئی شریک نہیں، میں حاضر ہوں۔ بے شک تمام تعریف، نعمت اور بادشاہی تیری ہی ہے۔ تیرا کوئی شریک نہیں۔"
+              },
+              "source": "Sahih al-Bukhari 1549 · Sahih Muslim 1184"
+            }
+          ]
+        },
+        {
+          "id": "hajj-tawaf",
+          "title": {
+            "en": "Arrival Tawaf",
+            "ur": "طوافِ قدوم"
+          },
+          "summary": {
+            "en": "On reaching Makkah, perform the Tawaf of arrival: seven circuits starting and ending at the Black Stone, keeping the Kaaba on your left. Between the Black Stone corner and the Station of Ibrahim recite 2:201. Pray two rakahs after the Tawaf and drink Zamzam.",
+            "ur": "مکہ پہنچ کر طوافِ قدوم کریں: حجرِ اسود سے شروع اور وہیں اختتام، کعبہ بائیں جانب رکھتے ہوئے سات چکر۔ حجرِ اسود کے کونے اور مقامِ ابراہیم کے درمیان 2:201 پڑھیں۔ طواف کے بعد دو رکعت نماز پڑھیں اور زمزم پئیں۔"
+          },
+          "checklist": [
+            {
+              "en": "Start each circuit facing the Black Stone, saying Allahu Akbar.",
+              "ur": "ہر چکر حجرِ اسود کی طرف رخ کر کے اللہ اکبر کہتے ہوئے شروع کریں۔"
+            },
+            {
+              "en": "Keep the Kaaba on your left and complete seven circuits at a calm pace.",
+              "ur": "کعبہ بائیں جانب رکھیں اور سات چکر سکون سے مکمل کریں۔"
+            },
+            {
+              "en": "Pray two rakahs after the Tawaf, then drink Zamzam.",
+              "ur": "طواف کے بعد دو رکعت نماز پڑھیں، پھر زمزم پئیں۔"
+            }
+          ],
+          "duas": [
+            {
+              "title": {
+                "en": "Between the Black Stone and the Station of Ibrahim",
+                "ur": "حجرِ اسود اور مقامِ ابراہیم کے درمیان"
+              },
+              "arabic": "وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ",
+              "transliteration": "Wa minhum mai yaqoolu rabbanaaa aatina fid dunyaa hasanatawn wa fil aakhirati hasanatanw wa qinaa azaaban Naar",
+              "translation": {
+                "en": "But among them is he who says, \"Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.\"",
+                "ur": "اور بعضے ایسے ہیں کہ دعا کرتے ہیں کہ پروردگار ہم کو دنیا میں بھی نعمت عطا فرما اور آخرت میں بھی نعمت بخشیو اور دوزخ کے عذاب سے محفوظ رکھیو"
+              },
+              "source": "Qur’an 2:201"
+            },
+            {
+              "title": {
+                "en": "While raising the foundations of the House",
+                "ur": "بیت اللہ کی بنیادیں اونچی کرتے وقت"
+              },
+              "arabic": "وَإِذْ يَرْفَعُ إِبْرَٰهِۦمُ ٱلْقَوَاعِدَ مِنَ ٱلْبَيْتِ وَإِسْمَٰعِيلُ رَبَّنَا تَقَبَّلْ مِنَّآ ۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
+              "transliteration": "Wa iz yarfa'u Ibraaheemul qawaa'ida minal Baitiwa Ismaa'eelu Rabbanaa taqabbal minnaa innaka Antas Samee'ul Aleem",
+              "translation": {
+                "en": "And [mention] when Abraham was raising the foundations of the House and [with him] Ishmael, [saying], \"Our Lord, accept [this] from us. Indeed You are the Hearing, the Knowing.",
+                "ur": "اور جب ابراہیم اور اسمٰعیل بیت الله کی بنیادیں اونچی کر رہے تھے (تو دعا کئے جاتے تھے کہ) اے پروردگار، ہم سے یہ خدمت قبول فرما۔ بےشک تو سننے والا (اور) جاننے والا ہے"
+              },
+              "source": "Qur’an 2:127"
+            }
+          ]
+        },
+        {
+          "id": "hajj-sai",
+          "title": {
+            "en": "Sa’i between Safa and Marwah",
+            "ur": "صفا و مروہ کا سعی"
+          },
+          "summary": {
+            "en": "Walk seven times between Safa and Marwah, starting at Safa. One direction counts as one. At each hill face the Kaaba and make dua. Men jog between the two green markers; women walk at their own pace.",
+            "ur": "صفا سے شروع کرتے ہوئے صفا و مروہ کے درمیان سات بار چلیں۔ ایک طرف سے دوسری طرف جانا ایک شمار ہوتا ہے۔ دونوں پہاڑیوں پر کعبہ کی طرف رخ کر کے دعا کریں۔ مرد دو سبز نشانوں کے درمیان دوڑیں؛ عورتیں اپنی رفتار سے چلیں۔"
+          },
+          "checklist": [
+            {
+              "en": "Begin at Safa, facing the Kaaba.",
+              "ur": "صفا سے کعبہ کی طرف رخ کر کے آغاز کریں۔"
+            },
+            {
+              "en": "Complete seven lengths, ending at Marwah.",
+              "ur": "سات چکر مکمل کریں، مروہ پر ختم ہوں۔"
+            },
+            {
+              "en": "Pause at Safa and Marwah for dua.",
+              "ur": "صفا اور مروہ پر دعا کے لیے رکیں۔"
+            }
+          ],
+          "duas": [
+            {
+              "title": {
+                "en": "Safa and Marwah are among the symbols of Allah",
+                "ur": "صفا و مروہ اللہ کی نشانیوں میں سے ہیں"
+              },
+              "arabic": "۞ إِنَّ ٱلصَّفَا وَٱلْمَرْوَةَ مِن شَعَآئِرِ ٱللَّهِ ۖ فَمَنْ حَجَّ ٱلْبَيْتَ أَوِ ٱعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَن يَطَّوَّفَ بِهِمَا ۚ وَمَن تَطَوَّعَ خَيْرًۭا فَإِنَّ ٱللَّهَ شَاكِرٌ عَلِيمٌ",
+              "transliteration": "Innas Safaa wal-Marwata min sha'aaa'iril laahi faman hajjal Baita awi'tamara falaa junaaha 'alaihi ai yattawwafa bihimaa; wa man tatawwa'a khairan fa innal laaha Shaakirun'Aleem",
+              "translation": {
+                "en": "Indeed, as-Safa and al-Marwah are among the symbols of Allah. So whoever makes Hajj to the House or performs 'umrah - there is no blame upon him for walking between them. And whoever volunteers good - then indeed, Allah is appreciative and Knowing.",
+                "ur": "بےشک (کوہ) صفا اور مروہ خدا کی نشانیوں میں سے ہیں۔ تو جو شخص خانہٴ کعبہ کا حج یا عمرہ کرے اس پر کچھ گناہ نہیں کہ دونوں کا طواف کرے۔ (بلکہ طواف ایک قسم کا نیک کام ہے) اور جو کوئی نیک کام کرے تو خدا قدر شناس اور دانا ہے"
+              },
+              "source": "Qur’an 2:158"
+            },
+            {
+              "title": {
+                "en": "Show us our rites",
+                "ur": "ہمیں عبادت کا طریقہ بتا"
+              },
+              "arabic": "رَبَّنَا وَٱجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَآ أُمَّةًۭ مُّسْلِمَةًۭ لَّكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَآ ۖ إِنَّكَ أَنتَ ٱلتَّوَّابُ ٱلرَّحِيمُ",
+              "transliteration": "Rabbanaa waj'alnaa muslimaini laka wa min zurriyyatinaaa ummatam muslimatal laka wa arinaa manaasikanaa wa tub 'alainaa innaka antat Tawwaabur Raheem",
+              "translation": {
+                "en": "Our Lord, and make us Muslims [in submission] to You and from our descendants a Muslim nation [in submission] to You. And show us our rites and accept our repentance. Indeed, You are the Accepting of repentance, the Merciful.",
+                "ur": "اے پروردگار، ہم کو اپنا فرمانبردار بنائے رکھیو۔ اور ہماری اولاد میں سے بھی ایک گروہ کو اپنا مطیع بنائے رہیو، اور (پروردگار) ہمیں طریق عبادت بتا اور ہمارے حال پر (رحم کے ساتھ) توجہ فرما۔ بے شک تو توجہ فرمانے والا مہربان ہے"
+              },
+              "source": "Qur’an 2:128"
+            }
+          ]
+        },
+        {
+          "id": "hajj-mina-8",
+          "title": {
+            "en": "Mina on the 8th",
+            "ur": "آٹھویں تاریخ منیٰ"
+          },
+          "summary": {
+            "en": "On 8 Dhu al-Hijjah (Yawm at-Tarwiyah) go to Mina in ihram and pray Dhuhr, Asr, Maghrib, Isha and the next Fajr there. The four-rakah prayers are shortened to two, each at its own time.",
+            "ur": "ذو الحجہ کی آٹھ تاریخ (یوم الترویہ) کو احرام میں منیٰ جائیں اور وہاں ظہر، عصر، مغرب، عشاء اور اگلی فجر ادا کریں۔ چار رکعت والی نمازیں دو رکعت کر دی جاتی ہیں، ہر ایک اپنے وقت پر۔"
+          },
+          "checklist": [
+            {
+              "en": "Move to Mina during the day in ihram.",
+              "ur": "دن میں احرام کے ساتھ منیٰ پہنچیں۔"
+            },
+            {
+              "en": "Pray shortened Dhuhr, Asr, Maghrib and Isha each at its time.",
+              "ur": "ظہر، عصر، مغرب اور عشاء ہر ایک اپنے وقت پر قصر کے ساتھ پڑھیں۔"
+            },
+            {
+              "en": "Spend the night there if you are able.",
+              "ur": "مقدور ہو تو رات وہیں گزاریں۔"
+            }
+          ],
+          "duas": []
+        },
+        {
+          "id": "hajj-arafah",
+          "title": {
+            "en": "Arafah",
+            "ur": "عرفہ"
+          },
+          "summary": {
+            "en": "The essential rite: on 9 Dhu al-Hijjah stay within the boundaries of Arafah from after Dhuhr until sunset, making dua with presence of heart. Pilgrims do not fast this day.",
+            "ur": "حج کا اہم ترین رکن: 9 ذو الحجہ کو ظہر کے بعد سے غروب آفتاب تک عرفہ کی حدود میں ٹھہریں اور دل کی موجودگی کے ساتھ دعا کریں۔ حاجی اس دن روزہ نہیں رکھتے۔"
+          },
+          "checklist": [
+            {
+              "en": "Make sure you are inside the boundary of Arafah.",
+              "ur": "یقین کریں کہ آپ عرفہ کی حدود کے اندر ہیں۔"
+            },
+            {
+              "en": "Combine Dhuhr and Asr, then make dua until sunset.",
+              "ur": "ظہر و عصر جمع کریں، پھر غروب آفتاب تک دعا کریں۔"
+            },
+            {
+              "en": "Turn to the Qibla and raise your hands in the afternoon.",
+              "ur": "دوپہر کے بعد قبلہ رخ ہو کر ہاتھ اٹھائیں۔"
+            }
+          ],
+          "duas": [
+            {
+              "title": {
+                "en": "The best dua of the Day of Arafah",
+                "ur": "یومِ عرفہ کی بہترین دعا"
+              },
+              "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+              "transliteration": "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu, wa huwa ‘ala kulli shai’in qadir",
+              "translation": {
+                "en": "None has the right to be worshipped but Allah, alone, without partner. To Him belongs the dominion and all praise, and He is powerful over all things.",
+                "ur": "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ اسی کے لیے بادشاہی اور اسی کے لیے تعریف ہے، اور وہ ہر چیز پر قادر ہے۔"
+              },
+              "source": "Jami’ at-Tirmidhi 3585 · hasan gharib"
+            }
+          ]
+        },
+        {
+          "id": "hajj-muzdalifah",
+          "title": {
+            "en": "Muzdalifah",
+            "ur": "مزدلفہ"
+          },
+          "summary": {
+            "en": "After sunset move to Muzdalifah, praying Maghrib and Isha on arrival, then spend the night. Pray Fajr early and make dua facing the Qibla until daylight. Collect at least seven pebbles for the next day.",
+            "ur": "غروب آفتاب کے بعد مزدلفہ جائیں، پہنچ کر مغرب و عشاء پڑھیں، پھر رات وہیں گزاریں۔ فجر سویرے پڑھیں اور اجالے تک قبلہ رخ ہو کر دعا کریں۔ اگلے دن کے لیے کم از کم سات کنکریاں جمع کریں۔"
+          },
+          "checklist": [
+            {
+              "en": "Do not pray Maghrib before reaching Muzdalifah.",
+              "ur": "مزدلفہ پہنچنے سے پہلے مغرب ادا نہ کریں۔"
+            },
+            {
+              "en": "Rest, pray Fajr early and make dua until sunrise.",
+              "ur": "آرام کریں، فجر سویرے پڑھیں اور طلوع آفتاب تک دعا کریں۔"
+            },
+            {
+              "en": "Gather at least seven pebbles.",
+              "ur": "کم از کم سات کنکریاں جمع کریں۔"
+            }
+          ],
+          "duas": [
+            {
+              "title": {
+                "en": "Remember Allah at al-Mash’ar al-Haram",
+                "ur": "مشعر حرام پر اللہ کا ذکر"
+              },
+              "arabic": "لَيْسَ عَلَيْكُمْ جُنَاحٌ أَن تَبْتَغُوا۟ فَضْلًۭا مِّن رَّبِّكُمْ ۚ فَإِذَآ أَفَضْتُم مِّنْ عَرَفَٰتٍۢ فَٱذْكُرُوا۟ ٱللَّهَ عِندَ ٱلْمَشْعَرِ ٱلْحَرَامِ ۖ وَٱذْكُرُوهُ كَمَا هَدَىٰكُمْ وَإِن كُنتُم مِّن قَبْلِهِۦ لَمِنَ ٱلضَّآلِّينَ",
+              "transliteration": "Laisa 'alaikum junaahun an tabtaghoo fad lam mir rabbikum; fa izaaa afadtum min 'Arafaatin fazkurul laaha 'indal-Mash'aril Haraami waz kuroohu kamaa hadaakum wa in kuntum min qablihee laminad daaaleen",
+              "translation": {
+                "en": "There is no blame upon you for seeking bounty from your Lord [during Hajj]. But when you depart from 'Arafat, remember Allah at al- Mash'ar al-Haram. And remember Him, as He has guided you, for indeed, you were before that among those astray.",
+                "ur": "اس کا تمہیں کچھ گناہ نہیں کہ (حج کے دنوں میں بذریعہ تجارت) اپنے پروردگار سے روزی طلب کرو اور جب عرفات سے واپس ہونے لگو تو مشعر حرام (یعنی مزدلفے) میں خدا کا ذکر کرو اور اس طرح ذکر کرو جس طرح اس نے تم کو سکھایا۔ اور اس سے پیشتر تم لوگ (ان طریقوں سے) محض ناواقف تھے"
+              },
+              "source": "Qur’an 2:198"
+            }
+          ]
+        },
+        {
+          "id": "hajj-ramy-10",
+          "title": {
+            "en": "Stoning Jamrat al-Aqabah",
+            "ur": "جمرۂ عقبہ کی رمی"
+          },
+          "summary": {
+            "en": "On 10 Dhu al-Hijjah stone the large jamrah near Mina with seven pebbles, saying Allahu Akbar with each throw. The Talbiyah stops at the first pebble. Do not stone the other two jamarat on this day.",
+            "ur": "10 ذو الحجہ کو منیٰ کے قریب بڑی جمرہ (عقبہ) کو سات کنکریاں ماریں، ہر کنکری پر اللہ اکبر کہیں۔ پہلی کنکری پر تلبیہ بند ہو جاتا ہے۔ اس دن باقی دو جمرات نہیں ماری جاتیں۔"
+          },
+          "checklist": [
+            {
+              "en": "Use seven small pebbles, one throw each.",
+              "ur": "سات چھوٹی کنکریاں استعمال کریں، ہر بار ایک۔"
+            },
+            {
+              "en": "Say Allahu Akbar with every throw.",
+              "ur": "ہر کنکری پر اللہ اکبر کہیں۔"
+            },
+            {
+              "en": "Keep your distance from the crowding if you are frail.",
+              "ur": "کمزوری ہو تو رش سے فاصلہ رکھیں۔"
+            }
+          ],
+          "duas": []
+        },
+        {
+          "id": "hajj-qurbani",
+          "title": {
+            "en": "Sacrifice (Hady)",
+            "ur": "قربانی (ہدی)"
+          },
+          "summary": {
+            "en": "After the stoning, offer the sacrifice, or arrange it through an official channel. Eat from it, give some away and feed the poor.",
+            "ur": "رمی کے بعد قربانی کریں یا کسی سرکاری ذریعے سے کرائیں۔ اس میں سے خود کھائیں، کچھ ہدیہ دیں اور فقیروں کو کھلائیں۔"
+          },
+          "checklist": [
+            {
+              "en": "Offer the hady, or confirm an official sacrifice on your behalf.",
+              "ur": "ہدی ادا کریں یا اپنی طرف سے سرکاری قربانی کی تصدیق کریں۔"
+            },
+            {
+              "en": "Say the name of Allah and the takbir over the animal.",
+              "ur": "جانور پر بسم اللہ اور اللہ اکبر کہیں۔"
+            }
+          ],
+          "duas": [
+            {
+              "title": {
+                "en": "At the sacrifice",
+                "ur": "قربانی کے وقت"
+              },
+              "arabic": "بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ",
+              "transliteration": "Bismillah, wallahu akbar",
+              "translation": {
+                "en": "In the name of Allah, and Allah is the Greatest.",
+                "ur": "اللہ کے نام سے، اور اللہ سب سے بڑا ہے۔"
+              },
+              "source": "Sahih al-Bukhari 5565 · Sahih Muslim 1966"
+            },
+            {
+              "title": {
+                "en": "My worship and my sacrifice are for Allah",
+                "ur": "میری عبادت اور قربانی اللہ کے لیے"
+              },
+              "arabic": "قُلْ إِنَّ صَلَاتِى وَنُسُكِى وَمَحْيَاىَ وَمَمَاتِى لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+              "transliteration": "Qul inna Salaatee wa nusukee wa mahyaaya wa mamaatee lillaahi Rabbil 'aalameen",
+              "translation": {
+                "en": "Say, \"Indeed, my prayer, my rites of sacrifice, my living and my dying are for Allah, Lord of the worlds.",
+                "ur": "(یہ بھی) کہہ دو کہ میری نماز اور میری عبادت اور میرا جینا اور میرا مرنا سب خدائے رب العالمین ہی کے لیے ہے"
+              },
+              "source": "Qur’an 6:162"
+            }
+          ]
+        },
+        {
+          "id": "hajj-halq",
+          "title": {
+            "en": "Halq or Taqsir",
+            "ur": "حلق یا تقصیر"
+          },
+          "summary": {
+            "en": "Shave the head or trim the hair. Men may shave (halq) or trim (taqsir); women trim a fingertip’s length. After this most ihram restrictions end, except marital relations.",
+            "ur": "سر منڈوائیں یا بال کٹوائیں۔ مرد حلق کر سکتے ہیں یا تقصیر؛ عورتیں ایک پور کے برابر کٹوائیں۔ اس کے بعد احرام کی بیشتر پابندیاں ختم ہو جاتی ہیں، سوائے ازدواجی تعلق کے۔"
+          },
+          "checklist": [
+            {
+              "en": "Shave or trim after the stoning and sacrifice.",
+              "ur": "رمی اور قربانی کے بعد حلق یا تقصیر کریں۔"
+            },
+            {
+              "en": "Women cut a fingertip’s length from the hair.",
+              "ur": "عورتیں ایک پور کے برابر بال کاٹیں۔"
+            }
+          ],
+          "duas": []
+        },
+        {
+          "id": "hajj-ifadah",
+          "title": {
+            "en": "Tawaf al-Ifadah",
+            "ur": "طوافِ افاضہ"
+          },
+          "summary": {
+            "en": "The essential Tawaf of Hajj, performed on the 10th or later, normally in ordinary clothes. If you have not yet done Sa’i for Hajj, it follows this Tawaf.",
+            "ur": "حج کا فرض طواف، دسویں تاریخ یا اس کے بعد عام کپڑوں میں ادا ہوتا ہے۔ اگر حج کی سعی ابھی نہیں کی تو یہ اس طواف کے بعد ہوتی ہے۔"
+          },
+          "checklist": [
+            {
+              "en": "Perform seven circuits and two rakahs.",
+              "ur": "سات چکر اور دو رکعت ادا کریں۔"
+            },
+            {
+              "en": "Do the Sa’i after it if you have not yet done so.",
+              "ur": "اگر سعی نہیں کی تو اس کے بعد کریں۔"
+            },
+            {
+              "en": "Once done, marital relations become lawful again.",
+              "ur": "اس کے بعد ازدواجی تعلق حلال ہو جاتا ہے۔"
+            }
+          ],
+          "duas": [
+            {
+              "title": {
+                "en": "The House and the pilgrimage",
+                "ur": "بیت اللہ اور حج"
+              },
+              "arabic": "فِيهِ ءَايَٰتٌۢ بَيِّنَٰتٌۭ مَّقَامُ إِبْرَٰهِيمَ ۖ وَمَن دَخَلَهُۥ كَانَ ءَامِنًۭا ۗ وَلِلَّهِ عَلَى ٱلنَّاسِ حِجُّ ٱلْبَيْتِ مَنِ ٱسْتَطَاعَ إِلَيْهِ سَبِيلًۭا ۚ وَمَن كَفَرَ فَإِنَّ ٱللَّهَ غَنِىٌّ عَنِ ٱلْعَٰلَمِينَ",
+              "transliteration": "Feehi Aayaatum baiyinaatum Maqaamu Ibraaheema wa man dakhalahoo kaana aaminaa; wa lillaahi 'alan naasi Hijjul Baiti manis tataa'a ilaihi sabeelaa; wa man kafara fa innal laaha ghaniyyun 'anil 'aalameen",
+              "translation": {
+                "en": "In it are clear signs [such as] the standing place of Abraham. And whoever enters it shall be safe. And [due] to Allah from the people is a pilgrimage to the House - for whoever is able to find thereto a way. But whoever disbelieves - then indeed, Allah is free from need of the worlds.",
+                "ur": "اس میں کھلی ہوئی نشانیاں ہیں جن میں سے ایک ابراہیم کے کھڑے ہونے کی جگہ ہے جو شخص اس (مبارک) گھر میں داخل ہوا اس نے امن پا لیا اور لوگوں پر خدا کا حق (یعنی فرض) ہے کہ جو اس گھر تک جانے کا مقدور رکھے وہ اس کا حج کرے اور جو اس حکم کی تعمیل نہ کرے گا تو خدا بھی اہلِ عالم سے بے نیاز ہے"
+              },
+              "source": "Qur’an 3:97"
+            }
+          ]
+        },
+        {
+          "id": "hajj-tashriq",
+          "title": {
+            "en": "Days of Tashriq in Mina",
+            "ur": "منیٰ میں ایامِ تشریق"
+          },
+          "summary": {
+            "en": "Stay in Mina on the 11th, 12th and optionally the 13th. After Dhuhr each day, stone the three jamarat in order, smallest first, saying Allahu Akbar with each pebble. Leaving after the 12th stoning is permitted.",
+            "ur": "11، 12 اور اختیاراً 13 تاریخ کو منیٰ میں قیام کریں۔ ہر دن ظہر کے بعد تینوں جمرات کو ترتیب سے ماریں، چھوٹی سے شروع کرتے ہوئے، ہر کنکری پر اللہ اکبر کہیں۔ 12 تاریخ کی رمی کے بعد جانے کی اجازت ہے۔"
+          },
+          "checklist": [
+            {
+              "en": "Stone the small, middle and large jamarat in order.",
+              "ur": "چھوٹی، درمیانی اور بڑی جمرات بالترتیب ماریں۔"
+            },
+            {
+              "en": "Make dua after stoning the small and middle jamarat.",
+              "ur": "چھوٹی اور درمیانی جمرات کے بعد دعا کریں۔"
+            },
+            {
+              "en": "Once you leave Mina, the farewell Tawaf remains.",
+              "ur": "منیٰ سے روانگی کے بعد طوافِ وداع باقی ہے۔"
+            }
+          ],
+          "duas": []
+        },
+        {
+          "id": "hajj-wada",
+          "title": {
+            "en": "Farewell Tawaf",
+            "ur": "طوافِ وداع"
+          },
+          "summary": {
+            "en": "The farewell Tawaf is the last act before leaving Makkah. Women who are menstruating are excused from it.",
+            "ur": "مکہ سے روانگی سے پہلے آخری عمل طوافِ وداع ہے۔ حائضہ عورتیں اس سے مستثنیٰ ہیں۔"
+          },
+          "checklist": [
+            {
+              "en": "Make the farewell Tawaf shortly before leaving.",
+              "ur": "روانگی سے کچھ پہلے طوافِ وداع کریں۔"
+            },
+            {
+              "en": "Make a closing dua for acceptance.",
+              "ur": "قبولیت کی آخری دعا کریں۔"
+            }
+          ],
+          "duas": []
+        }
+      ]
+    },
+    {
+      "id": "umrah",
+      "title": {
+        "en": "Umrah",
+        "ur": "عمرہ"
+      },
+      "summary": {
+        "en": "The lesser pilgrimage, performed at any time of year: Ihram, Talbiyah, Tawaf, Sa’i and Halq or Taqsir. It usually takes a few hours.",
+        "ur": "چھوٹا حج، سال کے کسی بھی وقت: احرام، تلبیہ، طواف، سعی اور حلق یا تقصیر۔ عموماً چند گھنٹوں میں ادا ہو جاتا ہے۔"
+      },
+      "steps": [
+        {
+          "id": "umrah-ihram",
+          "title": {
+            "en": "Ihram & intention",
+            "ur": "احرام اور نیت"
+          },
+          "summary": {
+            "en": "At the miqat, bathe, wear the ihram garments, pray two rakahs and make the intention for Umrah. The same ihram restrictions apply until the hair is cut.",
+            "ur": "میقات پر غسل کریں، احرام کے کپڑے پہنیں، دو رکعت نماز پڑھیں اور عمرہ کی نیت کریں۔ بال کٹوانے تک وہی احرام کی پابندیاں لاگو رہتی ہیں۔"
+          },
+          "checklist": [
+            {
+              "en": "Enter ihram at or before the miqat.",
+              "ur": "میقات پر یا اس سے پہلے احرام باندھیں۔"
+            },
+            {
+              "en": "Avoid perfume, cutting hair or nails, and marital relations.",
+              "ur": "خوشبو، بال یا ناخن کاٹنے اور ازدواجی تعلق سے بچیں۔"
+            }
+          ],
+          "duas": []
+        },
+        {
+          "id": "umrah-talbiyah",
+          "title": {
+            "en": "Talbiyah",
+            "ur": "تلبیہ"
+          },
+          "summary": {
+            "en": "Repeat the Talbiyah on the way to Makkah until you begin the Tawaf.",
+            "ur": "مکہ جاتے ہوئے تلبیہ دہرائیں، طواف شروع ہونے تک۔"
+          },
+          "checklist": [
+            {
+              "en": "Keep the Talbiyah until the Tawaf begins.",
+              "ur": "طواف شروع ہونے تک تلبیہ جاری رکھیں۔"
+            }
+          ],
+          "duas": [
+            {
+              "title": {
+                "en": "The Talbiyah of the Prophet ﷺ",
+                "ur": "نبی ﷺ کا تلبیہ"
+              },
+              "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+              "transliteration": "Labbaika Allahumma labbaik, labbaika la sharika laka labbaik, innal-hamda wan-ni’mata laka wal-mulk, la sharika lak",
+              "translation": {
+                "en": "Here I am, O Allah, here I am. Here I am; You have no partner, here I am. Indeed all praise, grace and sovereignty belong to You. You have no partner.",
+                "ur": "حاضر ہوں، اے اللہ! میں حاضر ہوں۔ حاضر ہوں، تیرا کوئی شریک نہیں، میں حاضر ہوں۔ بے شک تمام تعریف، نعمت اور بادشاہی تیری ہی ہے۔ تیرا کوئی شریک نہیں۔"
+              },
+              "source": "Sahih al-Bukhari 1549 · Sahih Muslim 1184"
+            }
+          ]
+        },
+        {
+          "id": "umrah-tawaf",
+          "title": {
+            "en": "Tawaf",
+            "ur": "طواف"
+          },
+          "summary": {
+            "en": "Seven circuits around the Kaaba starting at the Black Stone, keeping it on your left. Between the Black Stone corner and the Station of Ibrahim recite 2:201. Pray two rakahs afterwards and drink Zamzam.",
+            "ur": "حجرِ اسود سے شروع کرتے ہوئے کعبہ کے سات چکر، کعبہ بائیں جانب رکھتے ہوئے۔ حجرِ اسود کے کونے اور مقامِ ابراہیم کے درمیان 2:201 پڑھیں۔ بعد میں دو رکعت نماز پڑھیں اور زمزم پئیں۔"
+          },
+          "checklist": [
+            {
+              "en": "Start each circuit at the Black Stone saying Allahu Akbar.",
+              "ur": "ہر چکر حجرِ اسود سے اللہ اکبر کہتے ہوئے شروع کریں۔"
+            },
+            {
+              "en": "Complete seven circuits.",
+              "ur": "سات چکر مکمل کریں۔"
+            },
+            {
+              "en": "Pray two rakahs after the Tawaf.",
+              "ur": "طواف کے بعد دو رکعت نماز پڑھیں۔"
+            }
+          ],
+          "duas": [
+            {
+              "title": {
+                "en": "Between the Black Stone and the Station of Ibrahim",
+                "ur": "حجرِ اسود اور مقامِ ابراہیم کے درمیان"
+              },
+              "arabic": "وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ",
+              "transliteration": "Wa minhum mai yaqoolu rabbanaaa aatina fid dunyaa hasanatawn wa fil aakhirati hasanatanw wa qinaa azaaban Naar",
+              "translation": {
+                "en": "But among them is he who says, \"Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.\"",
+                "ur": "اور بعضے ایسے ہیں کہ دعا کرتے ہیں کہ پروردگار ہم کو دنیا میں بھی نعمت عطا فرما اور آخرت میں بھی نعمت بخشیو اور دوزخ کے عذاب سے محفوظ رکھیو"
+              },
+              "source": "Qur’an 2:201"
+            }
+          ]
+        },
+        {
+          "id": "umrah-sai",
+          "title": {
+            "en": "Sa’i",
+            "ur": "سعی"
+          },
+          "summary": {
+            "en": "Seven lengths between Safa and Marwah, starting at Safa. At each hill face the Kaaba and make dua. Men jog between the green markers.",
+            "ur": "صفا سے شروع کرتے ہوئے صفا و مروہ کے درمیان سات چکر۔ ہر پہاڑی پر کعبہ کی طرف رخ کر کے دعا کریں۔ مرد سبز نشانوں کے درمیان دوڑیں۔"
+          },
+          "checklist": [
+            {
+              "en": "Begin at Safa and end at Marwah after seven lengths.",
+              "ur": "صفا سے شروع کریں اور سات چکروں کے بعد مروہ پر ختم کریں۔"
+            },
+            {
+              "en": "Make dua at Safa and Marwah.",
+              "ur": "صفا اور مروہ پر دعا کریں۔"
+            }
+          ],
+          "duas": [
+            {
+              "title": {
+                "en": "Safa and Marwah are among the symbols of Allah",
+                "ur": "صفا و مروہ اللہ کی نشانیوں میں سے ہیں"
+              },
+              "arabic": "۞ إِنَّ ٱلصَّفَا وَٱلْمَرْوَةَ مِن شَعَآئِرِ ٱللَّهِ ۖ فَمَنْ حَجَّ ٱلْبَيْتَ أَوِ ٱعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَن يَطَّوَّفَ بِهِمَا ۚ وَمَن تَطَوَّعَ خَيْرًۭا فَإِنَّ ٱللَّهَ شَاكِرٌ عَلِيمٌ",
+              "transliteration": "Innas Safaa wal-Marwata min sha'aaa'iril laahi faman hajjal Baita awi'tamara falaa junaaha 'alaihi ai yattawwafa bihimaa; wa man tatawwa'a khairan fa innal laaha Shaakirun'Aleem",
+              "translation": {
+                "en": "Indeed, as-Safa and al-Marwah are among the symbols of Allah. So whoever makes Hajj to the House or performs 'umrah - there is no blame upon him for walking between them. And whoever volunteers good - then indeed, Allah is appreciative and Knowing.",
+                "ur": "بےشک (کوہ) صفا اور مروہ خدا کی نشانیوں میں سے ہیں۔ تو جو شخص خانہٴ کعبہ کا حج یا عمرہ کرے اس پر کچھ گناہ نہیں کہ دونوں کا طواف کرے۔ (بلکہ طواف ایک قسم کا نیک کام ہے) اور جو کوئی نیک کام کرے تو خدا قدر شناس اور دانا ہے"
+              },
+              "source": "Qur’an 2:158"
+            }
+          ]
+        },
+        {
+          "id": "umrah-halq",
+          "title": {
+            "en": "Halq or Taqsir",
+            "ur": "حلق یا تقصیر"
+          },
+          "summary": {
+            "en": "Men shave or trim; women trim a fingertip’s length. With this the Umrah is complete and the ihram restrictions end.",
+            "ur": "مرد حلق یا تقصیر کریں؛ عورتیں ایک پور کے برابر کاٹیں۔ اس کے ساتھ عمرہ مکمل اور احرام کی پابندیاں ختم ہو جاتی ہیں۔"
+          },
+          "checklist": [
+            {
+              "en": "Cut the hair after completing the Sa’i.",
+              "ur": "سعی مکمل کرنے کے بعد بال کٹوائیں۔"
+            },
+            {
+              "en": "Change out of ihram afterwards.",
+              "ur": "اس کے بعد احرام کے کپڑے بدلیں۔"
+            }
+          ],
+          "duas": []
+        }
+      ]
+    }
+  ]
+}

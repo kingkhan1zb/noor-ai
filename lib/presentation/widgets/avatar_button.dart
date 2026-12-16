@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/l10n/noor_l10n.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/noor_icons.dart';
 import '../../state/media_controller.dart';
+import '../screens/profile_screen.dart';
 
 class AvatarButton extends StatelessWidget {
   const AvatarButton({super.key});
@@ -70,6 +72,7 @@ class _AvatarSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final media = context.watch<MediaController>();
     final theme = Theme.of(context);
+    final strings = context.strings;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
@@ -77,27 +80,40 @@ class _AvatarSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text('Profile photo', style: theme.textTheme.titleLarge),
-          const SizedBox(height: 8),
-          Text(
-            'Stored in your private Supabase bucket (only you can change it).',
-            style: theme.textTheme.bodyMedium,
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.account_circle_outlined),
+            title: Text(strings.t('profile.title')),
+            subtitle: Text(strings.t('profile.avatarSubtitle')),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () {
+              final navigator = Navigator.of(context);
+              navigator.pop();
+              navigator.push(
+                MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
+              );
+            },
           ),
+          const Divider(height: 1),
+          const SizedBox(height: 12),
+          Text(strings.t('profile.photoTitle'), style: theme.textTheme.titleLarge),
+          const SizedBox(height: 8),
+          Text(strings.t('profile.photoSubtitle'), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
           ListTile(
             leading: const Icon(Icons.photo_camera_outlined),
-            title: const Text('Choose a photo'),
+            title: Text(strings.t('profile.choosePhoto')),
             onTap: media.available && !media.busy ? media.uploadAvatar : null,
           ),
           if (media.avatarUrl != null)
             ListTile(
               leading: const Icon(Icons.delete_outline),
-              title: const Text('Remove photo'),
+              title: Text(strings.t('profile.removePhoto')),
               onTap: media.available && !media.busy ? media.removeAvatar : null,
             ),
           if (!media.available)
             Text(
-              'Supabase storage is not configured. Add credentials to .env.',
+              strings.t('profile.storageMissing'),
               style: TextStyle(color: theme.colorScheme.error),
             ),
           if (media.busy) const LinearProgressIndicator(),

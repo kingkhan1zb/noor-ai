@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher long-press shortcuts. Each intent carries a noorai://shortcut/<action>
+  deep link that the Flutter shell routes to a tab or screen.
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="continue_reading"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/shortcut_continue_reading"
+        android:shortcutLongLabel="@string/shortcut_continue_reading_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="noorai://shortcut/read"
+            android:targetPackage="com.noorai.noor_ai"
+            android:targetClass="com.noorai.noor_ai.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="tasbih"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/shortcut_tasbih"
+        android:shortcutLongLabel="@string/shortcut_tasbih_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="noorai://shortcut/tasbih"
+            android:targetPackage="com.noorai.noor_ai"
+            android:targetClass="com.noorai.noor_ai.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="prayer_times"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/shortcut_prayer"
+        android:shortcutLongLabel="@string/shortcut_prayer_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="noorai://shortcut/prayer"
+            android:targetPackage="com.noorai.noor_ai"
+            android:targetClass="com.noorai.noor_ai.MainActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive-icon foreground: the Noor mark, an emerald medallion with a gold
+  crescent and an open book. Drawn on the 108dp adaptive grid; the artwork stays
+  inside the 66dp safe zone.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Emerald medallion -->
+    <path
+        android:fillColor="#0F6B54"
+        android:pathData="M24,54 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0 z" />
+
+    <!-- Gold hairline ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M27,54 a27,27 0 1,0 54,0 a27,27 0 1,0 -54,0 z"
+        android:strokeAlpha="0.7"
+        android:strokeColor="#B8892B"
+        android:strokeWidth="0.9" />
+
+    <!-- Crescent (outer disc minus an offset disc) -->
+    <path
+        android:fillColor="#E0B955"
+        android:fillType="evenOdd"
+        android:pathData="M33,44 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0 z M43,38 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0 z" />
+
+    <!-- Star sparkle -->
+    <path
+        android:fillColor="#FBF6EA"
+        android:pathData="M69,24 Q70,29 75,30 Q70,31 69,36 Q68,31 63,30 Q68,29 69,24 Z" />
+
+    <!-- Open book -->
+    <path
+        android:fillColor="#FBF6EA"
+        android:pathData="M33,66 C41,62.5 47.5,62.5 54,66.5 C60.5,62.5 67,62.5 75,66 L75,77 C67,73.5 60.5,73.5 54,77.5 C47.5,73.5 41,73.5 33,77 Z" />
+
+    <!-- Spine -->
+    <path
+        android:fillColor="#0F6B54"
+        android:pathData="M53.2,66.5 h1.6 v11 h-1.6 z" />
+</vector>

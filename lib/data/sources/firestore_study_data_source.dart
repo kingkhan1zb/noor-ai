@@ -13,12 +13,14 @@ class FirestoreStudyDataSource implements StudyRemoteDataSource {
   static const List<String> userCollections = <String>[
     'bookmarks',
     'readingProgress',
+    'readingLog',
     'tajweedProgress',
     'hifzPlans',
     'memorizedVerses',
     'revisionLogs',
     'aiPlans',
     'quizzes',
+    'verseNotes',
   ];
 
   /// Enables native offline persistence. Web uses its own cache and cannot set

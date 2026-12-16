@@ -4,10 +4,13 @@ import 'package:provider/provider.dart';
 import '../../../data/models/quran_models.dart';
 import '../../../domain/services/tajweed_annotation_parser.dart';
 import '../../../state/study_controller.dart';
+import '../../../core/l10n/learning_strings.dart';
+import '../../../core/l10n/tajweed_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/noor_icons.dart';
 import '../../../core/theme/noor_motion.dart';
 import '../media/recitations_screen.dart';
+import '../learning/lesson_list_screen.dart';
 import '../../widgets/disclaimer_banner.dart';
 import '../../widgets/noor_ornaments.dart';
 import '../../widgets/tajweed_text.dart';
@@ -34,10 +37,10 @@ class TajweedScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tajweed'),
+        title: Text(context.tajweed('tajweed.title')),
         actions: <Widget>[
           IconButton(
-            tooltip: 'My recitations',
+            tooltip: context.tajweed('tajweed.myRecitations'),
             icon: const NoorIcon(NoorGlyph.microphone, size: 22),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -80,14 +83,14 @@ class TajweedScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Text(
-                                'Read with Tajweed',
+                                context.tajweed('tajweed.readWithTajweed'),
                                 style: theme.textTheme.headlineSmall?.copyWith(
                                   fontFamily: NoorFonts.heading,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                               Text(
-                                'Colour-coded annotations from a verified Quran edition.',
+                                context.tajweed('tajweed.readWithTajweedSubtitle'),
                                 style: theme.textTheme.bodySmall,
                               ),
                             ],
@@ -101,7 +104,7 @@ class TajweedScreen extends StatelessWidget {
                     NoorFadeRise(
                       delay: const Duration(milliseconds: 60),
                       child: SoftCard(
-                        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+                        padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 20, 18),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: <Widget>[
@@ -111,11 +114,13 @@ class TajweedScreen extends StatelessWidget {
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
-                                    'Colour legend · sample ${sample.ref}',
+                                    context.tajweed('tajweed.colourLegendSample', <String, String>{
+                                      'ref': sample.ref,
+                                    }),
                                     style: theme.textTheme.titleMedium,
                                   ),
                                 ),
-                                const NoorBadge(label: 'Verified'),
+                                NoorBadge(label: context.tajweed('tajweed.verified')),
                               ],
                             ),
                             const SizedBox(height: 14),
@@ -148,9 +153,9 @@ class TajweedScreen extends StatelessWidget {
                   ],
                   NoorFadeRise(
                     delay: const Duration(milliseconds: 100),
-                    child: const SectionHeader(
-                      title: 'Rule-by-rule lessons',
-                      subtitle: 'Colour is always paired with the rule name.',
+                    child: SectionHeader(
+                      title: context.tajweed('tajweed.ruleByRuleLessons'),
+                      subtitle: context.tajweed('tajweed.ruleByRuleLessonsSubtitle'),
                       arabic: 'التجويد',
                     ),
                   ),
@@ -196,8 +201,10 @@ class TajweedScreen extends StatelessWidget {
                                     const SizedBox(height: 2),
                                     Text(
                                       progress == null
-                                          ? '${rule.summary} · Not started'
-                                          : '${rule.summary} · ${progress.attempts} answers',
+                                          ? '${rule.summary} · ${context.tajweed('tajweed.notStarted')}'
+                                          : '${rule.summary} · ${context.tajweed('tajweed.answersCount', <String, String>{
+                                              'count': '${progress.attempts}',
+                                            })}',
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                       style: theme.textTheme.bodySmall,
@@ -218,13 +225,70 @@ class TajweedScreen extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              Icon(Icons.chevron_right_rounded, color: theme.colorScheme.onSurfaceVariant),
+                              Icon(
+                                Directionality.of(context) == TextDirection.rtl
+                                    ? Icons.chevron_left_rounded
+                                    : Icons.chevron_right_rounded,
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
                             ],
                           ),
                         ),
                       ),
                     );
                   }),
+                  const SizedBox(height: 6),
+                  NoorFadeRise(
+                    delay: const Duration(milliseconds: 220),
+                    child: SoftCard(
+                      padding: const EdgeInsets.all(16),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const LessonListScreen(),
+                        ),
+                      ),
+                      child: Row(
+                        children: <Widget>[
+                          Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: noor.gold.withValues(alpha: 0.12),
+                              border: Border.all(color: noor.gold.withValues(alpha: 0.35)),
+                            ),
+                            child: Center(
+                              child: NoorIcon(NoorGlyph.book, size: 22, color: noor.goldInk),
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Text(
+                                  context.learning('learning.title'),
+                                  style: theme.textTheme.titleSmall,
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  context.learning('learning.subtitle'),
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Icon(
+                            Directionality.of(context) == TextDirection.rtl
+                                ? Icons.chevron_left_rounded
+                                : Icons.chevron_right_rounded,
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: 10),
                   const DisclaimerBanner(compact: true),
                 ],

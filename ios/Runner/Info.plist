@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Noor Ai</string>
+	<string>Noor AI</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -32,6 +32,8 @@
 	<string>Noor AI uses the camera only if you choose to take a profile photo.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Noor AI uses your photo library only if you choose a profile photo.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Noor AI uses your location to show prayer times and the Qibla direction.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -53,6 +55,17 @@
 			</array>
 		</dict>
 	</dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.noorai.noor_ai</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>noorai</string>
+			</array>
+		</dict>
+	</array>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

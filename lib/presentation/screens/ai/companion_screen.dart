@@ -1,10 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/l10n/companion_strings.dart';
+import '../../../core/l10n/misc_strings.dart';
+import '../../../core/l10n/noor_l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/noor_icons.dart';
 import '../../../core/theme/noor_motion.dart';
 import '../../../data/models/user_models.dart';
+import '../../../data/sources/chat_history_store.dart';
+import '../../../data/sources/transcription_client.dart';
 import '../../../state/ai_controller.dart';
 import '../../../state/study_controller.dart';
 import '../reading/reader_screen.dart';
@@ -21,11 +28,243 @@ class CompanionScreen extends StatefulWidget {
 
 class _CompanionScreenState extends State<CompanionScreen> {
   final _request = TextEditingController();
+  final TranscriptionClient _transcription = TranscriptionClient();
+  Timer? _timer;
+  Duration _elapsed = Duration.zero;
+  bool _recording = false;
+  bool _transcribing = false;
+  bool _historyRequested = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_historyRequested) return;
+    _historyRequested = true;
+    unawaited(context.read<AiController>().loadHistory());
+  }
 
   @override
   void dispose() {
+    _timer?.cancel();
+    unawaited(_disposeTranscription());
     _request.dispose();
     super.dispose();
+  }
+
+  Future<void> _disposeTranscription() async {
+    await _transcription.cancel();
+    await _transcription.dispose();
+  }
+
+  String _clock(Duration duration) {
+    final minutes = duration.inMinutes.toString().padLeft(2, '0');
+    final seconds = (duration.inSeconds % 60).toString().padLeft(2, '0');
+    return '$minutes:$seconds';
+  }
+
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  String _voiceError(TranscriptionException error) {
+    final strings = context.strings;
+    return switch (error.code) {
+      TranscriptionError.unsupported => strings.companion('companion.voice.unsupported'),
+      TranscriptionError.notConfigured => strings.companion('companion.voice.notConfigured'),
+      TranscriptionError.permission => strings.companion('companion.voice.permission'),
+      TranscriptionError.empty => strings.companion('companion.voice.empty'),
+      TranscriptionError.network ||
+      TranscriptionError.timeout =>
+        strings.companion('companion.voice.network'),
+      _ => strings
+          .companion('companion.voice.failed')
+          .replaceFirst('{reason}', error.message),
+    };
+  }
+
+  Future<void> _toggleRecording() async {
+    if (_transcribing) return;
+    if (_recording) {
+      await _stopRecording();
+      return;
+    }
+    try {
+      await _transcription.start();
+      if (!mounted) {
+        await _transcription.cancel();
+        return;
+      }
+      setState(() {
+        _recording = true;
+        _elapsed = Duration.zero;
+      });
+      final startedAt = DateTime.now();
+      _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted) return;
+        setState(() => _elapsed = DateTime.now().difference(startedAt));
+      });
+    } on TranscriptionException catch (error) {
+      if (!mounted) return;
+      _showMessage(_voiceError(error));
+    }
+  }
+
+  Future<void> _stopRecording() async {
+    _timer?.cancel();
+    _timer = null;
+    setState(() {
+      _recording = false;
+      _transcribing = true;
+    });
+    try {
+      final text = await _transcription.stopAndTranscribe();
+      if (!mounted) return;
+      if (text.trim().isEmpty) {
+        _showMessage(context.strings.companion('companion.voice.empty'));
+        return;
+      }
+      _request.text = text.trim();
+      _request.selection = TextSelection.collapsed(offset: _request.text.length);
+    } on TranscriptionException catch (error) {
+      if (mounted) _showMessage(_voiceError(error));
+    } finally {
+      if (mounted) setState(() => _transcribing = false);
+    }
+  }
+
+  Future<void> _openHistory(AiController ai) async {
+    final strings = context.strings;
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheetContext) {
+        return SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.7,
+            ),
+            child: ChangeNotifierProvider<AiController>.value(
+              value: ai,
+              child: Consumer<AiController>(
+                builder: (context, controller, _) {
+                  final conversations = controller.conversations;
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 10, 6),
+                        child: Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: Text(
+                                strings.companion('companion.history.title'),
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                            ),
+                            TextButton.icon(
+                              onPressed: () {
+                                controller.newConversation();
+                                Navigator.of(sheetContext).pop();
+                              },
+                              icon: const Icon(Icons.add_comment_outlined, size: 18),
+                              label: Text(strings.companion('companion.history.new')),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Flexible(
+                        child: conversations.isEmpty
+                            ? Padding(
+                                padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 20, 28),
+                                child: Text(
+                                  strings.companion('companion.history.empty'),
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                              )
+                            : ListView.builder(
+                                shrinkWrap: true,
+                                itemCount: conversations.length,
+                                itemBuilder: (context, index) {
+                                  final conversation = conversations[index];
+                                  final title = conversation.title.trim().isEmpty
+                                      ? strings.companion('companion.history.untitled')
+                                      : conversation.title;
+                                  final active =
+                                      controller.activeConversation?.id == conversation.id;
+                                  return ListTile(
+                                    selected: active,
+                                    leading: Icon(
+                                      active
+                                          ? Icons.chat_bubble_rounded
+                                          : Icons.chat_bubble_outline_rounded,
+                                    ),
+                                    title: Text(
+                                      title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    subtitle: Text(
+                                      strings
+                                          .companion('companion.history.messages')
+                                          .replaceFirst(
+                                            '{count}',
+                                            '${conversation.messages.length}',
+                                          ),
+                                    ),
+                                    trailing: IconButton(
+                                      tooltip: strings.companion('companion.history.delete'),
+                                      onPressed: () => _confirmDelete(
+                                        sheetContext,
+                                        controller,
+                                        conversation,
+                                      ),
+                                      icon: const Icon(Icons.delete_outline_rounded),
+                                    ),
+                                    onTap: () {
+                                      unawaited(controller.loadConversation(conversation.id));
+                                      Navigator.of(sheetContext).pop();
+                                    },
+                                  );
+                                },
+                              ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _confirmDelete(
+    BuildContext context,
+    AiController controller,
+    Conversation conversation,
+  ) async {
+    final strings = context.strings;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(strings.companion('companion.history.deleteTitle')),
+        content: Text(strings.companion('companion.history.deleteBody')),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(strings.t('common.cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(strings.companion('companion.history.delete')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) await controller.deleteConversation(conversation.id);
   }
 
   @override
@@ -34,14 +273,28 @@ class _CompanionScreenState extends State<CompanionScreen> {
     final study = context.watch<StudyController>();
     final theme = Theme.of(context);
     final noor = NoorTheme.of(context);
+    final strings = context.strings;
     final plan = ai.selected;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Study companion'),
+        title: Text(strings.misc('misc.companion.title')),
         actions: <Widget>[
+          IconButton(
+            tooltip: strings.companion('companion.history.title'),
+            onPressed: () => _openHistory(ai),
+            icon: const Icon(Icons.history_rounded),
+          ),
+          IconButton(
+            tooltip: strings.companion('companion.history.new'),
+            onPressed: () {
+              ai.newConversation();
+              _request.clear();
+            },
+            icon: const Icon(Icons.add_comment_outlined),
+          ),
           Padding(
-            padding: const EdgeInsets.only(right: 18),
+            padding: const EdgeInsetsDirectional.only(end: 18),
             child: NoorIcon(NoorGlyph.noor, size: 22, color: noor.goldInk),
           ),
         ],
@@ -49,21 +302,21 @@ class _CompanionScreenState extends State<CompanionScreen> {
       body: Column(
         children: <Widget>[
           const Padding(
-            padding: EdgeInsets.fromLTRB(20, 8, 20, 6),
+            padding: EdgeInsetsDirectional.fromSTEB(20, 8, 20, 6),
             child: DisclaimerBanner(),
           ),
           Expanded(
             child: NoorPage(
               scrollable: true,
               maxWidth: 760,
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 32),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   const _IntroBubble(),
                   const SizedBox(height: 16),
                   SoftCard(
-                    padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+                    padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 18, 14),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
@@ -71,29 +324,107 @@ class _CompanionScreenState extends State<CompanionScreen> {
                           children: <Widget>[
                             const NoorAvatar(size: 30),
                             const SizedBox(width: 10),
-                            Text('Ask for a study plan', style: theme.textTheme.titleMedium),
+                            Text(
+                              strings.misc('misc.companion.askPlan'),
+                              style: theme.textTheme.titleMedium,
+                            ),
                           ],
                         ),
                         const SizedBox(height: 12),
+                        if (_recording) ...<Widget>[
+                          Row(
+                            children: <Widget>[
+                              Container(
+                                width: 10,
+                                height: 10,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: theme.colorScheme.error,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  '${strings.companion('companion.voice.recording')} · ${_clock(_elapsed)}',
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ),
+                              TextButton.icon(
+                                onPressed: _stopRecording,
+                                icon: const Icon(Icons.stop_rounded, size: 18),
+                                label: Text(strings.companion('companion.voice.stop')),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                        ],
+                        if (_transcribing) ...<Widget>[
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(bottom: 8),
+                            child: Row(
+                              children: <Widget>[
+                                const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  strings.companion('companion.voice.transcribing'),
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                         TextField(
                           controller: _request,
                           maxLines: 3,
                           maxLength: 240,
-                          decoration: const InputDecoration(
-                            hintText: 'e.g. Help me review my due verses in 20 minutes',
-                            prefixIcon: Icon(Icons.edit_note_rounded),
+                          decoration: InputDecoration(
+                            hintText: strings.misc('misc.companion.hint'),
+                            prefixIcon: const Icon(Icons.edit_note_rounded),
+                            suffixIcon: !_transcription.supported
+                                ? null
+                                : Padding(
+                                    padding: const EdgeInsetsDirectional.only(end: 4),
+                                    child: IconButton(
+                                      tooltip: _recording
+                                          ? strings.companion('companion.voice.stop')
+                                          : strings.companion('companion.voice.start'),
+                                      onPressed: _transcribing ? null : _toggleRecording,
+                                      icon: _transcribing
+                                          ? const SizedBox(
+                                              width: 18,
+                                              height: 18,
+                                              child: CircularProgressIndicator(strokeWidth: 2),
+                                            )
+                                          : Icon(
+                                              _recording
+                                                  ? Icons.stop_circle_rounded
+                                                  : Icons.mic_rounded,
+                                              color: _recording ? theme.colorScheme.error : null,
+                                            ),
+                                    ),
+                                  ),
                           ),
                         ),
                         const SizedBox(height: 4),
                         FilledButton.icon(
-                          onPressed: ai.busy
+                          onPressed: ai.busy || _recording || _transcribing
                               ? null
                               : () {
                                   FocusScope.of(context).unfocus();
-                                  ai.generatePlan(_request.text);
+                                  final text = _request.text;
+                                  ai.generatePlan(text);
+                                  if (text.trim().isNotEmpty) _request.clear();
                                 },
                           icon: const NoorIcon(NoorGlyph.noor, size: 18),
-                          label: Text(ai.busy ? 'Generating…' : 'Generate daily plan'),
+                          label: Text(
+                            ai.busy
+                                ? strings.misc('misc.companion.generating')
+                                : strings.misc('misc.companion.generate'),
+                          ),
                         ),
                         const SizedBox(height: 12),
                         Row(
@@ -108,13 +439,22 @@ class _CompanionScreenState extends State<CompanionScreen> {
                       ],
                     ),
                   ),
+                  if (ai.activeMessages.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 16),
+                    _ConversationTranscript(messages: ai.activeMessages),
+                  ],
                   if (ai.notice != null) ...<Widget>[
                     const SizedBox(height: 12),
                     _NoticeBubble(text: ai.notice!, tint: noor.goldInk),
                   ],
                   if (ai.fallbackReason != null && ai.selected?.source != 'llm') ...<Widget>[
                     const SizedBox(height: 6),
-                    Text('Fallback: ${ai.fallbackReason}', style: theme.textTheme.bodySmall),
+                    Text(
+                      strings
+                          .misc('misc.companion.fallback')
+                          .replaceFirst('{reason}', ai.fallbackReason ?? ''),
+                      style: theme.textTheme.bodySmall,
+                    ),
                   ],
                   if (ai.busy) ...<Widget>[
                     const SizedBox(height: 14),
@@ -138,9 +478,9 @@ class _CompanionScreenState extends State<CompanionScreen> {
                           ),
                   ),
                   const SizedBox(height: 16),
-                  const SectionHeader(
-                    title: 'Recent plans',
-                    subtitle: 'Cached for offline use',
+                  SectionHeader(
+                    title: strings.misc('misc.companion.recentPlans'),
+                    subtitle: strings.misc('misc.companion.cachedOffline'),
                   ),
                   const SizedBox(height: 12),
                   if (ai.plans.isEmpty)
@@ -151,7 +491,7 @@ class _CompanionScreenState extends State<CompanionScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'No generated plans yet. Your plans are cached for offline use.',
+                              strings.misc('misc.companion.noPlans'),
                               style: theme.textTheme.bodyMedium,
                             ),
                           ),
@@ -163,7 +503,7 @@ class _CompanionScreenState extends State<CompanionScreen> {
                           (saved) => Padding(
                             padding: const EdgeInsets.only(bottom: 10),
                             child: SoftCard(
-                              padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+                              padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 10, 12),
                               onTap: () => ai.selectPlan(saved),
                               child: Row(
                                 children: <Widget>[
@@ -185,7 +525,8 @@ class _CompanionScreenState extends State<CompanionScreen> {
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          '${saved.source} · ${saved.steps.length} steps',
+                                          '${saved.source} · ${saved.steps.length} '
+                                          '${strings.misc('misc.companion.steps')}',
                                           style: theme.textTheme.bodySmall,
                                         ),
                                       ],
@@ -199,7 +540,7 @@ class _CompanionScreenState extends State<CompanionScreen> {
                         ),
                   const SizedBox(height: 12),
                   Text(
-                    'The assistant cannot write Quranic text. All verses and audio come from the bundled verified dataset and CDN.',
+                    strings.misc('misc.companion.datasetNote'),
                     style: theme.textTheme.bodySmall,
                     textAlign: TextAlign.center,
                   ),
@@ -253,6 +594,7 @@ class _IntroBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final noor = NoorTheme.of(context);
+    final strings = context.strings;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -260,14 +602,14 @@ class _IntroBubble extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: Container(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 12),
             decoration: BoxDecoration(
               color: theme.colorScheme.surfaceContainerLow,
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(4),
-                topRight: Radius.circular(18),
-                bottomLeft: Radius.circular(18),
-                bottomRight: Radius.circular(18),
+              borderRadius: const BorderRadiusDirectional.only(
+                topStart: Radius.circular(4),
+                topEnd: Radius.circular(18),
+                bottomStart: Radius.circular(18),
+                bottomEnd: Radius.circular(18),
               ),
               border: Border.all(color: noor.gold.withValues(alpha: 0.18)),
             ),
@@ -275,12 +617,12 @@ class _IntroBubble extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  'A plan shaped by your progress',
+                  strings.misc('misc.companion.introTitle'),
                   style: theme.textTheme.titleSmall?.copyWith(fontFamily: NoorFonts.heading),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Planning, pacing and Tajweed practice — never religious rulings.',
+                  strings.misc('misc.companion.introBody'),
                   style: theme.textTheme.bodySmall,
                 ),
               ],
@@ -314,6 +656,74 @@ class _NoticeBubble extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(child: Text(text, style: theme.textTheme.bodySmall)),
         ],
+      ),
+    );
+  }
+}
+
+class _ConversationTranscript extends StatelessWidget {
+  const _ConversationTranscript({required this.messages});
+
+  final List<ChatMessage> messages;
+
+  @override
+  Widget build(BuildContext context) {
+    return SoftCard(
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 14, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          for (var index = 0; index < messages.length; index++) ...<Widget>[
+            _MessageBubble(message: messages[index]),
+            if (index != messages.length - 1) const SizedBox(height: 10),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _MessageBubble extends StatelessWidget {
+  const _MessageBubble({required this.message});
+
+  final ChatMessage message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final noor = NoorTheme.of(context);
+    final strings = context.strings;
+    final isUser = message.isUser;
+    final tint = isUser ? noor.accent : noor.goldInk;
+    return Align(
+      alignment: isUser ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: 560),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 9, 12, 9),
+        decoration: BoxDecoration(
+          color: tint.withValues(alpha: 0.08),
+          borderRadius: BorderRadiusDirectional.only(
+            topStart: const Radius.circular(14),
+            topEnd: const Radius.circular(14),
+            bottomStart: Radius.circular(isUser ? 14 : 4),
+            bottomEnd: Radius.circular(isUser ? 4 : 14),
+          ),
+          border: Border.all(color: tint.withValues(alpha: 0.2)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              strings.companion(isUser ? 'companion.role.you' : 'companion.role.noor'),
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: tint,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 3),
+            Text(message.text, style: theme.textTheme.bodySmall),
+          ],
+        ),
       ),
     );
   }
@@ -384,7 +794,7 @@ class _TypingDotsState extends State<_TypingDots> with SingleTickerProviderState
             final t = (_controller.value + index / 3) % 1;
             final pulse = (1 - (t * 2 - 1).abs()).clamp(0.0, 1.0).toDouble();
             return Padding(
-              padding: EdgeInsets.only(right: index == 2 ? 0 : 6),
+              padding: EdgeInsetsDirectional.only(end: index == 2 ? 0 : 6),
               child: Transform.scale(
                 scale: 0.8 + pulse * 0.35,
                 child: Container(
@@ -414,8 +824,11 @@ class _PlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final noor = NoorTheme.of(context);
+    final strings = context.strings;
+    final sourceKey = 'misc.companion.source.${plan.source}';
+    final sourceLabel = strings.misc(sourceKey);
     return SoftCard(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+      padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 18, 18),
       borderColor: noor.gold.withValues(alpha: 0.35),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -429,7 +842,7 @@ class _PlanCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(NoorRadii.pill),
                 ),
                 child: Text(
-                  plan.source.toUpperCase(),
+                  sourceLabel == sourceKey ? plan.source.toUpperCase() : sourceLabel,
                   style: TextStyle(
                     fontFamily: NoorFonts.body,
                     fontSize: 10.5,
@@ -440,7 +853,10 @@ class _PlanCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              NoorBadge(label: '${plan.focusMinutes} min', glyph: NoorGlyph.lantern),
+              NoorBadge(
+                label: '${plan.focusMinutes} ${strings.misc('misc.companion.minutes')}',
+                glyph: NoorGlyph.lantern,
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -488,18 +904,20 @@ class _PlanCard extends StatelessWidget {
             children: <Widget>[
               NoorIcon(NoorGlyph.noor, size: 15, color: noor.goldInk),
               const SizedBox(width: 6),
-              Text('Revision tip', style: theme.textTheme.titleSmall),
+              Text(strings.misc('misc.companion.revisionTip'), style: theme.textTheme.titleSmall),
             ],
           ),
           const SizedBox(height: 6),
           Text(plan.revisionTip),
           if (plan.verses.isNotEmpty) ...<Widget>[
             const SizedBox(height: 18),
-            Text('Suggested reading ranges', style: theme.textTheme.titleSmall),
+            Text(strings.misc('misc.companion.suggestedRanges'), style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
             ...plan.verses.map((verse) {
               final surahNumber = verse.surahNumber;
               final surah = study.quran.surahs.where((s) => s.number == surahNumber).firstOrNull;
+              final surahLabel = surah?.englishName ??
+                  strings.misc('misc.companion.surahFallback').replaceFirst('{number}', '$surahNumber');
               return InkWell(
                 borderRadius: BorderRadius.circular(NoorRadii.small),
                 onTap: () => Navigator.of(context).push(
@@ -521,7 +939,7 @@ class _PlanCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             Text(
-                              '${surah?.englishName ?? 'Surah $surahNumber'} · ${verse.startVerse}–${verse.endVerse}',
+                              '$surahLabel · ${verse.startVerse}–${verse.endVerse}',
                               style: theme.textTheme.titleSmall,
                             ),
                             Text(verse.reason, style: theme.textTheme.bodySmall),

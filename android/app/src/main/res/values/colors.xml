@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="noor_launch_background">#FBF6EA</color>
+
+    <!-- Home-screen widget (light) -->
+    <color name="widget_bg_start">#FFFCF4</color>
+    <color name="widget_bg_end">#F4EDDD</color>
+    <color name="widget_ink">#1B2A26</color>
+    <color name="widget_muted">#5C6E66</color>
+    <color name="widget_gold">#B8892B</color>
+    <color name="widget_accent">#0A4A3B</color>
+    <color name="widget_border">#66B8892B</color>
+</resources>

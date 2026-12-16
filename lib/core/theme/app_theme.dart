@@ -21,6 +21,9 @@ class NoorColors {
   static const emeraldContainer = Color(0xFFD8F0E5);
   static const gold = Color(0xFFB8892B);
   static const goldInk = Color(0xFF8A6414);
+
+  /// Darker gold for small text on light surfaces (WCAG AA on parchment).
+  static const goldInkStrong = Color(0xFF6F500D);
   static const lapis = Color(0xFF1F4E8C);
   static const outlineSand = Color(0xFFE3D9C3);
 
@@ -234,32 +237,61 @@ class NoorPageTransitionsBuilder extends PageTransitionsBuilder {
   }
 }
 
-ThemeData buildTheme(Brightness brightness) {
+/// Builds the Noor theme.
+///
+/// [amoled] swaps the Midnight Noor surfaces for pure black (dark only) and
+/// [seed] re-tints the Material accents while the Noor paper/night surfaces and
+/// gold ornaments stay intact.
+ThemeData buildTheme(Brightness brightness, {bool amoled = false, Color? seed}) {
   final dark = brightness == Brightness.dark;
-  final noor = dark ? NoorTheme.dark : NoorTheme.light;
+  final amoledDark = dark && amoled;
+  var noor = dark ? NoorTheme.dark : NoorTheme.light;
 
-  final primary = NoorColors.emerald;
-  final onPrimary = dark ? NoorColors.moonText : Colors.white;
-  final background = dark ? NoorColors.midnight : NoorColors.parchment;
-  final surface = dark ? NoorColors.midnightSurface : NoorColors.paper;
+  // A stored accent seed stands in for the platform's Material You colour.
+  final seeded = seed == null ? null : ColorScheme.fromSeed(seedColor: seed, brightness: brightness);
+
+  final primary = seeded?.primary ?? NoorColors.emerald;
+  final onPrimary = seeded?.onPrimary ?? (dark ? NoorColors.moonText : Colors.white);
+  var background = dark ? NoorColors.midnight : NoorColors.parchment;
+  var surface = dark ? NoorColors.midnightSurface : NoorColors.paper;
   final onSurface = dark ? NoorColors.moonText : NoorColors.ink;
   final onSurfaceVariant = dark ? NoorColors.mutedMoon : NoorColors.mutedInk;
-  final outline = dark ? NoorColors.outlineMidnight : NoorColors.outlineSand;
-  final outlineVariant = dark ? const Color(0xFF17302A) : const Color(0xFFEFE7D6);
-  final high = dark ? NoorColors.midnightHigh : const Color(0xFFF4EEDF);
-  final highest = dark ? const Color(0xFF1B3634) : const Color(0xFFEFE7D6);
+  var outline = dark ? NoorColors.outlineMidnight : NoorColors.outlineSand;
+  var outlineVariant = dark ? const Color(0xFF17302A) : const Color(0xFFEFE7D6);
+  var high = dark ? NoorColors.midnightHigh : const Color(0xFFF4EEDF);
+  var highest = dark ? const Color(0xFF1B3634) : const Color(0xFFEFE7D6);
   final error = dark ? const Color(0xFFFF8A80) : const Color(0xFFB3261E);
+  var inputFill = dark ? const Color(0xFF0B1815) : NoorColors.paperWarm;
+
+  if (amoledDark) {
+    background = Colors.black;
+    surface = Colors.black;
+    outline = const Color(0xFF2B2B2B);
+    outlineVariant = const Color(0xFF1B1B1B);
+    high = const Color(0xFF0C0C0C);
+    highest = const Color(0xFF161616);
+    inputFill = const Color(0xFF070707);
+    noor = noor.copyWith(
+      heroGradient: const <Color>[Colors.black, Color(0xFF060606), Color(0xFF0B0B0B)],
+      cardGradient: const <Color>[Colors.black, Color(0xFF0B0B0B)],
+      pageGradient: const <Color>[Colors.black, Color(0xFF050505)],
+    );
+  }
 
   final scheme = ColorScheme(
     brightness: brightness,
     primary: primary,
     onPrimary: onPrimary,
-    primaryContainer: dark ? const Color(0xFF123B31) : NoorColors.emeraldContainer,
-    onPrimaryContainer: dark ? NoorColors.mintSoft : const Color(0xFF063D2F),
-    secondary: dark ? NoorColors.lapisLight : NoorColors.lapis,
-    onSecondary: dark ? const Color(0xFF0A1B2E) : Colors.white,
-    secondaryContainer: dark ? const Color(0xFF1B3557) : const Color(0xFFE3ECF9),
-    onSecondaryContainer: dark ? const Color(0xFFD6E4FA) : const Color(0xFF0B2342),
+    primaryContainer: seeded?.primaryContainer ??
+        (dark ? const Color(0xFF123B31) : NoorColors.emeraldContainer),
+    onPrimaryContainer:
+        seeded?.onPrimaryContainer ?? (dark ? NoorColors.mintSoft : const Color(0xFF063D2F)),
+    secondary: seeded?.secondary ?? (dark ? NoorColors.lapisLight : NoorColors.lapis),
+    onSecondary: seeded?.onSecondary ?? (dark ? const Color(0xFF0A1B2E) : Colors.white),
+    secondaryContainer:
+        seeded?.secondaryContainer ?? (dark ? const Color(0xFF1B3557) : const Color(0xFFE3ECF9)),
+    onSecondaryContainer: seeded?.onSecondaryContainer ??
+        (dark ? const Color(0xFFD6E4FA) : const Color(0xFF0B2342)),
     tertiary: dark ? NoorColors.goldLight : NoorColors.gold,
     onTertiary: dark ? const Color(0xFF241A04) : const Color(0xFF2B1E05),
     tertiaryContainer: dark ? const Color(0xFF3D2F0E) : const Color(0xFFF6EBCE),
@@ -270,8 +302,9 @@ ThemeData buildTheme(Brightness brightness) {
     onErrorContainer: dark ? const Color(0xFFFFDAD6) : const Color(0xFF410002),
     surface: surface,
     onSurface: onSurface,
-    surfaceContainerLowest: dark ? NoorColors.midnight : Colors.white,
-    surfaceContainerLow: dark ? const Color(0xFF0B1815) : NoorColors.paperWarm,
+    surfaceContainerLowest: dark ? (amoledDark ? Colors.black : NoorColors.midnight) : Colors.white,
+    surfaceContainerLow:
+        dark ? (amoledDark ? const Color(0xFF070707) : const Color(0xFF0B1815)) : NoorColors.paperWarm,
     surfaceContainer: dark ? surface : NoorColors.parchment,
     surfaceContainerHigh: high,
     surfaceContainerHighest: highest,
@@ -282,7 +315,7 @@ ThemeData buildTheme(Brightness brightness) {
     scrim: Colors.black,
     inverseSurface: dark ? NoorColors.moonText : NoorColors.ink,
     onInverseSurface: dark ? NoorColors.midnight : NoorColors.parchment,
-    inversePrimary: dark ? NoorColors.emerald : NoorColors.mint,
+    inversePrimary: seeded?.inversePrimary ?? (dark ? NoorColors.emerald : NoorColors.mint),
   );
 
   final base = ThemeData(
@@ -392,7 +425,7 @@ ThemeData buildTheme(Brightness brightness) {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: dark ? const Color(0xFF0B1815) : NoorColors.paperWarm,
+      fillColor: inputFill,
       hintStyle: TextStyle(color: onSurfaceVariant.withValues(alpha: 0.75), fontFamily: NoorFonts.body),
       labelStyle: TextStyle(color: onSurfaceVariant, fontFamily: NoorFonts.body),
       floatingLabelStyle: TextStyle(color: primary, fontFamily: NoorFonts.body, fontWeight: FontWeight.w600),
@@ -452,7 +485,7 @@ ThemeData buildTheme(Brightness brightness) {
       ),
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: dark ? NoorColors.midnightHigh : NoorColors.paper,
+      backgroundColor: dark ? high : NoorColors.paper,
       selectedColor: dark ? const Color(0xFF123B31) : NoorColors.emeraldContainer,
       disabledColor: highest,
       side: BorderSide(color: outline),

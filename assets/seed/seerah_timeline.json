@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "source": {
+    "note": "Well-established events in the life of the Prophet Muhammad ﷺ. Pre-Hijra dates are approximate and marked c.; Hijri years follow the standard chronicles (Ibn Hisham, al-Tabari and later works)."
+  },
+  "events": [
+    {
+      "id": "birth",
+      "era": "makkan",
+      "yearHijri": "before Hijra",
+      "yearGregorianApprox": "c. 570 CE",
+      "approximate": true,
+      "title": {
+        "en": "Birth in Makkah",
+        "ur": "مکہ میں پیدائش"
+      },
+      "summary": {
+        "en": "Muhammad ﷺ was born in Makkah, in the Year of the Elephant as the sources recount. His father, Abdullah, had died before his birth.",
+        "ur": "محمد ﷺ مکہ میں عام الفیل کے سال پیدا ہوئے، جیسا کہ مآخذ بیان کرتے ہیں۔ آپ کے والد عبداللہ آپ کی پیدائش سے پہلے وفات پا چکے تھے۔"
+      },
+      "location": {
+        "en": "Makkah",
+        "ur": "مکہ"
+      }
+    },
+    {
+      "id": "childhood",
+      "era": "makkan",
+      "yearHijri": "before Hijra",
+      "yearGregorianApprox": "c. 570–583 CE",
+      "approximate": true,
+      "title": {
+        "en": "Childhood and early care",
+        "ur": "بچپن اور پرورش"
+      },
+      "summary": {
+        "en": "He was raised by his mother Aminah, then his grandfather Abd al-Muttalib, then his uncle Abu Talib. Seeking a livelihood, he travelled with trade caravans to Syria.",
+        "ur": "آپ کی پرورش پہلے والدہ آمنہ، پھر دادا عبدالمطلب، اور پھر چچا ابو طالب نے کی۔ روزی کے لیے آپ تجارتی قافلوں کے ساتھ شام تک سفر کرتے رہے۔"
+      },
+      "location": {
+        "en": "Makkah",
+        "ur": "مکہ"
+      }
+    },
+    {
+      "id": "marriage",
+      "era": "makkan",
+      "yearHijri": "before Hijra",
+      "yearGregorianApprox": "c. 595 CE",
+      "approximate": true,
+      "title": {
+        "en": "Marriage to Khadijah",
+        "ur": "خدیجہ سے شادی"
+      },
+      "summary": {
+        "en": "At about twenty-five he married Khadijah bint Khuwaylid, a respected Makkan businesswoman. She was the first person to believe in his message.",
+        "ur": "تقریباً پچیس سال کی عمر میں آپ نے خدیجہ بنت خویلد سے شادی کی، جو مکہ کی معزز تاجر خاتون تھیں۔ آپ کے پیغام پر ایمان لانے والی پہلی شخصیت وہی تھیں۔"
+      },
+      "location": {
+        "en": "Makkah",
+        "ur": "مکہ"
+      }
+    },
+    {
+      "id": "first-revelation",
+      "era": "makkan",
+      "yearHijri": "before Hijra",
+      "yearGregorianApprox": "c. 610 CE",
+      "approximate": true,
+      "title": {
+        "en": "First revelation in the Cave of Hira",
+        "ur": "غارِ حرا میں پہلی وحی"
+      },
+      "summary": {
+        "en": "At about forty, while worshipping in the Cave of Hira, he received the first verses of the Qur'an (Surah al-'Alaq 96:1–5). Khadijah and her cousin Waraqah ibn Nawfal supported him.",
+        "ur": "تقریباً چالیس سال کی عمر میں غارِ حرا میں عبادت کے دوران آپ پر قرآن کی پہلی آیات (سورۃ العلق 96:1–5) نازل ہوئیں۔ خدیجہ اور ان کے چچازاد ورقہ بن نوفل نے آپ کی تائید کی۔"
+      },
+      "location": {
+        "en": "Cave of Hira, Makkah",
+        "ur": "غارِ حرا، مکہ"
+      }
+    },
+    {
+      "id": "early-dawah",
+      "era": "makkan",
+      "yearHijri": "before Hijra",
+      "yearGregorianApprox": "c. 613 CE",
+      "approximate": true,
+      "title": {
+        "en": "The call becomes public",
+        "ur": "دعوت کا آغاز"
+      },
+      "summary": {
+        "en": "After a period of private teaching, he called the people of Makkah openly. The first Muslims included Khadijah, Abu Bakr, Ali and Zayd ibn Harithah; opposition and persecution followed.",
+        "ur": "کچھ عرصہ خفیہ تعلیم کے بعد آپ نے مکہ والوں کو کھلی دعوت دی۔ پہلے مسلمانوں میں خدیجہ، ابوبکر، علی اور زید بن حارثہ شامل ہیں؛ اس کے بعد مخالفت اور ظلم شروع ہوا۔"
+      },
+      "location": {
+        "en": "Makkah",
+        "ur": "مکہ"
+      }
+    },
+    {
+      "id": "abyssinia",
+      "era": "makkan",
+      "yearHijri": "before Hijra",
+      "yearGregorianApprox": "c. 615 CE",
+      "approximate": true,
+      "title": {
+        "en": "Migration to Abyssinia",
+        "ur": "حبشہ ہجرت"
+      },
+      "summary": {
+        "en": "Facing persecution, a group of Muslims migrated to Abyssinia, where the Negus (Najashi) received and protected them. A second group followed later.",
+        "ur": "ظلم کے سبب مسلمانوں کا ایک گروہ حبشہ ہجرت کر گیا، جہاں نجاشی نے انہیں پناہ دی۔ بعد میں ایک دوسرا گروہ بھی گیا۔"
+      },
+      "location": {
+        "en": "Abyssinia (Ethiopia)",
+        "ur": "حبشہ (ایتھوپیا)"
+      }
+    },
+    {
+      "id": "boycott",
+      "era": "makkan",
+      "yearHijri": "before Hijra",
+      "yearGregorianApprox": "c. 616–619 CE",
+      "approximate": true,
+      "title": {
+        "en": "The boycott of Banu Hashim",
+        "ur": "بنو ہاشم کا بائیکاٹ"
+      },
+      "summary": {
+        "en": "Quraysh boycotted the Muslims and the clan of Banu Hashim for years. The boycott ended after its document was eaten away, and after the suffering of the people in the valley.",
+        "ur": "قریش نے مسلمانوں اور بنو ہاشم کا کئی سال بائیکاٹ کیا۔ اہلِ وادی کی تکلیف کے بعد اور عہد نامے کے بوسیدہ ہو جانے پر بائیکاٹ ختم ہوا۔"
+      },
+      "location": {
+        "en": "Makkah",
+        "ur": "مکہ"
+      }
+    },
+    {
+      "id": "year-of-sorrow",
+      "era": "makkan",
+      "yearHijri": "before Hijra",
+      "yearGregorianApprox": "c. 619 CE",
+      "approximate": true,
+      "title": {
+        "en": "The year of sorrow",
+        "ur": "عام الحزن"
+      },
+      "summary": {
+        "en": "Khadijah and Abu Talib, his two greatest protectors, died within a short time. He travelled to Ta'if, was rejected there, and prayed for its people.",
+        "ur": "آپ کے دو بڑے محافظ، خدیجہ اور ابو طالب، قلیل عرصے میں وفات پا گئے۔ آپ طائف تشریف لے گئے، وہاں رد کیا گیا، مگر آپ نے وہاں کے لوگوں کے لیے دعا فرمائی۔"
+      },
+      "location": {
+        "en": "Makkah and Ta'if",
+        "ur": "مکہ اور طائف"
+      }
+    },
+    {
+      "id": "isra-miraj",
+      "era": "makkan",
+      "yearHijri": "before Hijra",
+      "yearGregorianApprox": "c. 620 CE",
+      "approximate": true,
+      "title": {
+        "en": "Isra and Mi'raj",
+        "ur": "اسراء و معراج"
+      },
+      "summary": {
+        "en": "In the night journey he was taken from the Masjid al-Haram to Masjid al-Aqsa and ascended through the heavens. The five daily prayers were ordained on this night.",
+        "ur": "معراج کی رات آپ مسجد الحرام سے مسجد اقصیٰ لے جائے گئے اور آسمانوں پر چڑھائے گئے۔ اسی رات پانچ نمازیں فرض ہوئیں۔"
+      },
+      "location": {
+        "en": "Makkah and Jerusalem",
+        "ur": "مکہ اور بیت المقدس"
+      }
+    },
+    {
+      "id": "aqabah-pledges",
+      "era": "makkan",
+      "yearHijri": "before Hijra",
+      "yearGregorianApprox": "c. 621–622 CE",
+      "approximate": true,
+      "title": {
+        "en": "The pledges at Aqabah",
+        "ur": "عقبہ کی بیعتیں"
+      },
+      "summary": {
+        "en": "Delegations from Yathrib pledged at Aqabah to obey the Prophet ﷺ and to protect him, preparing the way for the Hijra. They would become the Ansar.",
+        "ur": "یثرب کے وفود نے عقبہ میں نبی ﷺ کی اطاعت اور حفاظت کا عہد کیا، جس سے ہجرت کی راہ ہموار ہوئی۔ یہی لوگ بعد میں انصار کہلائے۔"
+      },
+      "location": {
+        "en": "Aqabah, Makkah",
+        "ur": "عقبہ، مکہ"
+      }
+    },
+    {
+      "id": "hijra",
+      "era": "medinan",
+      "yearHijri": "1 AH",
+      "yearGregorianApprox": "622 CE",
+      "approximate": false,
+      "title": {
+        "en": "The Hijra to Madinah",
+        "ur": "مدینہ کی ہجرت"
+      },
+      "summary": {
+        "en": "He migrated with Abu Bakr to Madinah, the event that begins the Hijri calendar. He built the mosque, paired the Muhajirun with the Ansar as brothers, and made a written agreement among Madinah's communities.",
+        "ur": "آپ ابوبکر کے ساتھ مدینہ ہجرت کر گئے، یہی واقعہ ہجری تقویم کی ابتدا ہے۔ آپ نے مسجد بنائی، مہاجرین و انصار کو بھائی بھائی کیا، اور مدینہ کی آبادیوں کے درمیان تحریری معاہدہ کیا۔"
+      },
+      "location": {
+        "en": "Madinah",
+        "ur": "مدینہ"
+      }
+    },
+    {
+      "id": "badr",
+      "era": "medinan",
+      "yearHijri": "2 AH",
+      "yearGregorianApprox": "624 CE",
+      "approximate": false,
+      "title": {
+        "en": "The Battle of Badr",
+        "ur": "غزوۂ بدر"
+      },
+      "summary": {
+        "en": "In Ramadan the Muslims met a Quraysh force at Badr and won a decisive victory despite being far fewer. The Qur'an calls it the Day of Distinction (al-Furqan).",
+        "ur": "رمضان میں بدر کے مقام پر مسلمانوں کا مقابلہ قریش کے لشکر سے ہوا اور تعداد میں کم ہونے کے باوجود فیصلہ کن فتح حاصل ہوئی۔ قرآن نے اسے یوم الفرقان کہا ہے۔"
+      },
+      "location": {
+        "en": "Badr",
+        "ur": "بدر"
+      }
+    },
+    {
+      "id": "uhud",
+      "era": "medinan",
+      "yearHijri": "3 AH",
+      "yearGregorianApprox": "625 CE",
+      "approximate": false,
+      "title": {
+        "en": "The Battle of Uhud",
+        "ur": "غزوۂ اُحد"
+      },
+      "summary": {
+        "en": "Some archers left their post, the Quraysh counter-attacked, and the Muslims suffered losses. The Prophet ﷺ was wounded and his uncle Hamzah was martyred; the Qur'an draws lessons in Surah Aal 'Imran.",
+        "ur": "کچھ تیر انداز اپنی جگہ چھوڑ گئے، قریش نے پلٹ کر حملہ کیا اور مسلمانوں کو نقصان پہنچا۔ نبی ﷺ زخمی ہوئے اور آپ کے چچا حمزہ شہید ہوئے؛ قرآن نے سورۃ آل عمران میں اس سے سبق دیا ہے۔"
+      },
+      "location": {
+        "en": "Mount Uhud, Madinah",
+        "ur": "جبل اُحد، مدینہ"
+      }
+    },
+    {
+      "id": "khandaq",
+      "era": "medinan",
+      "yearHijri": "5 AH",
+      "yearGregorianApprox": "627 CE",
+      "approximate": false,
+      "title": {
+        "en": "The Battle of the Trench",
+        "ur": "غزوۂ خندق"
+      },
+      "summary": {
+        "en": "A coalition of tribes besieged Madinah. On Salman al-Farisi's suggestion the Muslims dug a trench, and the siege broke after about a month. Surah al-Ahzab describes it.",
+        "ur": "قبائل کے اتحاد نے مدینہ کا محاصرہ کیا۔ سلمان فارسی کے مشورے سے مسلمانوں نے خندق کھودی اور تقریباً ایک ماہ بعد محاصرہ ٹوٹ گیا۔ سورۃ الاحزاب میں اس کا ذکر ہے۔"
+      },
+      "location": {
+        "en": "Madinah",
+        "ur": "مدینہ"
+      }
+    },
+    {
+      "id": "hudaybiyyah",
+      "era": "medinan",
+      "yearHijri": "6 AH",
+      "yearGregorianApprox": "628 CE",
+      "approximate": false,
+      "title": {
+        "en": "The Treaty of Hudaybiyyah",
+        "ur": "صلحِ حدیبیہ"
+      },
+      "summary": {
+        "en": "A treaty with Quraysh established a ten-year peace and allowed pilgrimage the following year. The Qur'an calls it a clear victory (48:1), and he sent letters inviting rulers to Islam.",
+        "ur": "قریش سے معاہدہ ہوا: دس سالہ صلح اور اگلے سال عمرہ کی اجازت۔ قرآن نے اسے کھلی فتح کہا (48:1)، اور آپ نے حکمرانوں کو اسلام کی دعوت کے خطوط بھیجے۔"
+      },
+      "location": {
+        "en": "Hudaybiyyah",
+        "ur": "حدیبیہ"
+      }
+    },
+    {
+      "id": "conquest-makkah",
+      "era": "medinan",
+      "yearHijri": "8 AH",
+      "yearGregorianApprox": "630 CE",
+      "approximate": false,
+      "title": {
+        "en": "The Conquest of Makkah",
+        "ur": "فتحِ مکہ"
+      },
+      "summary": {
+        "en": "After the treaty was violated, he entered Makkah with a large force and granted a general amnesty. The idols around the Ka'bah were removed and Bilal called the adhan there.",
+        "ur": "معاہدہ توڑنے کے بعد آپ بڑے لشکر کے ساتھ مکہ میں داخل ہوئے اور عام معافی دی۔ کعبہ کے بت ہٹائے گئے اور بلال نے وہاں اذان دی۔"
+      },
+      "location": {
+        "en": "Makkah",
+        "ur": "مکہ"
+      }
+    },
+    {
+      "id": "farewell-hajj",
+      "era": "medinan",
+      "yearHijri": "10 AH",
+      "yearGregorianApprox": "632 CE",
+      "approximate": false,
+      "title": {
+        "en": "The Farewell Hajj",
+        "ur": "حجۃ الوداع"
+      },
+      "summary": {
+        "en": "He performed his only Hajj and delivered the farewell sermon at Arafat, emphasising the sanctity of life, wealth and honour, and the brotherhood of all people.",
+        "ur": "آپ نے اپنا واحد حج ادا کیا اور عرفات میں الوداعی خطبہ دیا، جس میں جان، مال اور عزت کی حرمت اور تمام انسانوں کی برادری پر زور دیا۔"
+      },
+      "location": {
+        "en": "Arafat, near Makkah",
+        "ur": "عرفات، مکہ کے قریب"
+      }
+    },
+    {
+      "id": "death",
+      "era": "medinan",
+      "yearHijri": "11 AH",
+      "yearGregorianApprox": "632 CE",
+      "approximate": false,
+      "title": {
+        "en": "The Prophet's death",
+        "ur": "نبی ﷺ کی وفات"
+      },
+      "summary": {
+        "en": "After a short illness he passed away in Madinah in Rabi' al-Awwal, aged about sixty-three, and was buried in Aisha's room. Abu Bakr said: «Whoever worshipped Muhammad, Muhammad has died; whoever worshipped Allah, Allah is alive and does not die.»",
+        "ur": "مختصر بیماری کے بعد آپ 11 ہجری، ربیع الاول میں مدینہ میں تقریباً ترسٹھ سال کی عمر میں وفات پا گئے اور عائشہ کے حجرے میں دفن ہوئے۔ ابوبکر نے فرمایا: «جس نے محمد کی عبادت کی تو محمد فوت ہو گئے، اور جس نے اللہ کی عبادت کی تو اللہ زندہ ہے، اسے موت نہیں۔»"
+      },
+      "location": {
+        "en": "Madinah",
+        "ur": "مدینہ"
+      }
+    }
+  ]
+}

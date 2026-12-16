@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_widget_name">Noor AI</string>
+    <string name="app_widget_description">A verse from the Qur’an with its meaning, refreshed daily.</string>
+    <string name="app_widget_open">Tap to open</string>
+
+    <!-- Home-screen widget configuration -->
+    <string name="widget_configure_title">Customize your widget</string>
+    <string name="widget_configure_verse">Verse</string>
+    <string name="widget_configure_mode_daily">Daily verse</string>
+    <string name="widget_configure_mode_specific">Specific verse</string>
+    <string name="widget_configure_surah">Surah (1–114)</string>
+    <string name="widget_configure_ayah">Ayah</string>
+    <string name="widget_configure_theme">Theme</string>
+    <string name="widget_configure_theme_parchment">Parchment</string>
+    <string name="widget_configure_theme_midnight">Midnight</string>
+    <string name="widget_configure_theme_gold">Gold</string>
+    <string name="widget_configure_size">Text size</string>
+    <string name="widget_configure_size_small">Small</string>
+    <string name="widget_configure_size_medium">Medium</string>
+    <string name="widget_configure_size_large">Large</string>
+    <string name="widget_configure_save">Save</string>
+    <string name="widget_configure_cancel">Cancel</string>
+    <string name="widget_configure_invalid_verse">Enter a surah between 1 and 114 and a valid ayah.</string>
+    <string name="widget_configure_urdu_note">Urdu translation is shown for verses that include one; other verses show the English meaning.</string>
+
+    <!-- Launcher shortcuts -->
+    <string name="shortcut_continue_reading">Continue reading</string>
+    <string name="shortcut_continue_reading_long">Resume where you left off in the Qur’an</string>
+    <string name="shortcut_tasbih">Tasbih</string>
+    <string name="shortcut_tasbih_long">Open the dhikr counter</string>
+    <string name="shortcut_prayer">Prayer times</string>
+    <string name="shortcut_prayer_long">Open prayer times and the Qibla</string>
+
+    <!-- Quick Settings tile -->
+    <string name="quick_tile_tasbih">Tasbih counter</string>
+</resources>

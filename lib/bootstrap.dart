@@ -5,42 +5,69 @@ import 'package:flutter/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/config/env.dart';
+import 'core/notifications/reminder_service.dart';
 import 'data/sources/auth_service.dart';
 import 'data/sources/firestore_study_data_source.dart';
 import 'data/sources/in_memory_study_data_source.dart';
+import 'data/sources/preferences_store.dart';
 import 'data/sources/study_remote_data_source.dart';
+import 'data/sources/supabase_study_data_source.dart';
 
 class AppBootstrap {
   const AppBootstrap({
     required this.auth,
     required this.dataSource,
+    required this.preferences,
+    required this.reminders,
     required this.firebaseReady,
     this.supabaseReady = false,
     this.message = '',
   });
 
-  final AuthService auth;
+  final AuthGateway auth;
   final StudyRemoteDataSource dataSource;
+  final PreferencesStore preferences;
+  final ReminderService reminders;
   final bool firebaseReady;
 
-  /// True when Supabase initialised and an anonymous storage identity exists.
+  /// True when Supabase initialised and can back auth, study data and media.
   final bool supabaseReady;
   final String message;
 }
 
 Future<AppBootstrap> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final options = EnvConfig.firebaseOptions;
-  final supabaseReady = await _initSupabase();
+  final preferences = await PreferencesStore.load();
+  final reminders = ReminderService();
+  await reminders.init();
+  final supabase = await _initSupabase();
 
-  if (EnvConfig.forceDemoMode || options == null) {
+  // Supabase is the primary backend: identity, study data and media storage.
+  if (supabase != null && !EnvConfig.forceDemoMode) {
     return AppBootstrap(
-      auth: AuthService(null),
-      dataSource: InMemoryStudyDataSource(),
+      auth: SupabaseAuthService(supabase),
+      dataSource: SupabaseStudyDataSource(supabase),
+      preferences: preferences,
+      reminders: reminders,
       firebaseReady: false,
-      supabaseReady: supabaseReady,
+      supabaseReady: true,
+    );
+  }
+
+  final options = EnvConfig.firebaseOptions;
+  if (EnvConfig.forceDemoMode || options == null) {
+    // Keep an anonymous Supabase identity in demo mode so avatar and
+    // recitation storage still work without a signed-in account.
+    final storageReady = supabase != null ? await _ensureAnonymousIdentity(supabase) : false;
+    return AppBootstrap(
+      auth: const DemoAuthService(),
+      dataSource: InMemoryStudyDataSource(),
+      preferences: preferences,
+      reminders: reminders,
+      firebaseReady: false,
+      supabaseReady: storageReady,
       message: options == null
-          ? 'Firebase config not found — running in offline demo mode.'
+          ? 'Backend config not found — running in offline demo mode.'
           : 'Demo mode requested by configuration.',
     );
   }
@@ -50,27 +77,30 @@ Future<AppBootstrap> bootstrap() async {
     final firestore = FirebaseFirestore.instance;
     await FirestoreStudyDataSource.configurePersistence(firestore);
     return AppBootstrap(
-      auth: AuthService(FirebaseAuth.instance),
+      auth: FirebaseAuthService(FirebaseAuth.instance),
       dataSource: FirestoreStudyDataSource(firestore),
+      preferences: preferences,
+      reminders: reminders,
       firebaseReady: true,
-      supabaseReady: supabaseReady,
+      supabaseReady: supabase != null,
     );
   } on Object catch (error) {
     return AppBootstrap(
-      auth: AuthService(null),
+      auth: const DemoAuthService(),
       dataSource: InMemoryStudyDataSource(),
+      preferences: preferences,
+      reminders: reminders,
       firebaseReady: false,
-      supabaseReady: supabaseReady,
+      supabaseReady: false,
       message: 'Firebase unavailable ($error) — running in offline demo mode.',
     );
   }
 }
 
-/// Supabase is initialised independently of Firebase so storage features work
-/// even in offline demo mode. Anonymous auth gives a stable `auth.uid()` that
-/// the storage RLS policies use to scope files to their owner.
-Future<bool> _initSupabase() async {
-  if (!EnvConfig.supabaseConfigured) return false;
+/// Initialises Supabase when the URL and key are configured. Does not sign in:
+/// the auth screen owns the session in the Supabase-backed flow.
+Future<SupabaseClient?> _initSupabase() async {
+  if (!EnvConfig.supabaseConfigured) return null;
   try {
     if (!_supabaseInitialized()) {
       await Supabase.initialize(
@@ -78,7 +108,15 @@ Future<bool> _initSupabase() async {
         publishableKey: EnvConfig.supabaseKey,
       );
     }
-    final auth = Supabase.instance.client.auth;
+    return Supabase.instance.client;
+  } on Object catch (_) {
+    return null;
+  }
+}
+
+Future<bool> _ensureAnonymousIdentity(SupabaseClient client) async {
+  try {
+    final auth = client.auth;
     if (auth.currentUser == null) {
       await auth.signInAnonymously();
     }

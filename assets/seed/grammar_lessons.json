@@ -1,0 +1,318 @@
+[
+  {
+    "id": "word-types",
+    "titleEn": "The Three Kinds of Words",
+    "titleUr": "لفظ کی تین قسمیں",
+    "bodyEn": "Every Arabic word belongs to one of three families: the noun (ism), the verb (fi'l) and the particle (harf). A noun names something, a verb describes an action, and a particle only works together with other words.",
+    "bodyUr": "عربی میں ہر لفظ تین میں سے کسی ایک گروہ سے تعلق رکھتا ہے: اسم، فعل اور حرف۔ اسم کسی چیز کا نام بتاتا ہے، فعل کام کو ظاہر کرتا ہے، اور حرف تنہا کوئی معنی نہیں دیتا بلکہ دوسرے الفاظ کے ساتھ مل کر آتا ہے۔",
+    "examples": [
+      {
+        "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+        "transliteration": "Iyyaaka na'budu wa lyyaaka nasta'een",
+        "meaning": "It is You we worship and You we ask for help.",
+        "reference": "1:5",
+        "explanationEn": "إِيَّاكَ is a pronoun, a kind of noun. نَعْبُدُ and نَسْتَعِينُ are verbs. وَ is a particle that joins the two halves of the verse.",
+        "explanationUr": "إِيَّاكَ ضمیر ہے جو اسم کی ایک قسم ہے۔ نَعْبُدُ اور نَسْتَعِينُ فعل ہیں۔ وَ ایک حرف ہے جو آیت کے دونوں حصوں کو جوڑتا ہے۔"
+      },
+      {
+        "arabic": "ٱللَّهُ ٱلصَّمَدُ",
+        "transliteration": "Allah hus-samad",
+        "meaning": "Allah, the Eternal Refuge.",
+        "reference": "112:2",
+        "explanationEn": "ٱللَّهُ is a noun and ٱلصَّمَدُ is also a noun. There is no verb or particle here: in Arabic two nouns can form a complete nominal sentence.",
+        "explanationUr": "ٱللَّهُ اسم ہے اور ٱلصَّمَدُ بھی اسم۔ یہاں کوئی فعل یا حرف نہیں: عربی میں دو اسم مل کر بھی مکمل جملہ بنا سکتے ہیں۔"
+      }
+    ]
+  },
+  {
+    "id": "definite-article",
+    "titleEn": "The Definite Article ال",
+    "titleUr": "معرفہ الف لام (ال)",
+    "bodyEn": "Adding ال to the front of a noun makes it definite, like \"the\" in English. Without ال the noun is usually indefinite, like \"a book\" or \"guidance\".",
+    "bodyUr": "اسم کے شروع میں ال لگانے سے وہ معرفہ بن جاتا ہے، جیسے انگریزی میں \"the\"۔ ال کے بغیر اسم عام طور پر نکرہ ہوتا ہے، جیسے \"a book\" یا \"guidance\"۔",
+    "examples": [
+      {
+        "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+        "transliteration": "Alhamdu lillaahi Rabbil 'aalameen",
+        "meaning": "[All] praise is [due] to Allah, Lord of the worlds -",
+        "reference": "1:2",
+        "explanationEn": "ٱلْحَمْدُ is definite (\"the praise\") and ٱلْعَٰلَمِينَ is definite too. In لِلَّهِ the ل is a preposition and ال is the article hidden inside it.",
+        "explanationUr": "ٱلْحَمْدُ معرفہ ہے (\"سب تعریف\") اور ٱلْعَٰلَمِينَ بھی معرفہ۔ لِلَّهِ میں ل حرف جار ہے اور ال اسی کے اندر چھپا ہوا ہے۔"
+      },
+      {
+        "arabic": "ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًۭى لِّلْمُتَّقِينَ",
+        "transliteration": "Zaalikal Kitaabu laa raiba feeh; udal lilmuttaqeen",
+        "meaning": "This is the Book about which there is no doubt, a guidance for those conscious of Allah -",
+        "reference": "2:2",
+        "explanationEn": "ٱلْكِتَٰبُ (\"the Book\") and ٱلْمُتَّقِينَ (\"the God-conscious\") both carry ال. هُدًى has no ال, so it stays indefinite: \"a guidance\".",
+        "explanationUr": "ٱلْكِتَٰبُ (\"وہ کتاب\") اور ٱلْمُتَّقِينَ (\"پرہیزگار\") دونوں پر ال ہے۔ هُدًى پر ال نہیں، اس لیے وہ نکرہ رہتا ہے: \"ایک ہدایت\"۔"
+      }
+    ]
+  },
+  {
+    "id": "separate-pronouns",
+    "titleEn": "Stand-alone Pronouns",
+    "titleUr": "منفصل ضمیریں",
+    "bodyEn": "Arabic has separate pronouns that stand as their own words: هُوَ (he), هِيَ (she), أَنْتَ (you), أَنَا (I), نَحْنُ (we) and هُمْ (they).",
+    "bodyUr": "عربی میں الگ الفاظ کی صورت میں ضمیریں موجود ہیں: هُوَ (وہ)، هِيَ (وہ)، أَنْتَ (تم)، أَنَا (میں)، نَحْنُ (ہم) اور هُمْ (وہ سب)۔",
+    "examples": [
+      {
+        "arabic": "إِنَّنِىٓ أَنَا ٱللَّهُ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱعْبُدْنِى وَأَقِمِ ٱلصَّلَوٰةَ لِذِكْرِىٓ",
+        "transliteration": "Innaneee Anal laahu laaa ilaaha illaa Ana fa'budnee wa aqimis-salaata lizikree",
+        "meaning": "Indeed, I am Allah. There is no deity except Me, so worship Me and establish prayer for My remembrance.",
+        "reference": "20:14",
+        "explanationEn": "أَنَا appears twice as a separate word meaning \"I\" or \"Me\": \"Indeed, I am Allah\" and \"there is no god except Me\".",
+        "explanationUr": "أَنَا دو بار الگ لفظ کے طور پر آتا ہے، یعنی \"میں\" یا \"مجھے\": \"بے شک میں اللہ ہوں\" اور \"میرے سوا کوئی معبود نہیں\"۔"
+      },
+      {
+        "arabic": "إِنَّا نَحْنُ نَزَّلْنَا ٱلذِّكْرَ وَإِنَّا لَهُۥ لَحَٰفِظُونَ",
+        "transliteration": "Innaa Nahnu nazalnaz Zikra wa Innaa lahoo lahaa fizoon",
+        "meaning": "Indeed, it is We who sent down the Qur'an and indeed, We will be its guardian.",
+        "reference": "15:9",
+        "explanationEn": "نَحْنُ (\"we\") is written as its own word and adds emphasis to who acts: \"We have sent down the reminder\".",
+        "explanationUr": "نَحْنُ (\"ہم\") اپنا الگ لفظ ہے اور فاعل پر زور دیتا ہے: \"بے شک ہم نے ہی ذکر نازل کیا\"۔"
+      }
+    ]
+  },
+  {
+    "id": "attached-pronouns",
+    "titleEn": "Pronouns Attached to Words",
+    "titleUr": "متصل ضمیریں",
+    "bodyEn": "Arabic often attaches a pronoun to the end of a noun, verb or preposition instead of writing a separate word: ـنَا (us/our), ـنِي (me/my), ـكَ (you/your), ـهُ (him/his), ـهُمْ (them/their).",
+    "bodyUr": "عربی اکثر الگ لفظ لکھنے کے بجائے ضمیر کو اسم، فعل یا حرف کے آخر سے ملا دیتی ہے: ـنَا (ہمیں/ہمارا)، ـنِي (مجھے/میرا)، ـكَ (تمہیں/تمہارا)، ـهُ (اسے/اس کا)، ـهُمْ (انہیں/ان کا)۔",
+    "examples": [
+      {
+        "arabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+        "transliteration": "Ihdinas-Siraatal-Mustaqeem",
+        "meaning": "Guide us to the straight path -",
+        "reference": "1:6",
+        "explanationEn": "In ٱهْدِنَا the ـنَا at the end means \"us\": \"guide us\". The verb and its object are written as one word.",
+        "explanationUr": "ٱهْدِنَا میں آخر پر ـنَا کا مطلب \"ہمیں\" ہے: \"ہمیں ہدایت دے\"۔ فعل اور اس کا مفعول ایک ہی لفظ کی صورت میں لکھے جاتے ہیں۔"
+      },
+      {
+        "arabic": "ٱلَّذِى خَلَقَنِى فَهُوَ يَهْدِينِ",
+        "transliteration": "Allazee khalaqanee fa Huwa yahdeen",
+        "meaning": "Who created me, and He [it is who] guides me.",
+        "reference": "26:78",
+        "explanationEn": "خَلَقَنِى means \"He created me\": the ـنِى at the end is the attached pronoun \"me\".",
+        "explanationUr": "خَلَقَنِى کا مطلب ہے \"اس نے مجھے پیدا کیا\": آخر میں ـنِى متصل ضمیر ہے، یعنی \"مجھے\"۔"
+      }
+    ]
+  },
+  {
+    "id": "prepositions",
+    "titleEn": "Prepositions",
+    "titleUr": "حروف جار",
+    "bodyEn": "Prepositions such as بِ (with/by), فِي (in), مِن (from), إِلَىٰ (to) and عَلَىٰ (upon) connect words and put the following noun in the genitive case.",
+    "bodyUr": "حروف جار جیسے بِ (کے ساتھ)، فِي (میں)، مِن (سے)، إِلَىٰ (کی طرف) اور عَلَىٰ (پر) الفاظ کو جوڑتے ہیں اور ان کے بعد آنے والا اسم مجرور ہوتا ہے۔",
+    "examples": [
+      {
+        "arabic": "تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ",
+        "transliteration": "Tar meehim bi hi jaaratim min sij jeel",
+        "meaning": "Striking them with stones of hard clay,",
+        "reference": "105:4",
+        "explanationEn": "بِحِجَارَةٍ means \"with stones\" (ب + حجارة). مِّن سِجِّيلٍ means \"of baked clay\" (مِن + سجيل).",
+        "explanationUr": "بِحِجَارَةٍ کا مطلب \"پتھروں کے ساتھ\" ہے (ب + حجارة)۔ مِّن سِجِّيلٍ کا مطلب \"پکی ہوئی مٹی سے\" ہے (مِن + سجيل)۔"
+      },
+      {
+        "arabic": "قَالَ فِيهَا تَحْيَوْنَ وَفِيهَا تَمُوتُونَ وَمِنْهَا تُخْرَجُونَ",
+        "transliteration": "Qaala feehaa tahyawna wa feehaa tamootoona wa minhaa tukhrajoon",
+        "meaning": "He said, \"Therein you will live, and therein you will die, and from it you will be brought forth.\"",
+        "reference": "7:25",
+        "explanationEn": "فِيهَا means \"in it\" (فِي + the attached ه), and مِنْهَا means \"from it\" (مِن + ه).",
+        "explanationUr": "فِيهَا کا مطلب \"اس میں\" ہے (فِي + متصل ه)، اور مِنْهَا کا مطلب \"اس سے\" ہے (مِن + ه)۔"
+      }
+    ]
+  },
+  {
+    "id": "idafa",
+    "titleEn": "Idafa: The Possessive Phrase",
+    "titleUr": "اضافت (مرکب اضافی)",
+    "bodyEn": "To say \"X of Y\", Arabic places two nouns side by side. The first noun takes no ال and no tanwin, and the second noun is genitive. This construct is called idafa.",
+    "bodyUr": "\"X of Y\" کہنے کے لیے عربی دو اسم ایک دوسرے کے ساتھ رکھتی ہے۔ پہلے اسم پر نہ ال ہوتا ہے نہ تنوین، اور دوسرا اسم مجرور ہوتا ہے۔ اس ترکیب کو اضافت کہتے ہیں۔",
+    "examples": [
+      {
+        "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+        "transliteration": "Alhamdu lillaahi Rabbil 'aalameen",
+        "meaning": "[All] praise is [due] to Allah, Lord of the worlds -",
+        "reference": "1:2",
+        "explanationEn": "رَبِّ ٱلْعَٰلَمِينَ means \"Lord of the worlds\". رَبِّ has no ال because the following phrase possesses it, and ٱلْعَٰلَمِينَ is genitive.",
+        "explanationUr": "رَبِّ ٱلْعَٰلَمِينَ کا مطلب \"تمام جہانوں کا رب\" ہے۔ رَبِّ پر ال نہیں کیونکہ بعد والا اسم اس کا مضاف الیہ ہے، اور ٱلْعَٰلَمِينَ مجرور ہے۔"
+      },
+      {
+        "arabic": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+        "transliteration": "Wa la sawfa y'uteeka rabbuka fatarda",
+        "meaning": "And your Lord is going to give you, and you will be satisfied.",
+        "reference": "93:5",
+        "explanationEn": "رَبُّكَ means \"your Lord\": رَبّ is the possessed noun and the attached كَ is the possessor.",
+        "explanationUr": "رَبُّكَ کا مطلب \"تمہارا رب\" ہے: رَبّ مضاف ہے اور متصل ضمیر كَ مضاف الیہ۔"
+      }
+    ]
+  },
+  {
+    "id": "masculine-plural",
+    "titleEn": "The Sound Masculine Plural",
+    "titleUr": "جمع مذکر سالم",
+    "bodyEn": "Many masculine nouns and adjectives form their plural by adding ـُونَ in the nominative case or ـِينَ in the genitive and accusative cases.",
+    "bodyUr": "بہت سے مذکر اسم اور صفت جمع بنانے کے لیے مرفوع حالت میں ـُونَ اور مجرور و منصوب حالت میں ـِينَ کا اضافہ کرتے ہیں۔",
+    "examples": [
+      {
+        "arabic": "أُو۟لَٰٓئِكَ عَلَىٰ هُدًۭى مِّن رَّبِّهِمْ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+        "transliteration": "Ulaaa'ika 'alaa hudam mir rabbihim wa ulaaa'ika humul muflihoon",
+        "meaning": "Those are upon [right] guidance from their Lord, and it is those who are the successful.",
+        "reference": "2:5",
+        "explanationEn": "ٱلْمُفْلِحُونَ (\"the successful ones\") ends in ـُونَ because it is in the nominative case.",
+        "explanationUr": "ٱلْمُفْلِحُونَ (\"کامیاب ہونے والے\") کے آخر میں ـُونَ ہے کیونکہ یہ مرفوع حالت میں ہے۔"
+      },
+      {
+        "arabic": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+        "transliteration": "Il lal lazeena aamanu wa 'amilus saali haati wa tawa saw bil haqqi wa tawa saw bis sabr",
+        "meaning": "Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.",
+        "reference": "103:3",
+        "explanationEn": "ٱلَّذِينَ (\"those who\") ends in ـِينَ, the same plural ending used in the genitive and accusative.",
+        "explanationUr": "ٱلَّذِينَ (\"وہ لوگ جو\") کے آخر میں ـِينَ ہے، یعنی وہی جمع کی علامت جو مجرور اور منصوب حالت میں آتی ہے۔"
+      }
+    ]
+  },
+  {
+    "id": "gender",
+    "titleEn": "Masculine and Feminine",
+    "titleUr": "مذکر اور مؤنث",
+    "bodyEn": "Every Arabic noun is masculine or feminine. A common marker of the feminine is the ة (tā' marbūṭa) at the end, and a verb may take a feminine ت to agree with its subject.",
+    "bodyUr": "عربی میں ہر اسم مذکر یا مؤنث ہوتا ہے۔ مؤنث کی عام علامت آخر میں ة (تاء مربوطہ) ہے، اور فعل اپنے فاعل سے مطابقت کے لیے مؤنث ت لے لیتا ہے۔",
+    "examples": [
+      {
+        "arabic": "فَأَخَذَتْهُمُ ٱلصَّيْحَةُ مُشْرِقِينَ",
+        "transliteration": "Fa akhazat humus saihatu mushriqeen",
+        "meaning": "So the shriek seized them at sunrise.",
+        "reference": "15:73",
+        "explanationEn": "ٱلصَّيْحَةُ (\"the shriek\") is feminine: it ends in ة. The verb أَخَذَتْ ends in ت, agreeing with this feminine subject.",
+        "explanationUr": "ٱلصَّيْحَةُ (\"چنگھاڑ\") مؤنث ہے کیونکہ یہ ة پر ختم ہوتا ہے۔ فعل أَخَذَتْ کے آخر میں ت ہے جو اس مؤنث فاعل سے مطابقت رکھتا ہے۔"
+      },
+      {
+        "arabic": "ٱللَّهُ ٱلصَّمَدُ",
+        "transliteration": "Allah hus-samad",
+        "meaning": "Allah, the Eternal Refuge.",
+        "reference": "112:2",
+        "explanationEn": "ٱللَّهُ is masculine and carries no feminine ة. The ة is only a common clue: gender is a property of the noun, not just of its ending.",
+        "explanationUr": "ٱللَّهُ مذکر ہے اور اس پر مؤنث کی علامت ة نہیں۔ ة صرف ایک عام اشارہ ہے: جنس اسم کی خصوصیت ہے، فقط اس کے آخر کی نہیں۔"
+      }
+    ]
+  },
+  {
+    "id": "verb-forms",
+    "titleEn": "The Three Verb Forms",
+    "titleUr": "فعل کی تین صورتیں",
+    "bodyEn": "The Arabic verb has three main forms: past (مَاضِي), present (مُضَارِع) and command (أَمْر). The present tense often begins with one of the letters أ، ن، ي or ت.",
+    "bodyUr": "عربی فعل کی تین بنیادی صورتیں ہیں: ماضی، مضارع اور امر۔ مضارع اکثر أ، ن، ي یا ت میں سے کسی ایک حرف سے شروع ہوتا ہے۔",
+    "examples": [
+      {
+        "arabic": "ٱلَّذِى خَلَقَنِى فَهُوَ يَهْدِينِ",
+        "transliteration": "Allazee khalaqanee fa Huwa yahdeen",
+        "meaning": "Who created me, and He [it is who] guides me.",
+        "reference": "26:78",
+        "explanationEn": "خَلَقَ is a past-tense verb (\"He created\"). The attached ـنِى adds \"me\".",
+        "explanationUr": "خَلَقَ ماضی کا فعل ہے (\"اس نے پیدا کیا\")۔ متصل ـنِى \"مجھے\" کا اضافہ کرتا ہے۔"
+      },
+      {
+        "arabic": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+        "transliteration": "Wa la sawfa y'uteeka rabbuka fatarda",
+        "meaning": "And your Lord is going to give you, and you will be satisfied.",
+        "reference": "93:5",
+        "explanationEn": "يُعْطِيكَ is present tense (\"He gives you\"), and سَوْفَ before it turns the meaning into the future: \"He will give you\".",
+        "explanationUr": "يُعْطِيكَ مضارع ہے (\"وہ تمہیں دیتا ہے\")، اور اس سے پہلے سَوْفَ معنی کو مستقبل میں کر دیتا ہے: \"وہ تمہیں دے گا\"۔"
+      },
+      {
+        "arabic": "ٱذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُۥ طَغَىٰ",
+        "transliteration": "Izhab ilaa Fir'awna innahoo taghaa",
+        "meaning": "Go to Pharaoh. Indeed, he has transgressed.\"",
+        "reference": "20:24",
+        "explanationEn": "ٱذْهَبْ is an imperative (\"go!\"), the command form of the verb.",
+        "explanationUr": "ٱذْهَبْ امر ہے (\"جا!\")، یعنی فعل کی حکم والی صورت۔"
+      }
+    ]
+  },
+  {
+    "id": "negation",
+    "titleEn": "Negation: لَا and لَمْ",
+    "titleUr": "نفی: لَا اور لَمْ",
+    "bodyEn": "لَا usually negates the present tense, while لَمْ negates the past and makes the verb jussive. Both are particles that come before the verb.",
+    "bodyUr": "لَا عام طور پر مضارع کی نفی کرتا ہے، جبکہ لَمْ ماضی کی نفی کرتا ہے اور فعل کو مجزوم بنا دیتا ہے۔ دونوں حرف ہیں جو فعل سے پہلے آتے ہیں۔",
+    "examples": [
+      {
+        "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+        "transliteration": "Lam yalid wa lam yoolad",
+        "meaning": "He neither begets nor is born,",
+        "reference": "112:3",
+        "explanationEn": "لَمْ يَلِدْ means \"He did not beget\". لَمْ negates the past meaning, and the verb يَلِدْ is jussive, written without a final vowel.",
+        "explanationUr": "لَمْ يَلِدْ کا مطلب \"نہ اس نے کسی کو جنم دیا\" ہے۔ لَمْ ماضی کے معنی کی نفی کرتا ہے، اور فعل يَلِدْ مجزوم ہے، اسی لیے آخر پر اعراب نہیں آتا۔"
+      },
+      {
+        "arabic": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+        "transliteration": "Laa a'budu ma t'abudoon",
+        "meaning": "I do not worship what you worship.",
+        "reference": "109:2",
+        "explanationEn": "لَا أَعْبُدُ means \"I do not worship\": لَا negates a present-tense verb. The word مَا in this verse is not a negation here; it means \"what\".",
+        "explanationUr": "لَا أَعْبُدُ کا مطلب \"میں عبادت نہیں کرتا\" ہے: لَا مضارع کی نفی کرتا ہے۔ اس آیت میں مَا نفی کا حرف نہیں بلکہ \"جو\" کے معنی میں ہے۔"
+      }
+    ]
+  },
+  {
+    "id": "question-words",
+    "titleEn": "Question Words",
+    "titleUr": "استفہامی الفاظ",
+    "bodyEn": "Arabic questions often begin with مَا (what), مَنْ (who) or أَيُّ (which).",
+    "bodyUr": "عربی سوال اکثر مَا (کیا)، مَنْ (کون) یا أَيُّ (کون سا) سے شروع ہوتا ہے۔",
+    "examples": [
+      {
+        "arabic": "قَالَ فَمَن رَّبُّكُمَا يَٰمُوسَىٰ",
+        "transliteration": "Qaala famar Rabbu kumaa yaa Moosa",
+        "meaning": "[Pharaoh] said, \"So who is the Lord of you two, O Moses?\"",
+        "reference": "20:49",
+        "explanationEn": "فَمَن رَّبُّكُمَا means \"So who is the Lord of you two?\" مَنْ asks \"who\".",
+        "explanationUr": "فَمَن رَّبُّكُمَا کا مطلب \"پھر تم دونوں کا رب کون ہے؟\" ہے۔ مَنْ \"کون\" کا سوال ہے۔"
+      },
+      {
+        "arabic": "قَالَ فَمَا بَالُ ٱلْقُرُونِ ٱلْأُولَىٰ",
+        "transliteration": "Qaala famaa baalul quroonil oolaa",
+        "meaning": "[Pharaoh] said, \"Then what is the case of the former generations?\"",
+        "reference": "20:51",
+        "explanationEn": "فَمَا بَالُ means \"Then what is the case...?\" مَا asks \"what\".",
+        "explanationUr": "فَمَا بَالُ کا مطلب \"پھر کیا حال ہے…؟\" ہے۔ مَا \"کیا\" کا سوال ہے۔"
+      },
+      {
+        "arabic": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+        "transliteration": "Fabi ayyi aalaaa'i Rabbikumaa tukazzibaan",
+        "meaning": "So which of the favors of your Lord would you deny?",
+        "reference": "55:13",
+        "explanationEn": "بِأَىِّ آلَآءِ means \"by which of the favours?\" أَيُّ asks \"which\" and is also the first noun of an idafa.",
+        "explanationUr": "بِأَىِّ آلَآءِ کا مطلب \"تو تم اپنے رب کی کون سی نعمتوں کو جھٹلاؤ گے؟\" ہے۔ أَيُّ \"کون سا\" کا سوال ہے اور اضافت کا پہلا اسم بھی ہے۔"
+      }
+    ]
+  },
+  {
+    "id": "inna",
+    "titleEn": "The Emphasis Particle إِنَّ",
+    "titleUr": "حرف تاکید: إِنَّ",
+    "bodyEn": "إِنَّ is a particle that adds emphasis, like \"indeed\" or \"certainly\". It comes before a noun, and that noun takes the accusative ending.",
+    "bodyUr": "إِنَّ ایک حرف ہے جو تاکید پیدا کرتا ہے، جیسے \"بے شک\" یا \"یقیناً\"۔ یہ اسم سے پہلے آتا ہے اور وہ اسم منصوب ہو جاتا ہے۔",
+    "examples": [
+      {
+        "arabic": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+        "transliteration": "Fa inna ma'al usri yusra",
+        "meaning": "For indeed, with hardship [will be] ease.",
+        "reference": "94:5",
+        "explanationEn": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا means \"For indeed, with hardship comes ease\". إِنَّ strengthens the statement; يُسْرًا is its noun, ending in double fatḥa (accusative).",
+        "explanationUr": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا کا مطلب \"بے شک تنگی کے ساتھ آسانی ہے\" ہے۔ إِنَّ بات پر تاکید دیتا ہے، اور يُسْرًا اس کا اسم ہے جو دو فتحوں کے ساتھ منصوب ہے۔"
+      },
+      {
+        "arabic": "قَالَ إِنَّكَ مِنَ ٱلْمُنظَرِينَ",
+        "transliteration": "Qaala innaka minal munzareen",
+        "meaning": "[Allah] said, \"Indeed, you are of those reprieved.\"",
+        "reference": "7:15",
+        "explanationEn": "إِنَّكَ means \"Indeed you\". The attached كَ takes the place of the noun of إِنَّ.",
+        "explanationUr": "إِنَّكَ کا مطلب \"بے شک تم\" ہے۔ متصل كَ إِنَّ کے اسم کی جگہ لیتا ہے۔"
+      }
+    ]
+  }
+]

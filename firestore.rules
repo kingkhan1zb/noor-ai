@@ -40,6 +40,18 @@ service cloud.firestore {
       allow create, update: if owns(userId) && owns(incomingUid());
     }
 
+    match /readingLog/{docId} {
+      allow read: if signedIn() && owns(existingUid());
+      allow create: if signedIn() && owns(incomingUid())
+        && validText('date', 10)
+        && request.resource.data.verses is int
+        && request.resource.data.verses >= 0;
+      allow update: if signedIn() && owns(existingUid()) && owns(incomingUid())
+        && request.resource.data.verses is int
+        && request.resource.data.verses >= 0;
+      allow delete: if signedIn() && owns(existingUid());
+    }
+
     match /tajweedProgress/{docId} {
       allow read: if signedIn() && owns(existingUid());
       allow create: if signedIn() && owns(incomingUid()) && validText('ruleId', 80);
@@ -89,6 +101,13 @@ service cloud.firestore {
       allow create: if signedIn() && owns(incomingUid())
         && validText('ruleId', 80)
         && request.resource.data.selectedIndex is int;
+      allow update: if signedIn() && owns(existingUid()) && owns(incomingUid());
+      allow delete: if signedIn() && owns(existingUid());
+    }
+
+    match /verseNotes/{docId} {
+      allow read: if signedIn() && owns(existingUid());
+      allow create: if signedIn() && owns(incomingUid()) && validText('note', 2000);
       allow update: if signedIn() && owns(existingUid()) && owns(incomingUid());
       allow delete: if signedIn() && owns(existingUid());
     }

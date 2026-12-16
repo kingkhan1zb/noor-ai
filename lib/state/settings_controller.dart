@@ -16,7 +16,11 @@ class SettingsController extends ChangeNotifier {
   double get fontSize => _settings.fontSize;
   String get readerTheme => _settings.readerTheme;
   String get themeMode => _settings.themeMode;
+  String get translationEdition => _settings.translationEdition;
+  bool get wordByWord => _settings.wordByWord;
   List<int> get revisionIntervals => List.unmodifiable(_settings.revisionIntervalDays);
+  int get dailyReadingGoal => _settings.dailyReadingGoal;
+  int get khatmTargetDays => _settings.khatmTargetDays;
 
   void sync() {
     _settings = _repository.settings;
@@ -41,6 +45,22 @@ class SettingsController extends ChangeNotifier {
     await _persist();
   }
 
+  /// Selects the translation edition shown under each ayah.
+  Future<void> setTranslationEdition(String editionId) async {
+    if (editionId == _settings.translationEdition) return;
+    _settings = _settings.copyWith(translationEdition: editionId);
+    notifyListeners();
+    await _persist();
+  }
+
+  /// Turns tappable word-by-word meanings on or off.
+  Future<void> setWordByWord(bool enabled) async {
+    if (enabled == _settings.wordByWord) return;
+    _settings = _settings.copyWith(wordByWord: enabled);
+    notifyListeners();
+    await _persist();
+  }
+
   Future<void> setRevisionIntervals(List<int> days) async {
     _settings = _settings.copyWith(revisionIntervalDays: days.where((d) => d > 0).toList());
     notifyListeners();
@@ -49,6 +69,20 @@ class SettingsController extends ChangeNotifier {
 
   Future<void> setDisplayName(String name) async {
     _settings = _settings.copyWith(displayName: name.trim().isEmpty ? 'Reader' : name.trim());
+    notifyListeners();
+    await _persist();
+  }
+
+  /// Sets the daily verse goal (1..100).
+  Future<void> setDailyReadingGoal(int verses) async {
+    _settings = _settings.copyWith(dailyReadingGoal: verses.clamp(1, 100));
+    notifyListeners();
+    await _persist();
+  }
+
+  /// Sets the Khatm target in days (1..365).
+  Future<void> setKhatmTargetDays(int days) async {
+    _settings = _settings.copyWith(khatmTargetDays: days.clamp(1, 365));
     notifyListeners();
     await _persist();
   }

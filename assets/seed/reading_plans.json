@@ -1,0 +1,545 @@
+{
+  "version": 1,
+  "source": "Verse references were checked against assets/quran/quran_dataset.json. Reflections are original study notes, not religious rulings.",
+  "plans": [
+    {
+      "id": "sabr",
+      "title": { "en": "Sabr", "ur": "صبر" },
+      "subtitle": { "en": "Steadiness when the road is hard", "ur": "جب راستہ مشکل ہو تو ثابت قدمی" },
+      "verses": [
+        {
+          "ref": "2:153",
+          "reflection": {
+            "en": "Patience and prayer are the two aids He named for every hardship.",
+            "ur": "صبر اور نماز وہ دو سہارے ہیں جو رب نے ہر مشکل کے لیے بتائے۔"
+          }
+        },
+        {
+          "ref": "2:155",
+          "reflection": {
+            "en": "Trials are promised, not accidental, and the patient are given glad tidings.",
+            "ur": "آزمائش کا وعدہ ہے، اتفاق نہیں، اور صبر کرنے والوں کو خوشخبری دی گئی۔"
+          }
+        },
+        {
+          "ref": "2:156",
+          "reflection": {
+            "en": "Everything we lose was His to begin with; the heart returns to Him.",
+            "ur": "جو کچھ ہم کھو دیتے ہیں وہ اصل میں اسی کا تھا؛ دل اسی کی طرف لوٹتا ہے۔"
+          }
+        },
+        {
+          "ref": "3:200",
+          "reflection": {
+            "en": "Sabr is not one moment but a steady standing together, one day after another.",
+            "ur": "صبر ایک لمحہ نہیں بلکہ مل کر ڈٹے رہنا ہے، دن بہ دن۔"
+          }
+        },
+        {
+          "ref": "11:115",
+          "reflection": {
+            "en": "No patient good deed is ever lost with Him.",
+            "ur": "اس کے ہاں کوئی صبر بھرا نیک عمل ضائع نہیں ہوتا۔"
+          }
+        },
+        {
+          "ref": "13:24",
+          "reflection": {
+            "en": "The welcome of the next home is a greeting for the patience we held here.",
+            "ur": "آخرت کے گھر کی خوش آمدید یہاں کے صبر پر دی جاتی ہے۔"
+          }
+        },
+        {
+          "ref": "16:96",
+          "reflection": {
+            "en": "What fades is not worth trading for what stays; the patient are paid in full.",
+            "ur": "جو مٹ جائے اس کے لیے جو باقی رہے کو کیوں چھوڑیں؛ صابر کا اجر پورا ہے۔"
+          }
+        },
+        {
+          "ref": "39:10",
+          "reflection": {
+            "en": "Patience is the one reward He promises without measure.",
+            "ur": "صبر وہ اجر ہے جس کا رب نے حساب کے بغیر وعدہ کیا۔"
+          }
+        },
+        {
+          "ref": "41:35",
+          "reflection": {
+            "en": "Real patience is a rare gift, given to the ones who keep returning to it.",
+            "ur": "حقیقی صبر ایک نایاب عطیہ ہے، جو بار بار صبر کرنے والوں کو ملتا ہے۔"
+          }
+        },
+        {
+          "ref": "103:3",
+          "reflection": {
+            "en": "We are meant to carry patience together, not alone.",
+            "ur": "صبر ہمیں اکیلے نہیں، ایک دوسرے کے ساتھ نبھانا ہے۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shukr",
+      "title": { "en": "Shukr", "ur": "شکر" },
+      "subtitle": { "en": "Seeing what was already given", "ur": "جو پہلے ہی عطا ہو چکا اسے پہچاننا" },
+      "verses": [
+        {
+          "ref": "2:152",
+          "reflection": {
+            "en": "Gratitude keeps the heart in conversation with its Lord.",
+            "ur": "شکر دل کو اپنے رب سے جڑے رکھتا ہے۔"
+          }
+        },
+        {
+          "ref": "14:7",
+          "reflection": {
+            "en": "Gratitude is not a payment to Him but a door to more.",
+            "ur": "شکر اسے ادا کرنا نہیں بلکہ مزید کے دروازے کھولنا ہے۔"
+          }
+        },
+        {
+          "ref": "16:114",
+          "reflection": {
+            "en": "The everyday blessing of food is itself an invitation to thanks.",
+            "ur": "روزی کی عام سی نعمت بھی شکر کی دعوت ہے۔"
+          }
+        },
+        {
+          "ref": "31:12",
+          "reflection": {
+            "en": "Thanks benefits the thankful heart before it reaches anyone else.",
+            "ur": "شکر کا فائدہ سب سے پہلے شکر گزار دل کو ہی ہے۔"
+          }
+        },
+        {
+          "ref": "27:19",
+          "reflection": {
+            "en": "Even a wise king asked for help to be grateful.",
+            "ur": "دانا بادشاہ بھی شکر ادا کرنے کے لیے مدد مانگتا ہے۔"
+          }
+        },
+        {
+          "ref": "27:40",
+          "reflection": {
+            "en": "Every favor is quietly a test of what we do with it.",
+            "ur": "ہر نعمت خاموشی سے ایک آزمائش ہے کہ ہم اس کا کیا کرتے ہیں۔"
+          }
+        },
+        {
+          "ref": "55:13",
+          "reflection": {
+            "en": "When counting gets overwhelming, the question still stands: which one would you deny?",
+            "ur": "جب گنتی بہت بڑھ جائے تو سوال پھر بھی ہے: کس نعمت سے انکار کریں گے؟"
+          }
+        },
+        {
+          "ref": "16:18",
+          "reflection": {
+            "en": "The blessings are uncountable; so is the thanks we owe.",
+            "ur": "نعمتیں گنتی میں نہیں آتیں، اور شکر بھی کبھی پورا نہیں ہوتا۔"
+          }
+        },
+        {
+          "ref": "76:3",
+          "reflection": {
+            "en": "Guidance is offered; gratitude is our choice of what to do with it.",
+            "ur": "ہدایت تو دی گئی؛ شکر ہے ہمارا انتخاب کہ اس کا کیا کریں۔"
+          }
+        },
+        {
+          "ref": "4:147",
+          "reflection": {
+            "en": "Gratitude and faith together turn correction into closeness.",
+            "ur": "شکر اور ایمان مل کر تنبیہ کو قربت میں بدل دیتے ہیں۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rahmah",
+      "title": { "en": "Rahmah", "ur": "رحمت" },
+      "subtitle": { "en": "Resting in the breadth of His mercy", "ur": "اس کی رحمت کی وسعت پر بھروسا" },
+      "verses": [
+        {
+          "ref": "1:3",
+          "reflection": {
+            "en": "We open every reading in the name of mercy.",
+            "ur": "ہم ہر تلاوت کی شروعات رحمت کے نام سے کرتے ہیں۔"
+          }
+        },
+        {
+          "ref": "6:12",
+          "reflection": {
+            "en": "Mercy is not an accident of the world; He bound it upon Himself.",
+            "ur": "رحمت دنیا کا اتفاق نہیں؛ رب نے اسے اپنے آپ پر لازم کیا۔"
+          }
+        },
+        {
+          "ref": "7:156",
+          "reflection": {
+            "en": "Nothing falls outside His mercy, not even what we hide.",
+            "ur": "کوئی چیز اس کی رحمت سے باہر نہیں، حتیٰ کہ وہ بھی جو ہم چھپاتے ہیں۔"
+          }
+        },
+        {
+          "ref": "12:64",
+          "reflection": {
+            "en": "When human care runs out, His guardianship remains.",
+            "ur": "جب انسان کی حفاظت ختم ہو جائے، اس کی نگہبانی باقی ہے۔"
+          }
+        },
+        {
+          "ref": "15:49",
+          "reflection": {
+            "en": "He wants us told, plainly, that mercy is His nature.",
+            "ur": "وہ چاہتا ہے کہ ہمیں صاف بتا دیا جائے کہ رحمت اس کی شان ہے۔"
+          }
+        },
+        {
+          "ref": "21:107",
+          "reflection": {
+            "en": "The message itself arrives as mercy, not as a burden.",
+            "ur": "پیغام ہی رحمت بن کر آتا ہے، بوجھ بن کر نہیں۔"
+          }
+        },
+        {
+          "ref": "23:109",
+          "reflection": {
+            "en": "The believer’s simplest plea is for mercy, and He is the best to answer it.",
+            "ur": "مومن کی سب سے سادہ دعا رحمت کی ہے، اور سب سے بہتر جواب دینے والا وہی ہے۔"
+          }
+        },
+        {
+          "ref": "25:63",
+          "reflection": {
+            "en": "Being shown mercy changes how we walk among people.",
+            "ur": "رحمت ملنا ہمارے چلنے ڈھلنے کا انداز بدل دیتا ہے۔"
+          }
+        },
+        {
+          "ref": "33:43",
+          "reflection": {
+            "en": "His mercy reaches us as blessing, and His angels pray for our light.",
+            "ur": "اس کی رحمت درود بن کر ہمیں پہنچتی ہے، فرشتے ہمارے نور کی دعا کرتے ہیں۔"
+          }
+        },
+        {
+          "ref": "39:53",
+          "reflection": {
+            "en": "No heap of sins is bigger than the mercy that forgives them.",
+            "ur": "کوئی گناہ اس رحمت سے بڑا نہیں جو انہیں بخش دیتی ہے۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tawakkul",
+      "title": { "en": "Tawakkul", "ur": "توکل" },
+      "subtitle": { "en": "Letting the heart lean on Him", "ur": "دل کا سہارا اسی پر رکھنا" },
+      "verses": [
+        {
+          "ref": "3:159",
+          "reflection": {
+            "en": "Tawakkul comes after effort and decision, not instead of them.",
+            "ur": "توکل کوشش اور فیصلے کے بعد آتا ہے، ان کے بدلے نہیں۔"
+          }
+        },
+        {
+          "ref": "8:2",
+          "reflection": {
+            "en": "Faith is felt in the heart and shown in whom it leans on.",
+            "ur": "ایمان دل میں محسوس ہوتا ہے اور اس سے ظاہر ہوتا ہے کہ دل کس پر ٹکا ہے۔"
+          }
+        },
+        {
+          "ref": "9:51",
+          "reflection": {
+            "en": "Trust begins where the illusion of control ends.",
+            "ur": "توکل وہاں شروع ہوتا ہے جہاں قابو کا دھوکہ ختم ہو۔"
+          }
+        },
+        {
+          "ref": "12:67",
+          "reflection": {
+            "en": "Yaqub took every precaution and still placed the outcome with Allah.",
+            "ur": "یعقوب نے ہر تدبیر کی اور نتیجہ پھر بھی اللہ کے سپرد رکھا۔"
+          }
+        },
+        {
+          "ref": "14:12",
+          "reflection": {
+            "en": "Having guidance is reason enough to trust the One who gave it.",
+            "ur": "جب ہدایت اسی کی دی ہوئی ہے تو اسی پر بھروسا کیوں نہ ہو۔"
+          }
+        },
+        {
+          "ref": "25:58",
+          "reflection": {
+            "en": "Lean on the One who never leaves, unlike everything else.",
+            "ur": "اسی پر ٹیک لگائیں جو کبھی فنا نہیں ہوتا، ہر اور چیز کے برعکس۔"
+          }
+        },
+        {
+          "ref": "26:217",
+          "reflection": {
+            "en": "The One we trust is mighty enough to help and merciful enough to care.",
+            "ur": "جس پر بھروسا ہے وہ بھی قادر ہے اور رحیم بھی۔"
+          }
+        },
+        {
+          "ref": "29:59",
+          "reflection": {
+            "en": "Patience and trust grow from the same root.",
+            "ur": "صبر اور توکل ایک ہی جڑ سے نکلتے ہیں۔"
+          }
+        },
+        {
+          "ref": "33:3",
+          "reflection": {
+            "en": "He is enough as the One who arranges what we cannot.",
+            "ur": "وہ کافی ہے جو ہمارے بس سے باہر کے کام سنوارتا ہے۔"
+          }
+        },
+        {
+          "ref": "65:3",
+          "reflection": {
+            "en": "Trust is answered with sufficiency, often in ways we did not plan.",
+            "ur": "توکل کا جواب کفایت ہے، اکثر ایسے طریقے سے جو ہم نے سوچا بھی نہ ہو۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istighfar",
+      "title": { "en": "Istighfar", "ur": "استغفار" },
+      "subtitle": { "en": "The door that is always open", "ur": "وہ دروازہ جو ہمیشہ کھلا ہے" },
+      "verses": [
+        {
+          "ref": "3:135",
+          "reflection": {
+            "en": "Repentance is a turn away from the sin, not just words about it.",
+            "ur": "توبہ گناہ سے رُخ موڑنا ہے، صرف اس کے بارے الفاظ نہیں۔"
+          }
+        },
+        {
+          "ref": "4:110",
+          "reflection": {
+            "en": "The door is open the moment we honestly turn back.",
+            "ur": "سچی واپسی کے لمحے ہی دروازہ کھلا ملتا ہے۔"
+          }
+        },
+        {
+          "ref": "7:23",
+          "reflection": {
+            "en": "Naming the wrong before Him is the first step back.",
+            "ur": "رب کے سامنے اپنی خطا کا نام لینا واپسی کا پہلا قدم ہے۔"
+          }
+        },
+        {
+          "ref": "11:3",
+          "reflection": {
+            "en": "Forgiveness and a changed way go together.",
+            "ur": "بخشش اور بدلا ہوا راستہ ساتھ چلتے ہیں۔"
+          }
+        },
+        {
+          "ref": "20:82",
+          "reflection": {
+            "en": "Being forgiven is followed by believing, doing good and staying guided.",
+            "ur": "بخشش کے بعد ایمان، نیک عمل اور ہدایت پر قائم رہنا آتا ہے۔"
+          }
+        },
+        {
+          "ref": "28:16",
+          "reflection": {
+            "en": "Musa’s short prayer shows how simple repentance can be.",
+            "ur": "موسیٰ کی مختصر دعا بتاتی ہے کہ توبہ کتنی سادہ ہو سکتی ہے۔"
+          }
+        },
+        {
+          "ref": "47:19",
+          "reflection": {
+            "en": "Even the best of people are told to keep seeking forgiveness.",
+            "ur": "بہترین انسان کو بھی استغفار جاری رکھنے کا حکم ہے۔"
+          }
+        },
+        {
+          "ref": "66:8",
+          "reflection": {
+            "en": "Sincerity means the heart means what the tongue says.",
+            "ur": "اخلاص یہ ہے کہ دل وہی کہے جو زبان کہے۔"
+          }
+        },
+        {
+          "ref": "71:10",
+          "reflection": {
+            "en": "The call of Nuh opened with forgiveness, and rain followed it.",
+            "ur": "نوح کی دعوت استغفار سے شروع ہوئی اور اس کے بعد بارش آئی۔"
+          }
+        },
+        {
+          "ref": "110:3",
+          "reflection": {
+            "en": "Praise and seeking forgiveness close the surah and shape a humble heart.",
+            "ur": "تسبیح اور استغفار سورہ کا اختتام ہیں اور عاجز دل کی تربیت۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "taqwa",
+      "title": { "en": "Taqwa", "ur": "تقویٰ" },
+      "subtitle": { "en": "Guarding the heart, one choice at a time", "ur": "ہر انتخاب میں دل کی نگہبانی" },
+      "verses": [
+        {
+          "ref": "2:2",
+          "reflection": {
+            "en": "Taqwa is a posture of the heart that lets guidance land.",
+            "ur": "تقویٰ دل کی وہ کیفیت ہے جس میں ہدایت اترتی ہے۔"
+          }
+        },
+        {
+          "ref": "2:197",
+          "reflection": {
+            "en": "The lightest baggage for any journey is taqwa.",
+            "ur": "کسی بھی سفر کا سب سے ہلکا سامان تقویٰ ہے۔"
+          }
+        },
+        {
+          "ref": "3:102",
+          "reflection": {
+            "en": "Taqwa is a lifelong direction, kept to the very end.",
+            "ur": "تقویٰ زندگی بھر کی سمت ہے، آخری لمحے تک۔"
+          }
+        },
+        {
+          "ref": "3:133",
+          "reflection": {
+            "en": "The garden is described by who it was prepared for.",
+            "ur": "جنت کا تذکرہ اس سے ہے کہ وہ کس کے لیے تیار کی گئی۔"
+          }
+        },
+        {
+          "ref": "8:29",
+          "reflection": {
+            "en": "Taqwa sharpens the heart’s ability to tell right from wrong.",
+            "ur": "تقویٰ دل کی پہچان کو تیز کرتا ہے کہ کیا صحیح ہے کیا غلط۔"
+          }
+        },
+        {
+          "ref": "22:37",
+          "reflection": {
+            "en": "He asks for the heart’s sincerity, not the size of the offering.",
+            "ur": "وہ قربانی کے حجم کی نہیں، دل کی سچائی کی مانگ کرتا ہے۔"
+          }
+        },
+        {
+          "ref": "49:13",
+          "reflection": {
+            "en": "Near Allah, honor is measured in taqwa, not in name or nation.",
+            "ur": "اللہ کے نزدیک عزت تقویٰ سے ہے، نام یا قوم سے نہیں۔"
+          }
+        },
+        {
+          "ref": "59:18",
+          "reflection": {
+            "en": "Taqwa includes an honest account of what we are sending ahead.",
+            "ur": "تقویٰ میں یہ بھی ہے کہ آگے کیا بھیج رہے ہیں اس کا کھرا حساب رکھیں۔"
+          }
+        },
+        {
+          "ref": "65:2",
+          "reflection": {
+            "en": "Taqwa opens a way where the road looks closed.",
+            "ur": "تقویٰ وہاں راستہ کھول دیتا ہے جہاں راستہ بند نظر آتا ہے۔"
+          }
+        },
+        {
+          "ref": "65:4",
+          "reflection": {
+            "en": "The same taqwa that opens a way also makes the way lighter.",
+            "ur": "وہی تقویٰ جو راستہ کھولتا ہے، اسے آسان بھی کر دیتا ہے۔"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dhikr",
+      "title": { "en": "Dhikr", "ur": "ذکر" },
+      "subtitle": { "en": "Keeping His name close", "ur": "اس کا نام ہر لمحے قریب رکھنا" },
+      "verses": [
+        {
+          "ref": "3:191",
+          "reflection": {
+            "en": "Remembrance has no fixed posture; it fits every hour.",
+            "ur": "ذکر کی کوئی خاص حالت نہیں، وہ ہر وقت میں سما جاتا ہے۔"
+          }
+        },
+        {
+          "ref": "7:205",
+          "reflection": {
+            "en": "The best dhikr is quiet, humble and unhurried.",
+            "ur": "بہترین ذکر خاموش، عاجز اور بے عجلت ہوتا ہے۔"
+          }
+        },
+        {
+          "ref": "13:28",
+          "reflection": {
+            "en": "The heart’s rest is not found in noise but in His name.",
+            "ur": "دل کا سکون شور میں نہیں، اس کے نام میں ہے۔"
+          }
+        },
+        {
+          "ref": "20:14",
+          "reflection": {
+            "en": "Prayer is remembrance given a shape and a time.",
+            "ur": "نماز ذکر ہی ہے جسے ایک شکل اور وقت دیا گیا۔"
+          }
+        },
+        {
+          "ref": "24:37",
+          "reflection": {
+            "en": "What we remember in the middle of work shows what truly owns the heart.",
+            "ur": "کام کے بیچ ہم کیا یاد رکھتے ہیں، یہی بتاتا ہے دل کس کا ہے۔"
+          }
+        },
+        {
+          "ref": "29:45",
+          "reflection": {
+            "en": "Prayer restrains us, and remembering Him is the greater aim.",
+            "ur": "نماز روکتی ہے، اور اس کا یاد رکھنا بڑا مقصد ہے۔"
+          }
+        },
+        {
+          "ref": "33:41",
+          "reflection": {
+            "en": "The command is abundance: let His name fill the ordinary moments.",
+            "ur": "حکم کثرت کا ہے: عام لمحات میں بھی اس کا نام بھرتا رہے۔"
+          }
+        },
+        {
+          "ref": "33:42",
+          "reflection": {
+            "en": "Morning and evening are the natural rhythm of a remembering heart.",
+            "ur": "صبح و شام ذکر کرنے والے دل کی فطری تال ہے۔"
+          }
+        },
+        {
+          "ref": "62:10",
+          "reflection": {
+            "en": "After work and prayer, the thread of remembrance continues.",
+            "ur": "کام اور نماز کے بعد بھی ذکر کا دھاگہ جاری رہتا ہے۔"
+          }
+        },
+        {
+          "ref": "63:9",
+          "reflection": {
+            "en": "The good things of this life become a loss if they crowd Him out.",
+            "ur": "دنیا کی بھلی چیزوں سے بھی ذکر چھوٹے تو وہی نقصان ہے۔"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_widget_name">Noor AI</string>
+    <string name="app_widget_description">قرآن کی ایک آیت معنی کے ساتھ، روزانہ بدلتی ہے۔</string>
+    <string name="app_widget_open">کھولنے کے لیے ٹیپ کریں</string>
+
+    <!-- Home-screen widget configuration -->
+    <string name="widget_configure_title">ویجٹ کو ترتیب دیں</string>
+    <string name="widget_configure_verse">آیت</string>
+    <string name="widget_configure_mode_daily">روزانہ کی آیت</string>
+    <string name="widget_configure_mode_specific">مخصوص آیت</string>
+    <string name="widget_configure_surah">سورۃ (1–114)</string>
+    <string name="widget_configure_ayah">آیت نمبر</string>
+    <string name="widget_configure_theme">تھیم</string>
+    <string name="widget_configure_theme_parchment">پرچمنٹ</string>
+    <string name="widget_configure_theme_midnight">نصف شب</string>
+    <string name="widget_configure_theme_gold">سنہری</string>
+    <string name="widget_configure_size">متن کا سائز</string>
+    <string name="widget_configure_size_small">چھوٹا</string>
+    <string name="widget_configure_size_medium">درمیانہ</string>
+    <string name="widget_configure_size_large">بڑا</string>
+    <string name="widget_configure_save">محفوظ کریں</string>
+    <string name="widget_configure_cancel">منسوخ</string>
+    <string name="widget_configure_invalid_verse">سورۃ 1 سے 114 کے درمیان اور درست آیت نمبر درج کریں۔</string>
+    <string name="widget_configure_urdu_note">اردو ترجمہ ان آیات کے لیے دکھایا جاتا ہے جن کا ترجمہ موجود ہے؛ دیگر آیات انگریزی معنی کے ساتھ دکھائی جاتی ہیں۔</string>
+</resources>

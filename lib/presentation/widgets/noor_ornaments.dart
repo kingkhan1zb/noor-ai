@@ -245,7 +245,12 @@ class SoftCard extends StatelessWidget {
               child: content,
             ),
           );
-    return Semantics(label: semanticLabel, button: onTap != null, child: wrapped);
+    return Semantics(
+      label: semanticLabel,
+      container: semanticLabel != null,
+      button: onTap != null,
+      child: wrapped,
+    );
   }
 }
 
@@ -258,26 +263,28 @@ class GoldRule extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final noor = NoorTheme.of(context);
-    return SizedBox(
-      width: width,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Expanded(child: _line(noor.gold.withValues(alpha: 0.35))),
-          Transform.rotate(
-            angle: math.pi / 4,
-            child: Container(
-              width: 7,
-              height: 7,
-              margin: const EdgeInsets.symmetric(horizontal: 10),
-              decoration: BoxDecoration(
-                color: noor.gold.withValues(alpha: 0.55),
-                borderRadius: BorderRadius.circular(1.5),
+    return ExcludeSemantics(
+      child: SizedBox(
+        width: width,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Expanded(child: _line(noor.gold.withValues(alpha: 0.35))),
+            Transform.rotate(
+              angle: math.pi / 4,
+              child: Container(
+                width: 7,
+                height: 7,
+                margin: const EdgeInsets.symmetric(horizontal: 10),
+                decoration: BoxDecoration(
+                  color: noor.gold.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(1.5),
+                ),
               ),
             ),
-          ),
-          Expanded(child: _line(noor.gold.withValues(alpha: 0.35))),
-        ],
+            Expanded(child: _line(noor.gold.withValues(alpha: 0.35))),
+          ],
+        ),
       ),
     );
   }
@@ -1181,24 +1188,27 @@ class NoorLogoMark extends StatelessWidget {
   Widget build(BuildContext context) {
     final noor = NoorTheme.of(context);
     final c = color ?? (noor.isDark ? NoorColors.mintSoft : NoorColors.emeraldDeep);
-    return SizedBox(
-      width: size,
-      height: size,
-      child: Stack(
-        alignment: Alignment.center,
-        children: <Widget>[
-          NoorIcon(NoorGlyph.book, size: size * 0.8, color: c.withValues(alpha: 0.9), strokeWidth: 1.4),
-          Positioned(
-            top: size * 0.02,
-            right: size * 0.06,
-            child: NoorIcon(NoorGlyph.crescent, size: size * 0.44, color: noor.gold, strokeWidth: 1.4),
-          ),
-          Positioned(
-            bottom: size * 0.06,
-            left: size * 0.08,
-            child: NoorIcon(NoorGlyph.star8, size: size * 0.22, color: noor.gold, strokeWidth: 1.3),
-          ),
-        ],
+    // Decorative mark: the app name is always announced by adjacent text.
+    return ExcludeSemantics(
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: Stack(
+          alignment: Alignment.center,
+          children: <Widget>[
+            NoorIcon(NoorGlyph.book, size: size * 0.8, color: c.withValues(alpha: 0.9), strokeWidth: 1.4),
+            Positioned(
+              top: size * 0.02,
+              right: size * 0.06,
+              child: NoorIcon(NoorGlyph.crescent, size: size * 0.44, color: noor.gold, strokeWidth: 1.4),
+            ),
+            Positioned(
+              bottom: size * 0.06,
+              left: size * 0.08,
+              child: NoorIcon(NoorGlyph.star8, size: size * 0.22, color: noor.gold, strokeWidth: 1.3),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1275,7 +1285,7 @@ class NoorBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final noor = NoorTheme.of(context);
-    final color = tint ?? noor.goldInk;
+    final color = tint ?? (noor.isDark ? noor.goldInk : NoorColors.goldInkStrong);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(

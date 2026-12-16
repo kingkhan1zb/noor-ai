@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/l10n/page_mode_strings.dart';
+import '../../../core/l10n/reading_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/noor_icons.dart';
 import '../../../core/theme/noor_motion.dart';
 import '../../../state/study_controller.dart';
 import '../../../data/models/quran_models.dart';
+import '../../../data/models/user_models.dart';
 import '../../widgets/noor_ornaments.dart';
+import 'mushaf_page_screen.dart';
+import 'quran_search_screen.dart';
 import 'reader_screen.dart';
+import 'sajda_list_screen.dart';
+import 'verse_notes_screen.dart';
 
 enum SurahSort { revelationOrder, alphabetical, juz, revelationType }
 
@@ -22,6 +29,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
   final _search = TextEditingController();
   String _revelationFilter = 'All';
   bool _bookmarkedOnly = false;
+  String? _collectionFilter;
   SurahSort _sort = SurahSort.revelationOrder;
 
   @override
@@ -71,23 +79,114 @@ class _SurahListScreenState extends State<SurahListScreen> {
     final study = context.watch<StudyController>();
     final theme = Theme.of(context);
     final noor = NoorTheme.of(context);
-    final bookmarkedSurahs = study.bookmarks.map((b) => b.surahNumber).toSet();
+    final collections = study.bookmarkCollections;
+    final bookmarks = _collectionFilter == null
+        ? study.bookmarks
+        : study.bookmarks.where((bookmark) => bookmark.collection == _collectionFilter).toList();
+    final bookmarkedSurahs = bookmarks.map((b) => b.surahNumber).toSet();
     final surahs = _filtered(study.quran.surahs, bookmarkedSurahs);
     final lastRead = study.lastRead;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Read the Qur’an'),
+        title: Text(context.reading('reading.readQuran')),
         actions: <Widget>[
+          IconButton(
+            tooltip: context.reading('reading.searchQuran'),
+            icon: const Icon(Icons.search_rounded),
+            onPressed: () async {
+              final navigator = Navigator.of(context);
+              final result = await navigator.push<QuranSearchResult>(
+                MaterialPageRoute<QuranSearchResult>(
+                  builder: (_) => const QuranSearchScreen(),
+                ),
+              );
+              if (result == null) return;
+              await navigator.push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ReaderScreen(
+                    surahNumber: result.surahNumber,
+                    initialVerse: result.verseNumber,
+                  ),
+                ),
+              );
+            },
+          ),
           PopupMenuButton<SurahSort>(
-            tooltip: 'Sort surahs',
+            tooltip: context.reading('reading.sortSurahs'),
             icon: const Icon(Icons.sort_rounded),
             onSelected: (value) => setState(() => _sort = value),
-            itemBuilder: (context) => const <PopupMenuEntry<SurahSort>>[
-              PopupMenuItem<SurahSort>(value: SurahSort.revelationOrder, child: Text('Revelation order')),
-              PopupMenuItem<SurahSort>(value: SurahSort.alphabetical, child: Text('Alphabetical')),
-              PopupMenuItem<SurahSort>(value: SurahSort.juz, child: Text('Starting juz')),
-              PopupMenuItem<SurahSort>(value: SurahSort.revelationType, child: Text('Revelation type')),
+            itemBuilder: (context) => <PopupMenuEntry<SurahSort>>[
+              PopupMenuItem<SurahSort>(
+                value: SurahSort.revelationOrder,
+                child: Text(context.reading('reading.sortRevelationOrder')),
+              ),
+              PopupMenuItem<SurahSort>(
+                value: SurahSort.alphabetical,
+                child: Text(context.reading('reading.sortAlphabetical')),
+              ),
+              PopupMenuItem<SurahSort>(
+                value: SurahSort.juz,
+                child: Text(context.reading('reading.sortStartingJuz')),
+              ),
+              PopupMenuItem<SurahSort>(
+                value: SurahSort.revelationType,
+                child: Text(context.reading('reading.sortRevelationType')),
+              ),
+            ],
+          ),
+          PopupMenuButton<String>(
+            tooltip: context.reading('reading.moreOptions'),
+            icon: const Icon(Icons.more_vert_rounded),
+            onSelected: (value) {
+              if (value == 'notes') {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const VerseNotesScreen()),
+                );
+              }
+              if (value == 'mushaf') {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const MushafPageScreen()),
+                );
+              }
+              if (value == 'sajda') {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const SajdaListScreen()),
+                );
+              }
+            },
+            itemBuilder: (context) => <PopupMenuEntry<String>>[
+              PopupMenuItem<String>(
+                value: 'mushaf',
+                child: Row(
+                  children: <Widget>[
+                    const Icon(Icons.auto_stories_outlined, size: 18),
+                    const SizedBox(width: 10),
+                    Text(context.pageMode('page.mushafMode')),
+                  ],
+                ),
+              ),
+              PopupMenuItem<String>(
+                value: 'sajda',
+                child: Row(
+                  children: <Widget>[
+                    const Icon(Icons.self_improvement_rounded, size: 18),
+                    const SizedBox(width: 10),
+                    Text(context.pageMode('page.sajdaVerses')),
+                  ],
+                ),
+              ),
+              const PopupMenuDivider(),
+              PopupMenuItem<String>(
+                value: 'notes',
+                child: Row(
+                  children: <Widget>[
+                    const Icon(Icons.sticky_note_2_outlined, size: 18),
+                    const SizedBox(width: 10),
+                    Text(context.reading('reading.myNotes')),
+                  ],
+                ),
+              ),
             ],
           ),
         ],
@@ -98,7 +197,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
               children: <Widget>[
                 _column(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+                    padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 8),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
@@ -126,14 +225,14 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
                                   Text(
-                                    'Choose a surah',
+                                    context.reading('reading.chooseSurah'),
                                     style: theme.textTheme.headlineSmall?.copyWith(
                                       fontFamily: NoorFonts.heading,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
                                   Text(
-                                    'Verified Uthmani text with Saheeh International meanings.',
+                                    context.reading('reading.verifiedUthmani'),
                                     style: theme.textTheme.bodySmall,
                                   ),
                                 ],
@@ -145,9 +244,9 @@ class _SurahListScreenState extends State<SurahListScreen> {
                         TextField(
                           controller: _search,
                           onChanged: (_) => setState(() {}),
-                          decoration: const InputDecoration(
-                            hintText: 'Search name, meaning or number',
-                            prefixIcon: Icon(Icons.search_rounded),
+                          decoration: InputDecoration(
+                            hintText: context.reading('reading.searchHint'),
+                            prefixIcon: const Icon(Icons.search_rounded),
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -157,36 +256,74 @@ class _SurahListScreenState extends State<SurahListScreen> {
                             children: <Widget>[
                               for (final filter in const <String>['All', 'Meccan', 'Medinan'])
                                 Padding(
-                                  padding: const EdgeInsets.only(right: 8),
+                                  padding: const EdgeInsetsDirectional.only(end: 8),
                                   child: ChoiceChip(
-                                    label: Text(filter),
+                                    label: Text(
+                                      filter == 'All'
+                                          ? context.reading('reading.filterAll')
+                                          : readingRevelationType(context, filter),
+                                    ),
                                     selected: _revelationFilter == filter,
                                     onSelected: (_) => setState(() => _revelationFilter = filter),
                                   ),
                                 ),
                               ChoiceChip(
-                                label: const Text('Bookmarked'),
+                                label: Text(context.reading('reading.bookmarked')),
                                 avatar: Icon(
                                   Icons.bookmark_rounded,
                                   size: 16,
                                   color: _bookmarkedOnly ? noor.goldInk : theme.colorScheme.onSurfaceVariant,
                                 ),
                                 selected: _bookmarkedOnly,
-                                onSelected: (value) => setState(() => _bookmarkedOnly = value),
+                                onSelected: (value) => setState(() {
+                                  _bookmarkedOnly = value;
+                                  if (!value) _collectionFilter = null;
+                                }),
                               ),
                             ],
                           ),
                         ),
+                        if (_bookmarkedOnly && study.bookmarks.isNotEmpty) ...<Widget>[
+                          const SizedBox(height: 8),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: <Widget>[
+                                Padding(
+                                  padding: const EdgeInsetsDirectional.only(end: 8),
+                                  child: ChoiceChip(
+                                    label: Text(context.reading('reading.allCollections')),
+                                    selected: _collectionFilter == null,
+                                    onSelected: (_) => setState(() => _collectionFilter = null),
+                                  ),
+                                ),
+                                for (final collection in collections)
+                                  Padding(
+                                    padding: const EdgeInsetsDirectional.only(end: 8),
+                                    child: ChoiceChip(
+                                      label: Text(
+                                        collection == Bookmark.defaultCollection
+                                            ? context.reading('reading.collectionGeneral')
+                                            : collection,
+                                      ),
+                                      selected: _collectionFilter == collection,
+                                      onSelected: (_) => setState(() => _collectionFilter = collection),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
                         const SizedBox(height: 10),
                         Row(
                           children: <Widget>[
                             Text(
-                              '${surahs.length} surahs · $_sortLabel',
+                              '${surahs.length} ${context.reading('reading.surahs')} · ${_sortLabel(context)}',
                               style: theme.textTheme.bodySmall,
                             ),
                             const Spacer(),
                             NoorBadge(
-                              label: '114 surahs',
+                              label: '114 ${context.reading('reading.surahs')}',
                               glyph: NoorGlyph.star8,
                               tint: theme.colorScheme.onSurfaceVariant,
                             ),
@@ -201,7 +338,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                       ? Center(child: Text(study.error!, style: TextStyle(color: theme.colorScheme.error)))
                       : ListView.separated(
                           key: const Key('surah_list'),
-                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+                          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 32),
                           itemCount: surahs.length,
                           separatorBuilder: (_, index) => const SizedBox(height: 10),
                           itemBuilder: (context, index) {
@@ -213,7 +350,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                 delay: Duration(milliseconds: index.clamp(0, 8).toInt() * 28),
                                 child: SoftCard(
                                   key: Key('surah_${surah.number}'),
-                                  padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+                                  padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 12, 12),
                                   onTap: () => Navigator.of(context).push(
                                     MaterialPageRoute<void>(
                                       builder: (_) => ReaderScreen(surahNumber: surah.number),
@@ -264,7 +401,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                             ),
                                             const SizedBox(height: 3),
                                             Text(
-                                              '${surah.englishNameTranslation} · ${surah.juzLabel} · ${surah.numberOfAyahs} ayahs',
+                                              '${surah.englishNameTranslation} · ${surah.juzLabel} · ${surah.numberOfAyahs} ${context.reading('reading.ayahs')}',
                                               maxLines: 2,
                                               overflow: TextOverflow.ellipsis,
                                               style: theme.textTheme.bodySmall,
@@ -276,7 +413,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                               crossAxisAlignment: WrapCrossAlignment.center,
                                               children: <Widget>[
                                                 _MetaPill(
-                                                  label: surah.revelationType,
+                                                  label: readingRevelationType(context, surah.revelationType),
                                                   glyph: surah.revelationType == 'Meccan'
                                                       ? NoorGlyph.dome
                                                       : NoorGlyph.star8,
@@ -285,7 +422,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                                                   NoorIcon(NoorGlyph.bookmark, size: 14, color: noor.goldInk),
                                                 if (isLast)
                                                   NoorBadge(
-                                                    label: 'Last read',
+                                                    label: context.reading('reading.lastRead'),
                                                     glyph: NoorGlyph.bookmark,
                                                     tint: noor.goldInk,
                                                   ),
@@ -321,11 +458,11 @@ class _SurahListScreenState extends State<SurahListScreen> {
         ),
       );
 
-  String get _sortLabel => switch (_sort) {
-        SurahSort.revelationOrder => 'revelation order',
-        SurahSort.alphabetical => 'alphabetical',
-        SurahSort.juz => 'by juz',
-        SurahSort.revelationType => 'by revelation type',
+  String _sortLabel(BuildContext context) => switch (_sort) {
+        SurahSort.revelationOrder => context.reading('reading.sortLabelRevelationOrder'),
+        SurahSort.alphabetical => context.reading('reading.sortLabelAlphabetical'),
+        SurahSort.juz => context.reading('reading.sortLabelJuz'),
+        SurahSort.revelationType => context.reading('reading.sortLabelRevelationType'),
       };
 }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/l10n/tajweed_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/noor_icons.dart';
 import '../../../data/models/ai_models.dart';
@@ -90,7 +91,7 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
         _answered = false;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Lesson complete. Your answers were saved.')),
+        SnackBar(content: Text(context.tajweed('tajweed.lessonComplete'))),
       );
     }
   }
@@ -112,7 +113,7 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
         title: Text(widget.rule.title),
         actions: <Widget>[
           Padding(
-            padding: const EdgeInsets.only(right: 16),
+            padding: const EdgeInsetsDirectional.only(end: 16),
             child: Container(
               width: 26,
               height: 26,
@@ -183,8 +184,10 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
                         strokeWidth: 4,
                         color: ruleColor,
                         semanticLabel: progress == null
-                            ? 'No quiz progress yet'
-                            : '${(progress.accuracy * 100).round()} percent correct',
+                            ? context.tajweed('tajweed.noQuizProgress')
+                            : context.tajweed('tajweed.percentCorrect', <String, String>{
+                                'percent': '${(progress.accuracy * 100).round()}',
+                              }),
                         child: Text(
                           progress == null ? '—' : '${(progress.accuracy * 100).round()}',
                           style: theme.textTheme.labelSmall?.copyWith(
@@ -220,8 +223,11 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
                       Expanded(
                         child: Text(
                           progress == null
-                              ? 'Progress: not started'
-                              : 'Progress: ${progress.correctAnswers}/${progress.attempts} correct',
+                              ? context.tajweed('tajweed.progressNotStarted')
+                              : context.tajweed('tajweed.progressCorrect', <String, String>{
+                                  'correct': '${progress.correctAnswers}',
+                                  'attempts': '${progress.attempts}',
+                                }),
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
@@ -244,7 +250,7 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
             const SizedBox(height: 16),
             if (sample != null)
               SoftCard(
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 20, 18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
@@ -253,7 +259,12 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
                         NoorIcon(NoorGlyph.book, size: 17, color: noor.goldInk),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text('Colour-coded sample · ${sample.ref}', style: theme.textTheme.titleSmall),
+                          child: Text(
+                            context.tajweed('tajweed.colourCodedSample', <String, String>{
+                              'ref': sample.ref,
+                            }),
+                            style: theme.textTheme.titleSmall,
+                          ),
                         ),
                       ],
                     ),
@@ -273,7 +284,10 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'Marked with: ${widget.rule.code} · ${widget.rule.title}. Colours follow the verified Tajweed edition.',
+                      context.tajweed('tajweed.markedWith', <String, String>{
+                        'code': widget.rule.code,
+                        'title': widget.rule.title,
+                      }),
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -288,7 +302,7 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
                     children: <Widget>[
                       NoorIcon(NoorGlyph.medallion, size: 18, color: noor.goldInk),
                       const SizedBox(width: 8),
-                      Expanded(child: Text('Practice quiz', style: theme.textTheme.titleMedium)),
+                      Expanded(child: Text(context.tajweed('tajweed.practiceQuiz'), style: theme.textTheme.titleMedium)),
                       const SizedBox(width: 8),
                       NoorBadge(label: '${_index + 1}/${_questions.length}'),
                     ],
@@ -359,7 +373,13 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
                   if (_answered) ...<Widget>[
                     const SizedBox(height: 6),
                     Text(
-                      correct ? 'Correct. ${question.explanation}' : 'Not quite. ${question.explanation}',
+                      correct
+                          ? context.tajweed('tajweed.correct', <String, String>{
+                              'explanation': question.explanation,
+                            })
+                          : context.tajweed('tajweed.notQuite', <String, String>{
+                              'explanation': question.explanation,
+                            }),
                       style: TextStyle(
                         color: correct
                             ? (noor.isDark ? NoorColors.mint : NoorColors.emerald)
@@ -368,7 +388,10 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    FilledButton(onPressed: _next, child: const Text('Next question')),
+                    FilledButton(
+                      onPressed: _next,
+                      child: Text(context.tajweed('tajweed.nextQuestion')),
+                    ),
                   ],
                   if (ai.notice != null) ...<Widget>[
                     const SizedBox(height: 10),
@@ -378,7 +401,11 @@ class _TajweedLessonScreenState extends State<TajweedLessonScreen> {
                   OutlinedButton.icon(
                     onPressed: ai.busy ? null : _generateQuiz,
                     icon: const NoorIcon(NoorGlyph.noor, size: 18),
-                    label: Text(ai.busy ? 'Generating…' : 'Generate extra quiz with AI'),
+                    label: Text(
+                      ai.busy
+                          ? context.tajweed('tajweed.generating')
+                          : context.tajweed('tajweed.generateQuiz'),
+                    ),
                   ),
                 ],
               ),
