@@ -29,6 +29,16 @@ const String adhanChannelDescription = 'Adhan sound at each prayer time';
 const String adhanRawResource = 'adhan';
 const int prayerNotificationBaseId = 2000;
 
+/// Morning and evening Azkar reminders. Above the plan range
+/// (3000..102999) so they can never replace a Hifz plan reminder, and clear
+/// of the daily reminder (1001) and the prayer ids (2000..2069).
+const int azkarNotificationBaseId = 110000;
+const int azkarMorningNotificationId = azkarNotificationBaseId;
+const int azkarEveningNotificationId = azkarNotificationBaseId + 1;
+const String azkarChannelId = 'noor_azkar';
+const String azkarChannelName = 'Azkar';
+const String azkarChannelDescription = 'Morning and evening adhkar reminders';
+
 /// Per-prayer Adhan offsets, in minutes, stored under their own
 /// SharedPreferences keys (`noor_adhan_offset_<prayer>`).
 ///
@@ -491,6 +501,68 @@ class ReminderService {
       for (final id in prayerNotificationIds()) {
         await _plugin.cancel(id: id);
       }
+    } catch (_) {
+      // Nothing to cancel when the plugin is unavailable.
+      return;
+    }
+  }
+
+  // ── Azkar (morning and evening) notifications ────────────────────────────
+
+  /// Schedules (or replaces) one Azkar reminder at [time].
+  ///
+  /// [title] and [body] come from the UI layer, so the notification follows
+  /// the same localisation as the screen. [id] must be one of
+  /// [azkarMorningNotificationId] or [azkarEveningNotificationId]; each keeps
+  /// its own slot and never touches other notifications.
+  Future<void> scheduleAzkarReminder({
+    required int id,
+    required TimeOfDay time,
+    required String title,
+    required String body,
+  }) async {
+    if (kIsWeb) return;
+    if (id != azkarMorningNotificationId && id != azkarEveningNotificationId) return;
+    try {
+      final next = nextReminderTime(_clock(), time.hour, time.minute);
+      final scheduled = tz.TZDateTime(
+        tz.local,
+        next.year,
+        next.month,
+        next.day,
+        time.hour,
+        time.minute,
+      );
+      await _plugin.cancel(id: id);
+      await _plugin.zonedSchedule(
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: scheduled,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            azkarChannelId,
+            azkarChannelName,
+            channelDescription: azkarChannelDescription,
+            importance: Importance.defaultImportance,
+            priority: Priority.defaultPriority,
+          ),
+          iOS: DarwinNotificationDetails(),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+    } catch (_) {
+      // Scheduling is unsupported here or permissions were not granted.
+      return;
+    }
+  }
+
+  /// Cancels one Azkar reminder.
+  Future<void> cancelAzkarReminder(int id) async {
+    if (kIsWeb) return;
+    try {
+      await _plugin.cancel(id: id);
     } catch (_) {
       // Nothing to cancel when the plugin is unavailable.
       return;

@@ -6,6 +6,7 @@ import 'learning_strings.dart';
 import 'library_strings.dart';
 import 'misc_strings.dart';
 import 'namaz_strings.dart';
+import 'azkar_strings.dart';
 import 'content_strings.dart';
 import 'companion_strings.dart';
 import 'page_mode_strings.dart';
@@ -76,7 +77,7 @@ class NoorStrings {
       AppLanguage.pashto => pashtoStrings,
       AppLanguage.turkish => turkishStrings,
     };
-    return _featureStrings[key] ?? table[key] ?? _english[key] ?? key;
+    return _featureStrings[key] ?? _azkarStrings[key] ?? table[key] ?? _english[key] ?? key;
   }
 
   /// Strings owned by newer features (for example the Namaz tracker), kept
@@ -92,6 +93,20 @@ class NoorStrings {
         AppLanguage.malay => namazStringsMs,
         AppLanguage.pashto => namazStringsPs,
         AppLanguage.turkish => namazStringsTr,
+      };
+
+  /// Strings for the morning and evening Azkar.
+  Map<String, String> get _azkarStrings => switch (language) {
+        AppLanguage.english => azkarStringsEn,
+        AppLanguage.urdu => azkarStringsUr,
+        AppLanguage.arabic => azkarStringsAr,
+        AppLanguage.hindi => azkarStringsHi,
+        AppLanguage.bengali => azkarStringsBn,
+        AppLanguage.persian => azkarStringsFa,
+        AppLanguage.indonesian => azkarStringsId,
+        AppLanguage.malay => azkarStringsMs,
+        AppLanguage.pashto => azkarStringsPs,
+        AppLanguage.turkish => azkarStringsTr,
       };
 
   static const Map<String, String> _english = <String, String>{

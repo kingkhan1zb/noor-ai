@@ -14,6 +14,7 @@ import '../../../core/prayer/worship_store.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/noor_icons.dart';
 import '../../widgets/noor_ornaments.dart';
+import 'azkar_screen.dart';
 import 'duas_screen.dart';
 import 'fasting_screen.dart';
 import 'hajj_guide_screen.dart';
@@ -276,12 +277,32 @@ class _WorshipHub extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            WorshipFeatureCard(
-              glyph: NoorGlyph.medallion,
-              title: context.worship('worship.namaz.hubCard'),
-              subtitle: context.worship('worship.namaz.hubCardBody'),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const NamazTrackerScreen()),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Expanded(
+                    child: WorshipFeatureCard(
+                      glyph: NoorGlyph.medallion,
+                      title: context.worship('worship.namaz.hubCard'),
+                      subtitle: context.worship('worship.namaz.hubCardBody'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const NamazTrackerScreen()),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: WorshipFeatureCard(
+                      glyph: NoorGlyph.lantern,
+                      title: context.worship('worship.azkar.hubCard'),
+                      subtitle: context.worship('worship.azkar.hubCardBody'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const AzkarScreen()),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 20),
