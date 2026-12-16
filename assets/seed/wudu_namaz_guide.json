@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "curated": false,
+  "note": "Learning outline only, not a fatwa. Step details are intentionally empty until a qualified reviewer supplies them. Schools differ on what is obligatory, sunnah and how often each act is repeated; follow your school and teacher.",
+  "wudu": {
+    "refs": [ { "surah": 5, "ayah": 6 } ],
+    "steps": [
+      { "id": "wudu-niyyah", "title": { "en": "Intention", "ur": "نیت" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "wudu-hands", "title": { "en": "Wash the hands", "ur": "ہاتھ دھونا" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "wudu-mouth", "title": { "en": "Rinse the mouth", "ur": "کلی کرنا" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "wudu-nose", "title": { "en": "Rinse the nose", "ur": "ناک میں پانی ڈالنا" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "wudu-face", "title": { "en": "Wash the face", "ur": "چہرہ دھونا" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "wudu-arms", "title": { "en": "Wash the arms to the elbows", "ur": "کہنیوں تک بازو دھونا" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "wudu-head", "title": { "en": "Wipe the head", "ur": "سر کا مسح" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "wudu-ears", "title": { "en": "Wipe the ears", "ur": "کانوں کا مسح" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "wudu-feet", "title": { "en": "Wash the feet to the ankles", "ur": "ٹخنوں تک پاؤں دھونا" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "wudu-shahada", "title": { "en": "Shahada after wudu", "ur": "وضو کے بعد شہادت" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" }
+    ]
+  },
+  "namaz": {
+    "refs": [ { "surah": 4, "ayah": 103 }, { "surah": 17, "ayah": 78 } ],
+    "steps": [
+      { "id": "namaz-qibla", "title": { "en": "Facing the Qibla", "ur": "قبلہ کی طرف رخ" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "namaz-niyyah", "title": { "en": "Intention", "ur": "نیت" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "namaz-takbir", "title": { "en": "Opening takbir", "ur": "تکبیر تحریمہ" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "namaz-qiyam", "title": { "en": "Standing and reciting", "ur": "قیام اور قراءت" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "namaz-ruku", "title": { "en": "Ruku", "ur": "رکوع" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "namaz-ruku-rise", "title": { "en": "Rising from ruku", "ur": "رکوع سے اٹھنا" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "namaz-sujud", "title": { "en": "Sujud", "ur": "سجدہ" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "namaz-sitting", "title": { "en": "Sitting between the two sujuds", "ur": "دو سجدوں کے درمیان بیٹھنا" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "namaz-sujud-2", "title": { "en": "Second sujud", "ur": "دوسرا سجدہ" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "namaz-tashahhud", "title": { "en": "Tashahhud", "ur": "تشہد" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" },
+      { "id": "namaz-salam", "title": { "en": "Salam", "ur": "سلام" }, "detail": { "en": "", "ur": "" }, "status": "pending_review" }
+    ]
+  }
+}

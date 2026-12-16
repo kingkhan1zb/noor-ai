@@ -39,6 +39,14 @@ const String azkarChannelId = 'noor_azkar';
 const String azkarChannelName = 'Azkar';
 const String azkarChannelDescription = 'Morning and evening adhkar reminders';
 
+/// Islamic event reminders (Ayyam al-Beed, Ashura, Arafah). Above every
+/// other range so they can never replace another notification.
+const int islamicEventNotificationBaseId = 120000;
+const String islamicEventChannelId = 'noor_islamic_events';
+const String islamicEventChannelName = 'Islamic events';
+const String islamicEventChannelDescription =
+    'Reminders for Ayyam al-Beed, Ashura and Arafah';
+
 /// Per-prayer Adhan offsets, in minutes, stored under their own
 /// SharedPreferences keys (`noor_adhan_offset_<prayer>`).
 ///
@@ -560,6 +568,65 @@ class ReminderService {
 
   /// Cancels one Azkar reminder.
   Future<void> cancelAzkarReminder(int id) async {
+    if (kIsWeb) return;
+    try {
+      await _plugin.cancel(id: id);
+    } catch (_) {
+      // Nothing to cancel when the plugin is unavailable.
+      return;
+    }
+  }
+
+  // ── Islamic event notifications ──────────────────────────────────────────
+
+  /// Schedules a one-off reminder at [at]'s date and time.
+  ///
+  /// Used by the Hijri event screen; it does not repeat and never touches the
+  /// recurring reminder ids.
+  Future<void> scheduleDateReminder({
+    required int id,
+    required DateTime at,
+    required String title,
+    required String body,
+  }) async {
+    if (kIsWeb) return;
+    try {
+      final local = at.toLocal();
+      final scheduled = tz.TZDateTime(
+        tz.local,
+        local.year,
+        local.month,
+        local.day,
+        local.hour,
+        local.minute,
+      );
+      if (!scheduled.isAfter(tz.TZDateTime.now(tz.local))) return;
+      await _plugin.cancel(id: id);
+      await _plugin.zonedSchedule(
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: scheduled,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            islamicEventChannelId,
+            islamicEventChannelName,
+            channelDescription: islamicEventChannelDescription,
+            importance: Importance.defaultImportance,
+            priority: Priority.defaultPriority,
+          ),
+          iOS: DarwinNotificationDetails(),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+    } catch (_) {
+      // Scheduling is unsupported here or permissions were not granted.
+      return;
+    }
+  }
+
+  /// Cancels one event reminder.
+  Future<void> cancelDateReminder(int id) async {
     if (kIsWeb) return;
     try {
       await _plugin.cancel(id: id);

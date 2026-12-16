@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/l10n/noor_l10n.dart';
+import '../../../core/l10n/phase3_strings.dart';
 import '../../../core/l10n/worship_strings.dart';
 import '../../../core/notifications/reminder_service.dart';
 import '../../../core/prayer/hijri_calendar.dart';
@@ -14,18 +15,26 @@ import '../../../core/prayer/worship_store.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/noor_icons.dart';
 import '../../widgets/noor_ornaments.dart';
+import 'asma_screen.dart';
 import 'azkar_screen.dart';
 import 'duas_screen.dart';
 import 'fasting_screen.dart';
+import 'habits_screen.dart';
 import 'hajj_guide_screen.dart';
 import 'hijri_calendar_screen.dart';
+import 'islamic_events_screen.dart';
+import 'journal_screen.dart';
+import 'masjid_screen.dart';
 import 'namaz_tracker_screen.dart';
 import 'prayer_times_screen.dart';
+import 'qaza_screen.dart';
 import 'qibla_screen.dart';
 import 'ramadan_reminders.dart';
 import 'ramadan_screen.dart';
+import 'sadaqah_screen.dart';
 import 'tasbih_screen.dart';
 import 'worship_widgets.dart';
+import 'wudu_guide_screen.dart';
 import 'zakat_screen.dart';
 
 /// The Worship bottom-nav tab: a hub for prayer times, Qibla, Duas, Ramadan,
@@ -303,6 +312,111 @@ class _WorshipHub extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Expanded(
+                    child: WorshipFeatureCard(
+                      glyph: NoorGlyph.medallion,
+                      title: context.p3('qaza.hubCard'),
+                      subtitle: context.p3('qaza.hubCardBody'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const QazaScreen()),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: WorshipFeatureCard(
+                      glyph: NoorGlyph.star8,
+                      title: context.p3('sadaqah.hubCard'),
+                      subtitle: context.p3('sadaqah.hubCardBody'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const SadaqahScreen()),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Expanded(
+                    child: WorshipFeatureCard(
+                      glyph: NoorGlyph.beads,
+                      title: context.p3('habits.hubCard'),
+                      subtitle: context.p3('habits.hubCardBody'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const HabitsScreen()),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: WorshipFeatureCard(
+                      glyph: NoorGlyph.bookmark,
+                      title: context.p3('journal.hubCard'),
+                      subtitle: context.p3('journal.hubCardBody'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const JournalScreen()),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            WorshipFeatureCard(
+              glyph: NoorGlyph.star8,
+              title: context.p3('events.hubCard'),
+              subtitle: context.p3('events.hubCardBody'),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const IslamicEventsScreen()),
+              ),
+            ),
+            const SizedBox(height: 12),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Expanded(
+                    child: WorshipFeatureCard(
+                      glyph: NoorGlyph.dome,
+                      title: context.p3('guide.hubCard'),
+                      subtitle: context.p3('guide.hubCardBody'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const WuduGuideScreen()),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: WorshipFeatureCard(
+                      glyph: NoorGlyph.star8,
+                      title: context.p3('asma.hubCard'),
+                      subtitle: context.p3('asma.hubCardBody'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const AsmaScreen()),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            WorshipFeatureCard(
+              glyph: NoorGlyph.dome,
+              title: context.p3('masjid.hubCard'),
+              subtitle: context.p3('masjid.hubCardBody'),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const MasjidScreen()),
               ),
             ),
             const SizedBox(height: 20),
