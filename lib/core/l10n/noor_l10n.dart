@@ -7,6 +7,7 @@ import 'library_strings.dart';
 import 'misc_strings.dart';
 import 'namaz_strings.dart';
 import 'azkar_strings.dart';
+import 'khatm_strings.dart';
 import 'content_strings.dart';
 import 'companion_strings.dart';
 import 'page_mode_strings.dart';
@@ -77,7 +78,12 @@ class NoorStrings {
       AppLanguage.pashto => pashtoStrings,
       AppLanguage.turkish => turkishStrings,
     };
-    return _featureStrings[key] ?? _azkarStrings[key] ?? table[key] ?? _english[key] ?? key;
+    return _featureStrings[key] ??
+        _azkarStrings[key] ??
+        _khatmStrings[key] ??
+        table[key] ??
+        _english[key] ??
+        key;
   }
 
   /// Strings owned by newer features (for example the Namaz tracker), kept
@@ -107,6 +113,20 @@ class NoorStrings {
         AppLanguage.malay => azkarStringsMs,
         AppLanguage.pashto => azkarStringsPs,
         AppLanguage.turkish => azkarStringsTr,
+      };
+
+  /// Strings for Group Khatm.
+  Map<String, String> get _khatmStrings => switch (language) {
+        AppLanguage.english => khatmStringsEn,
+        AppLanguage.urdu => khatmStringsUr,
+        AppLanguage.arabic => khatmStringsAr,
+        AppLanguage.hindi => khatmStringsHi,
+        AppLanguage.bengali => khatmStringsBn,
+        AppLanguage.persian => khatmStringsFa,
+        AppLanguage.indonesian => khatmStringsId,
+        AppLanguage.malay => khatmStringsMs,
+        AppLanguage.pashto => khatmStringsPs,
+        AppLanguage.turkish => khatmStringsTr,
       };
 
   static const Map<String, String> _english = <String, String>{

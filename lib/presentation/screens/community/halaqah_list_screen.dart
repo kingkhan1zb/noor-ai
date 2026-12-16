@@ -3,9 +3,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/date_utils.dart';
 import '../../../core/l10n/noor_l10n.dart';
+import '../../../core/l10n/khatm_strings.dart';
 import '../../../core/l10n/profile_strings.dart';
 import '../../../core/theme/noor_icons.dart';
 import '../../widgets/noor_ornaments.dart';
+import 'group_khatm_screen.dart';
 import 'halaqah_detail_screen.dart';
 import 'halaqah_models.dart';
 import 'halaqah_service.dart';
@@ -180,6 +182,16 @@ class _HalaqahListScreenState extends State<HalaqahListScreen> {
       appBar: AppBar(
         title: Text(strings.profile('halaqah.title')),
         actions: <Widget>[
+          if (available)
+            IconButton(
+              tooltip: context.khatm('khatm.title'),
+              onPressed: _busy
+                  ? null
+                  : () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const GroupKhatmScreen()),
+                      ),
+              icon: const Icon(Icons.menu_book_rounded),
+            ),
           if (available)
             IconButton(
               tooltip: strings.profile('halaqah.join'),
