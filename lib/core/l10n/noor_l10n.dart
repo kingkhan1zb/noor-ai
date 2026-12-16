@@ -5,6 +5,7 @@ import 'home_strings.dart';
 import 'learning_strings.dart';
 import 'library_strings.dart';
 import 'misc_strings.dart';
+import 'namaz_strings.dart';
 import 'content_strings.dart';
 import 'companion_strings.dart';
 import 'page_mode_strings.dart';
@@ -75,8 +76,23 @@ class NoorStrings {
       AppLanguage.pashto => pashtoStrings,
       AppLanguage.turkish => turkishStrings,
     };
-    return table[key] ?? _english[key] ?? key;
+    return _featureStrings[key] ?? table[key] ?? _english[key] ?? key;
   }
+
+  /// Strings owned by newer features (for example the Namaz tracker), kept
+  /// out of the large shared tables so those files stay untouched.
+  Map<String, String> get _featureStrings => switch (language) {
+        AppLanguage.english => namazStringsEn,
+        AppLanguage.urdu => namazStringsUr,
+        AppLanguage.arabic => namazStringsAr,
+        AppLanguage.hindi => namazStringsHi,
+        AppLanguage.bengali => namazStringsBn,
+        AppLanguage.persian => namazStringsFa,
+        AppLanguage.indonesian => namazStringsId,
+        AppLanguage.malay => namazStringsMs,
+        AppLanguage.pashto => namazStringsPs,
+        AppLanguage.turkish => namazStringsTr,
+      };
 
   static const Map<String, String> _english = <String, String>{
     ...homeStringsEn,

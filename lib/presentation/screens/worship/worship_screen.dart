@@ -18,6 +18,7 @@ import 'duas_screen.dart';
 import 'fasting_screen.dart';
 import 'hajj_guide_screen.dart';
 import 'hijri_calendar_screen.dart';
+import 'namaz_tracker_screen.dart';
 import 'prayer_times_screen.dart';
 import 'qibla_screen.dart';
 import 'ramadan_reminders.dart';
@@ -272,6 +273,15 @@ class _WorshipHub extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            WorshipFeatureCard(
+              glyph: NoorGlyph.medallion,
+              title: context.worship('worship.namaz.hubCard'),
+              subtitle: context.worship('worship.namaz.hubCardBody'),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const NamazTrackerScreen()),
               ),
             ),
             const SizedBox(height: 20),
