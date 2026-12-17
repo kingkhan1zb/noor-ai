@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:noor_ai/core/prayer/prayer_school.dart';
 import 'package:noor_ai/core/prayer/wudu_guide.dart';
 
 void main() {
@@ -63,6 +64,21 @@ void main() {
       expect(GuideRef.fromJson(<String, dynamic>{'surah': 115, 'ayah': 1}), isNull);
       expect(GuideRef.fromJson(<String, dynamic>{'surah': 2}), isNull);
       expect(GuideRef.fromJson(<String, dynamic>{'surah': 2, 'ayah': 255})?.label, '2:255');
+    });
+
+    test('school variants win over the shared detail', () {
+      final guide = parseWuduNamazGuide('''
+        {"wudu":{"steps":[
+          {"id":"a","title":{"en":"T","ur":"ٹ"},"detail":{"en":"common","ur":""},
+           "variants":{"hanafi":{"detail":{"en":"hanafi detail","ur":"حنفی تفصیل"},"status":"reviewed"}}}
+        ]}}
+      ''');
+      final step = guide.wudu.steps.single;
+      expect(step.hasDetailFor(PrayerSchool.hanafi), isTrue);
+      expect(step.detailFor(PrayerSchool.hanafi, false), 'hanafi detail');
+      expect(step.detailFor(PrayerSchool.hanafi, true), 'حنفی تفصیل');
+      expect(step.detailFor(PrayerSchool.shafi, false), 'common');
+      expect(step.variantFor(PrayerSchool.shafi), isNull);
     });
   });
 }

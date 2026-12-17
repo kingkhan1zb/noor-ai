@@ -101,6 +101,15 @@ const Map<String, String> phase3StringsEn = <String, String>{
   'masjid.unnamed': 'Masjid',
   'masjid.mapNote': 'Sketch, north is up. Not to scale.',
   'masjid.attribution': 'Masjid data © OpenStreetMap contributors',
+  'settings.school': 'School of fiqh',
+  'settings.schoolBody': 'Used by the Wudu & Namaz guide. You can change it there too.',
+  'school.hanafi': 'Hanafi',
+  'school.shafi': 'Shafi’i',
+  'school.maliki': 'Maliki',
+  'school.hanbali': 'Hanbali',
+  'school.other': 'Not sure / other',
+  'guide.school': 'School: {school}',
+  'guide.schoolPending': 'Details for this school are pending review. The outline below is shared.',
 };
 
 const Map<String, String> phase3StringsUr = <String, String>{
@@ -195,6 +204,15 @@ const Map<String, String> phase3StringsUr = <String, String>{
   'masjid.unnamed': 'مسجد',
   'masjid.mapNote': 'خاکہ، شمال اوپر۔ پیمانے کے مطابق نہیں۔',
   'masjid.attribution': 'مساجد کا ڈیٹا © OpenStreetMap contributors',
+  'settings.school': 'فقہی مسلک',
+  'settings.schoolBody': 'وضو و نماز کی رہنمائی اسے استعمال کرتی ہے۔ وہاں بھی بدل سکتے ہیں۔',
+  'school.hanafi': 'حنفی',
+  'school.shafi': 'شافعی',
+  'school.maliki': 'مالکی',
+  'school.hanbali': 'حنبلی',
+  'school.other': 'یقین نہیں / دیگر',
+  'guide.school': 'مسلک: {school}',
+  'guide.schoolPending': 'اس مسلک کی تفصیلات جائزے کی منتظر ہیں۔ نیچے مشترکہ خاکہ ہے۔',
 };
 
 const Map<String, String> phase3StringsAr = <String, String>{
@@ -289,6 +307,15 @@ const Map<String, String> phase3StringsAr = <String, String>{
   'masjid.unnamed': 'مسجد',
   'masjid.mapNote': 'رسم تخطيطي، الشمال أعلى. ليس بمقياس.',
   'masjid.attribution': 'بيانات المساجد © مساهمو OpenStreetMap',
+  'settings.school': 'المذهب الفقهي',
+  'settings.schoolBody': 'يستخدمه دليل الوضوء والصلاة. يمكنك تغييره هناك أيضًا.',
+  'school.hanafi': 'حنفي',
+  'school.shafi': 'شافعي',
+  'school.maliki': 'مالكي',
+  'school.hanbali': 'حنبلي',
+  'school.other': 'غير متأكد / آخر',
+  'guide.school': 'المذهب: {school}',
+  'guide.schoolPending': 'تفاصيل هذا المذهب قيد المراجعة. المخطط أدناه مشترك.',
 };
 
 const Map<String, String> phase3StringsHi = <String, String>{
@@ -383,6 +410,15 @@ const Map<String, String> phase3StringsHi = <String, String>{
   'masjid.unnamed': 'मस्जिद',
   'masjid.mapNote': 'खाका, उत्तर ऊपर। पैमाने पर नहीं।',
   'masjid.attribution': 'मस्जिद डेटा © OpenStreetMap contributors',
+  'settings.school': 'फ़िक़्ह का मसलक',
+  'settings.schoolBody': 'वुज़ू और नमाज़ गाइड इसे इस्तेमाल करता है। वहाँ भी बदल सकते हैं।',
+  'school.hanafi': 'हनफ़ी',
+  'school.shafi': 'शाफ़ई',
+  'school.maliki': 'मालिकी',
+  'school.hanbali': 'हंबली',
+  'school.other': 'पता नहीं / अन्य',
+  'guide.school': 'मसलक: {school}',
+  'guide.schoolPending': 'इस मसलक का विवरण समीक्षा के लिए लंबित है। नीचे साझा खाका है।',
 };
 
 const Map<String, String> phase3StringsBn = <String, String>{
@@ -477,6 +513,15 @@ const Map<String, String> phase3StringsBn = <String, String>{
   'masjid.unnamed': 'মসজিদ',
   'masjid.mapNote': 'স্কেচ, উত্তর উপরে। স্কেলে নয়।',
   'masjid.attribution': 'মসজিদ ডেটা © OpenStreetMap contributors',
+  'settings.school': 'ফিকহের মাযহাব',
+  'settings.schoolBody': 'অজু ও নামাজ গাইড এটি ব্যবহার করে। সেখানেও বদলাতে পারেন।',
+  'school.hanafi': 'হানাফি',
+  'school.shafi': 'শাফেঈ',
+  'school.maliki': 'মালিকি',
+  'school.hanbali': 'হাম্বলি',
+  'school.other': 'নিশ্চিত নই / অন্য',
+  'guide.school': 'মাযহাব: {school}',
+  'guide.schoolPending': 'এই মাযহাবের বিবরণ পর্যালোচনার অপেক্ষায়। নিচে সাধারণ রূপরেখা।',
 };
 
 const Map<String, String> phase3StringsFa = <String, String>{
@@ -571,6 +616,15 @@ const Map<String, String> phase3StringsFa = <String, String>{
   'masjid.unnamed': 'مسجد',
   'masjid.mapNote': 'طرح، شمال بالا. با مقیاس نیست.',
   'masjid.attribution': 'داده مساجد © مشارکت‌کنندگان OpenStreetMap',
+  'settings.school': 'مذهب فقهی',
+  'settings.schoolBody': 'راهنمای وضو و نماز از آن استفاده می‌کند. آنجا هم می‌توانید تغییر دهید.',
+  'school.hanafi': 'حنفی',
+  'school.shafi': 'شافعی',
+  'school.maliki': 'مالکی',
+  'school.hanbali': 'حنبلی',
+  'school.other': 'مطمئن نیستم / دیگر',
+  'guide.school': 'مذهب: {school}',
+  'guide.schoolPending': 'جزئیات این مذهب در انتظار بازبینی است. طرح زیر مشترک است.',
 };
 
 const Map<String, String> phase3StringsId = <String, String>{
@@ -665,6 +719,15 @@ const Map<String, String> phase3StringsId = <String, String>{
   'masjid.unnamed': 'Masjid',
   'masjid.mapNote': 'Sketsa, utara di atas. Tidak berskala.',
   'masjid.attribution': 'Data masjid © kontributor OpenStreetMap',
+  'settings.school': 'Mazhab fikih',
+  'settings.schoolBody': 'Dipakai panduan wudu dan salat. Bisa diubah di sana juga.',
+  'school.hanafi': 'Hanafi',
+  'school.shafi': 'Syafi’i',
+  'school.maliki': 'Maliki',
+  'school.hanbali': 'Hanbali',
+  'school.other': 'Tidak yakin / lain',
+  'guide.school': 'Mazhab: {school}',
+  'guide.schoolPending': 'Rincian mazhab ini menunggu tinjauan. Kerangka di bawah berlaku umum.',
 };
 
 const Map<String, String> phase3StringsMs = <String, String>{
@@ -759,6 +822,15 @@ const Map<String, String> phase3StringsMs = <String, String>{
   'masjid.unnamed': 'Masjid',
   'masjid.mapNote': 'Lakaran, utara di atas. Bukan mengikut skala.',
   'masjid.attribution': 'Data masjid © penyumbang OpenStreetMap',
+  'settings.school': 'Mazhab fikah',
+  'settings.schoolBody': 'Digunakan panduan wuduk dan solat. Boleh diubah di sana juga.',
+  'school.hanafi': 'Hanafi',
+  'school.shafi': 'Syafi’i',
+  'school.maliki': 'Maliki',
+  'school.hanbali': 'Hanbali',
+  'school.other': 'Tidak pasti / lain',
+  'guide.school': 'Mazhab: {school}',
+  'guide.schoolPending': 'Perincian mazhab ini menunggu semakan. Rangka di bawah adalah umum.',
 };
 
 const Map<String, String> phase3StringsPs = <String, String>{
@@ -853,6 +925,15 @@ const Map<String, String> phase3StringsPs = <String, String>{
   'masjid.unnamed': 'جومات',
   'masjid.mapNote': 'خاکه، شمال پورته. د اندازې مطابق نه ده.',
   'masjid.attribution': 'د جوماتونو ډیټا © OpenStreetMap contributors',
+  'settings.school': 'فقهي مذهب',
+  'settings.schoolBody': 'د اودس او لمانځه لارښود یې کاروي. هلته هم بدلولی شئ.',
+  'school.hanafi': 'حنفي',
+  'school.shafi': 'شافعي',
+  'school.maliki': 'مالکي',
+  'school.hanbali': 'حنبلي',
+  'school.other': 'ډاډه نه یم / بل',
+  'guide.school': 'مذهب: {school}',
+  'guide.schoolPending': 'د دې مذهب تفصیل د بیاکتنې په تمه دی. لاندې عمومي خاکه ده.',
 };
 
 const Map<String, String> phase3StringsTr = <String, String>{
@@ -947,6 +1028,15 @@ const Map<String, String> phase3StringsTr = <String, String>{
   'masjid.unnamed': 'Mescit',
   'masjid.mapNote': 'Kroki, kuzey yukarıda. Ölçekli değil.',
   'masjid.attribution': 'Mescit verisi © OpenStreetMap katkıcıları',
+  'settings.school': 'Fıkıh mezhebi',
+  'settings.schoolBody': 'Abdest ve namaz rehberi bunu kullanır. Orada da değiştirebilirsiniz.',
+  'school.hanafi': 'Hanefi',
+  'school.shafi': 'Şafii',
+  'school.maliki': 'Maliki',
+  'school.hanbali': 'Hanbeli',
+  'school.other': 'Emin değilim / diğer',
+  'guide.school': 'Mezhep: {school}',
+  'guide.schoolPending': 'Bu mezhebin ayrıntıları incelenmeyi bekliyor. Aşağıdaki taslak ortaktır.',
 };
 
 /// Resolves a Phase 3 string and fills `{name}` placeholders.

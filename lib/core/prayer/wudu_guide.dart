@@ -10,6 +10,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import 'prayer_school.dart';
+
 /// One `surah:ayah` pointer into the Qur'an reader.
 class GuideRef {
   const GuideRef({required this.surah, required this.ayah});
@@ -29,6 +31,35 @@ class GuideRef {
   }
 }
 
+/// A school-specific detail for one step.
+///
+/// Only present in the asset when a reviewer has written it for that school;
+/// otherwise the step's shared detail (usually empty) is shown.
+class GuideStepVariant {
+  const GuideStepVariant({
+    this.detailEn = '',
+    this.detailUr = '',
+    this.status = 'pending_review',
+  });
+
+  final String detailEn;
+  final String detailUr;
+  final String status;
+
+  bool get hasDetail => detailEn.trim().isNotEmpty || detailUr.trim().isNotEmpty;
+
+  String detail(bool urdu) => urdu && detailUr.isNotEmpty ? detailUr : detailEn;
+
+  factory GuideStepVariant.fromJson(Map<String, dynamic> json) {
+    final detail = json['detail'];
+    return GuideStepVariant(
+      detailEn: detail is Map ? detail['en'] as String? ?? '' : json['detail'] as String? ?? '',
+      detailUr: detail is Map ? detail['ur'] as String? ?? '' : '',
+      status: json['status'] as String? ?? 'pending_review',
+    );
+  }
+}
+
 /// One step of the guide. [status] is `pending_review` until a human has
 /// written and checked [detail].
 class GuideStep {
@@ -39,6 +70,7 @@ class GuideStep {
     required this.detailEn,
     required this.detailUr,
     required this.status,
+    this.variants = const <String, GuideStepVariant>{},
   });
 
   final String id;
@@ -48,7 +80,26 @@ class GuideStep {
   final String detailUr;
   final String status;
 
+  /// School name (`hanafi`, `shafi`, `maliki`, `hanbali`) to its variant.
+  final Map<String, GuideStepVariant> variants;
+
   bool get hasDetail => detailEn.trim().isNotEmpty || detailUr.trim().isNotEmpty;
+
+  /// The variant for [school], if a reviewer has supplied one.
+  GuideStepVariant? variantFor(PrayerSchool school) => variants[school.name];
+
+  /// True when this step has a detail for [school], specific or shared.
+  bool hasDetailFor(PrayerSchool school) {
+    final variant = variantFor(school);
+    return (variant != null && variant.hasDetail) || hasDetail;
+  }
+
+  /// School-specific detail when it exists, otherwise the shared detail.
+  String detailFor(PrayerSchool school, bool urdu) {
+    final variant = variantFor(school);
+    if (variant != null && variant.hasDetail) return variant.detail(urdu);
+    return detail(urdu);
+  }
 
   String title(bool urdu) => urdu && titleUr.isNotEmpty ? titleUr : titleEn;
 
@@ -57,6 +108,7 @@ class GuideStep {
   factory GuideStep.fromJson(Map<String, dynamic> json) {
     final title = json['title'];
     final detail = json['detail'];
+    final variants = json['variants'];
     return GuideStep(
       id: json['id'] as String? ?? '',
       titleEn: title is Map ? title['en'] as String? ?? '' : '',
@@ -64,6 +116,12 @@ class GuideStep {
       detailEn: detail is Map ? detail['en'] as String? ?? '' : '',
       detailUr: detail is Map ? detail['ur'] as String? ?? '' : '',
       status: json['status'] as String? ?? 'pending_review',
+      variants: <String, GuideStepVariant>{
+        if (variants is Map)
+          for (final entry in variants.entries)
+            if (entry.key is String && entry.value is Map<String, dynamic>)
+              entry.key as String: GuideStepVariant.fromJson(entry.value as Map<String, dynamic>),
+      },
     );
   }
 }

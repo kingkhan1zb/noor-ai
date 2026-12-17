@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/noor_l10n.dart';
 import '../../../core/l10n/phase3_strings.dart';
+import '../../../core/prayer/prayer_school.dart';
 import '../../../core/prayer/wudu_guide.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../widgets/noor_ornaments.dart';
 import '../reading/reader_screen.dart';
+import 'school_chips.dart';
 
 /// Step-by-step Wudu and Namaz outline with Qur'anic references.
 ///
@@ -21,11 +23,24 @@ class WuduGuideScreen extends StatefulWidget {
 class _WuduGuideScreenState extends State<WuduGuideScreen> {
   final WuduGuideLibrary _library = WuduGuideLibrary();
   late Future<WuduNamazGuide> _future;
+  PrayerSchool _school = PrayerSchool.other;
 
   @override
   void initState() {
     super.initState();
     _future = _library.load();
+    _loadSchool();
+  }
+
+  Future<void> _loadSchool() async {
+    final school = await loadPrayerSchool();
+    if (!mounted) return;
+    setState(() => _school = school);
+  }
+
+  Future<void> _setSchool(PrayerSchool school) async {
+    setState(() => _school = school);
+    await savePrayerSchool(school);
   }
 
   void _openAyah(GuideRef ref) {
@@ -66,8 +81,18 @@ class _WuduGuideScreenState extends State<WuduGuideScreen> {
             if (guide == null) return const Center(child: CircularProgressIndicator());
             return TabBarView(
               children: <Widget>[
-                _SectionView(section: guide.wudu, onOpenAyah: _openAyah),
-                _SectionView(section: guide.namaz, onOpenAyah: _openAyah),
+                _SectionView(
+                  section: guide.wudu,
+                  onOpenAyah: _openAyah,
+                  school: _school,
+                  onSchoolChanged: _setSchool,
+                ),
+                _SectionView(
+                  section: guide.namaz,
+                  onOpenAyah: _openAyah,
+                  school: _school,
+                  onSchoolChanged: _setSchool,
+                ),
               ],
             );
           },
@@ -78,10 +103,17 @@ class _WuduGuideScreenState extends State<WuduGuideScreen> {
 }
 
 class _SectionView extends StatelessWidget {
-  const _SectionView({required this.section, required this.onOpenAyah});
+  const _SectionView({
+    required this.section,
+    required this.onOpenAyah,
+    required this.school,
+    required this.onSchoolChanged,
+  });
 
   final GuideSection section;
   final ValueChanged<GuideRef> onOpenAyah;
+  final PrayerSchool school;
+  final ValueChanged<PrayerSchool> onSchoolChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -109,6 +141,27 @@ class _SectionView extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 10),
+          SoftCard(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  context.p3('guide.school', <String, String>{
+                    'school': context.p3(school.labelKey),
+                  }),
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: 8),
+                SchoolChips(value: school, onChanged: onSchoolChanged),
+                if (!section.steps.any((step) => step.variantFor(school)?.hasDetail ?? false)) ...<Widget>[
+                  const SizedBox(height: 8),
+                  Text(context.p3('guide.schoolPending'), style: theme.textTheme.labelSmall),
+                ],
+              ],
+            ),
+          ),
           if (section.refs.isNotEmpty) ...<Widget>[
             const SizedBox(height: 10),
             Wrap(
@@ -126,7 +179,7 @@ class _SectionView extends StatelessWidget {
           ],
           const SizedBox(height: 10),
           for (var index = 0; index < section.steps.length; index++) ...<Widget>[
-            _StepCard(index: index, step: section.steps[index]),
+            _StepCard(index: index, step: section.steps[index], school: school),
             const SizedBox(height: 8),
           ],
         ],
@@ -136,10 +189,11 @@ class _SectionView extends StatelessWidget {
 }
 
 class _StepCard extends StatelessWidget {
-  const _StepCard({required this.index, required this.step});
+  const _StepCard({required this.index, required this.step, required this.school});
 
   final int index;
   final GuideStep step;
+  final PrayerSchool school;
 
   @override
   Widget build(BuildContext context) {
@@ -170,9 +224,11 @@ class _StepCard extends StatelessWidget {
                 Text(step.title(urdu), style: theme.textTheme.titleSmall),
                 const SizedBox(height: 3),
                 Text(
-                  step.hasDetail ? step.detail(urdu) : context.p3('guide.pending'),
+                  step.hasDetailFor(school)
+                      ? step.detailFor(school, urdu)
+                      : context.p3('guide.pending'),
                   style: theme.textTheme.bodySmall?.copyWith(
-                    fontStyle: step.hasDetail ? null : FontStyle.italic,
+                    fontStyle: step.hasDetailFor(school) ? null : FontStyle.italic,
                   ),
                 ),
               ],

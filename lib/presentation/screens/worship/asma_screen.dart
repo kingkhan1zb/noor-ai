@@ -22,7 +22,7 @@ class AsmaScreen extends StatefulWidget {
 
 class _AsmaScreenState extends State<AsmaScreen> {
   final AsmaLibrary _library = AsmaLibrary();
-  late Future<List<AsmaName>> _future;
+  late Future<AsmaContent> _future;
 
   @override
   void initState() {
@@ -56,7 +56,7 @@ class _AsmaScreenState extends State<AsmaScreen> {
       body: NoorPage(
         scrollable: true,
         maxWidth: 720,
-        child: FutureBuilder<List<AsmaName>>(
+        child: FutureBuilder<AsmaContent>(
           future: _future,
           builder: (context, snapshot) {
             if (snapshot.hasError) {
@@ -68,9 +68,9 @@ class _AsmaScreenState extends State<AsmaScreen> {
                 ),
               );
             }
-            final names = snapshot.data;
-            if (names == null) return const Center(child: CircularProgressIndicator());
-            if (names.isEmpty) {
+            final content = snapshot.data;
+            if (content == null) return const Center(child: CircularProgressIndicator());
+            if (content.isEmpty) {
               return _PendingCard(
                 title: context.p3('asma.pending'),
                 body: context.p3('asma.pendingBody'),
@@ -79,7 +79,9 @@ class _AsmaScreenState extends State<AsmaScreen> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                for (final name in names) ...<Widget>[
+                _SourceCard(content: content),
+                const SizedBox(height: 8),
+                for (final name in content.names) ...<Widget>[
                   _AsmaCard(name: name, onPlay: () => _play(name)),
                   const SizedBox(height: 8),
                 ],
@@ -87,6 +89,43 @@ class _AsmaScreenState extends State<AsmaScreen> {
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+class _SourceCard extends StatelessWidget {
+  const _SourceCard({required this.content});
+
+  final AsmaContent content;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final noor = NoorTheme.of(context);
+    return SoftCard(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Icon(Icons.verified_outlined, size: 18, color: noor.goldInk),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(context.p3('qasas.sources'), style: theme.textTheme.labelMedium),
+              ),
+            ],
+          ),
+          if (content.source.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 6),
+            SelectableText(content.source, style: theme.textTheme.labelSmall),
+          ],
+          if (content.license.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 4),
+            Text(content.license, style: theme.textTheme.labelSmall),
+          ],
+        ],
       ),
     );
   }
@@ -159,6 +198,11 @@ class _AsmaCard extends StatelessWidget {
                   Text(name.transliteration, style: theme.textTheme.labelMedium),
                 if (name.meaning(urdu).isNotEmpty)
                   Text(name.meaning(urdu), style: theme.textTheme.bodySmall),
+                if (name.quranRefs.isNotEmpty)
+                  Text(
+                    name.quranRefs.take(4).join(' · '),
+                    style: theme.textTheme.labelSmall?.copyWith(color: noor.goldInk),
+                  ),
               ],
             ),
           ),

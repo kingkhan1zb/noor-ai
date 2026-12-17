@@ -12,6 +12,7 @@ import '../../widgets/noor_ornaments.dart';
 import '../about/about_screen.dart';
 import '../about/privacy_screen.dart';
 import '../profile_screen.dart';
+import 'fiqh_school_tile.dart';
 
 /// One place for appearance, language, reading preferences and account links.
 ///
@@ -286,6 +287,8 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(height: 22),
+            const FiqhSchoolTile(),
             const SizedBox(height: 22),
             SectionHeader(
               title: s('settings.reminders'),
