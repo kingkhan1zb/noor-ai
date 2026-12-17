@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "curated": false,
+  "note": "Only verifiable facts are seeded. Seerah and Hadith levels need reviewed content from qualified sources before they can be filled; the app never writes them.",
+  "levels": [
+    {
+      "subject": "quran",
+      "level": 1,
+      "questions": [
+        {
+          "id": "q-yusuf-surah",
+          "question": { "en": "Which surah is named after Prophet Yusuf?", "ur": "یوسف علیہ السلام کے نام پر کون سی سورت ہے؟" },
+          "options": [
+            { "en": "Surah Yusuf (12)", "ur": "سورۃ یوسف (12)" },
+            { "en": "Surah Nuh (71)", "ur": "سورۃ نوح (71)" },
+            { "en": "Surah Ibrahim (14)", "ur": "سورۃ ابراہیم (14)" }
+          ],
+          "answerIndex": 0,
+          "source": "Surah Yusuf is Qur'an 12"
+        },
+        {
+          "id": "q-nuh-surah",
+          "question": { "en": "Which surah is named after Prophet Nuh?", "ur": "نوح علیہ السلام کے نام پر کون سی سورت ہے؟" },
+          "options": [
+            { "en": "Surah Hud (11)", "ur": "سورۃ ہود (11)" },
+            { "en": "Surah Nuh (71)", "ur": "سورۃ نوح (71)" },
+            { "en": "Surah Yunus (10)", "ur": "سورۃ یونس (10)" }
+          ],
+          "answerIndex": 1,
+          "source": "Surah Nuh is Qur'an 71"
+        },
+        {
+          "id": "q-ibrahim-surah",
+          "question": { "en": "Which surah is named after Prophet Ibrahim?", "ur": "ابراہیم علیہ السلام کے نام پر کون سی سورت ہے؟" },
+          "options": [
+            { "en": "Surah Yusuf (12)", "ur": "سورۃ یوسف (12)" },
+            { "en": "Surah Muhammad (47)", "ur": "سورۃ محمد (47)" },
+            { "en": "Surah Ibrahim (14)", "ur": "سورۃ ابراہیم (14)" }
+          ],
+          "answerIndex": 2,
+          "source": "Surah Ibrahim is Qur'an 14"
+        },
+        {
+          "id": "q-yunus-surah",
+          "question": { "en": "Which surah is named after Prophet Yunus?", "ur": "یونس علیہ السلام کے نام پر کون سی سورت ہے؟" },
+          "options": [
+            { "en": "Surah Yusuf (12)", "ur": "سورۃ یوسف (12)" },
+            { "en": "Surah Yunus (10)", "ur": "سورۃ یونس (10)" },
+            { "en": "Surah Nuh (71)", "ur": "سورۃ نوح (71)" }
+          ],
+          "answerIndex": 1,
+          "source": "Surah Yunus is Qur'an 10"
+        },
+        {
+          "id": "q-muhammad-surah",
+          "question": { "en": "Which surah is named after Prophet Muhammad?", "ur": "محمد ﷺ کے نام پر کون سی سورت ہے؟" },
+          "options": [
+            { "en": "Surah Muhammad (47)", "ur": "سورۃ محمد (47)" },
+            { "en": "Surah Ibrahim (14)", "ur": "سورۃ ابراہیم (14)" },
+            { "en": "Surah Hud (11)", "ur": "سورۃ ہود (11)" }
+          ],
+          "answerIndex": 0,
+          "source": "Surah Muhammad is Qur'an 47"
+        }
+      ]
+    },
+    { "subject": "seerah", "level": 1, "questions": [] },
+    { "subject": "hadith", "level": 1, "questions": [] }
+  ]
+}

@@ -10,6 +10,7 @@ import 'azkar_strings.dart';
 import 'khatm_strings.dart';
 import 'qasas_strings.dart';
 import 'phase3_strings.dart';
+import 'phase4_strings.dart';
 import 'content_strings.dart';
 import 'companion_strings.dart';
 import 'page_mode_strings.dart';
@@ -85,6 +86,7 @@ class NoorStrings {
         _khatmStrings[key] ??
         _qasasStrings[key] ??
         _phase3Strings[key] ??
+        _phase4Strings[key] ??
         table[key] ??
         _english[key] ??
         key;
@@ -159,6 +161,20 @@ class NoorStrings {
         AppLanguage.malay => phase3StringsMs,
         AppLanguage.pashto => phase3StringsPs,
         AppLanguage.turkish => phase3StringsTr,
+      };
+
+  /// Strings for the Phase 4 learning and community features.
+  Map<String, String> get _phase4Strings => switch (language) {
+        AppLanguage.english => phase4StringsEn,
+        AppLanguage.urdu => phase4StringsUr,
+        AppLanguage.arabic => phase4StringsAr,
+        AppLanguage.hindi => phase4StringsHi,
+        AppLanguage.bengali => phase4StringsBn,
+        AppLanguage.persian => phase4StringsFa,
+        AppLanguage.indonesian => phase4StringsId,
+        AppLanguage.malay => phase4StringsMs,
+        AppLanguage.pashto => phase4StringsPs,
+        AppLanguage.turkish => phase4StringsTr,
       };
 
   static const Map<String, String> _english = <String, String>{

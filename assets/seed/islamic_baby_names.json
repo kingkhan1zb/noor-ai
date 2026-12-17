@@ -1,0 +1,1809 @@
+{
+    "version":  1,
+    "curated":  false,
+    "source":  "takiuddinahmed/muslim-names-dataset on Hugging Face (CC0 1.0), originally from muslimnames.com",
+    "license":  "CC0 1.0 Universal (public domain dedication).",
+    "note":  "Imported subset of 300 names. Arabic, meanings and gender come from the source dataset and need human review before release.",
+    "entries":  [
+                    {
+                        "name":  "Aabad",
+                        "arabic":  "عبد",
+                        "meaning":  "A great worshiper of Allah",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Aamer",
+                        "arabic":  "عامر",
+                        "meaning":  "Ordering person",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Aatif",
+                        "arabic":  "عطيف",
+                        "meaning":  "Kind Affectionate",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Abbood",
+                        "arabic":  "عبود",
+                        "meaning":  "Devoted worshipper of Allah.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Abla",
+                        "arabic":  "عبلة",
+                        "meaning":  "Well-rounded ,  Perfectly formed, A woman possessing a beautiful figure.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Abul-bashr",
+                        "arabic":  "بلباسهر",
+                        "meaning":  "Father of mankind, Epithet of Aadam (Adam) - The First Prophet of Allah Almighty",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Adawi",
+                        "arabic":  "أداوي",
+                        "meaning":  "A grandson of Sayyidina Umer RA, famous for hsi piety and knowledge.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Aejaz",
+                        "arabic":  "أجاز",
+                        "meaning":  "A person who does miracles",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Afrouz",
+                        "arabic":  "أفرز",
+                        "meaning":  "Afrouz is a Persian name for girls that means illuminating (one who illuminates), enlightening, kindling.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Ahdaf",
+                        "arabic":  "أهداف",
+                        "meaning":  "Pl. of Hadaf, aim, goal, target.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Ain",
+                        "arabic":  "عين",
+                        "meaning":  "Eye, thus presious",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Akber",
+                        "arabic":  "أكبر",
+                        "meaning":  "Great, The greatest",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Akmal",
+                        "arabic":  "أكمل",
+                        "meaning":  "More complete, more perfect, Lion.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Al-faiz",
+                        "arabic":  "الفائز",
+                        "meaning":  "Name of a Fatimid Caliph.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Almir",
+                        "arabic":  "المير",
+                        "meaning":  "Prince",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Amad",
+                        "arabic":  "عماد",
+                        "meaning":  "Support of the state, (Its used both as name \u0026 title)",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Aminu",
+                        "arabic":  "أمين",
+                        "meaning":  "Safe and Secure",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Anarat",
+                        "arabic":  "أنارت",
+                        "meaning":  "Light and Radiance",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Aniya",
+                        "arabic":  "عَانِيَة",
+                        "meaning":  "caring, loving, affectionate, one who consoles others, one who helps others.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Anwaaraddin",
+                        "arabic":  "نوردن",
+                        "meaning":  "Leader",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Arash",
+                        "arabic":  "عرش",
+                        "meaning":  "A hero in Persian folklore ( He is sacrificed )",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Arikah",
+                        "arabic":  "أريكة",
+                        "meaning":  "Decorated throne.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Arshia",
+                        "arabic":  "عرسها",
+                        "meaning":  "Throne.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Asbah",
+                        "arabic":  "أصبح",
+                        "meaning":  "Beautiful and Radiant",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Ashhab",
+                        "arabic":  "أصحاب",
+                        "meaning":  "Ashhab is an Arabic name for boys that means lion.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Askari",
+                        "arabic":  "عسكري",
+                        "meaning":  "Soldier.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Atah",
+                        "arabic":  "أتاه",
+                        "meaning":  "Gift",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Atifah",
+                        "arabic":  "أتفه",
+                        "meaning":  "Affectionate, compassionate, sympathetic",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Aveen",
+                        "arabic":  "فين",
+                        "meaning":  "Aveen is a Persian name for girls that means pure, crystal clear, transparent. In Kurdish it means love.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Awn",
+                        "arabic":  "أون",
+                        "meaning":  "To help, assist ,Support",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Aymaan",
+                        "arabic":  "أيمان",
+                        "meaning":  "Lucky",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Azain",
+                        "arabic":  "أزين",
+                        "meaning":  "Decoration.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Azin",
+                        "arabic":  "أزين",
+                        "meaning":  "Accessories (usually Jewlery).",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Baadir",
+                        "arabic":  "بادر",
+                        "meaning":  "Shining",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Badeen",
+                        "arabic":  "بعدين",
+                        "meaning":  "Virtuous, Pious, God-Fearing and Devoted to God",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Baha-al-din",
+                        "arabic":  "بهالدن",
+                        "meaning":  "Magnificence of the faith",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Bahiyaa",
+                        "arabic":  "باحياء",
+                        "meaning":  "Beautiful, Radiant",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Bajli",
+                        "arabic":  "بجلي",
+                        "meaning":  "Bajli is an Arabic name for boys that means one who lives well, cheerful, happy.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Baleel",
+                        "arabic":  "بليل",
+                        "meaning":  "Moisture, One of the Prophet PBUH compaions had this name.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Baraim",
+                        "arabic":  "برايم",
+                        "meaning":  "Pl. of Burum, blossom, bud.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Barmak",
+                        "arabic":  "برمك",
+                        "meaning":  "Barmak is a Persian name originally from Sanskrit that means chief, leader.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Bashash",
+                        "arabic":  "بشاش",
+                        "meaning":  "Bashash is an Arabic name for boys that means cheerful, friendly, happy, charming, pleasant.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Basoomah",
+                        "arabic":  "بسومه",
+                        "meaning":  "Basoomah is an Arabic name for girls that means one who smiles often, happy, cheerful.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Bazam",
+                        "arabic":  "بزعم",
+                        "meaning":  "It was the name of the Tabiee, Abu Salih",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Behroz",
+                        "arabic":  "بهروز",
+                        "meaning":  "Sacred, noble.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Bishry",
+                        "arabic":  "بشري",
+                        "meaning":  "Bishry is an Arabic name for boys and girls that means optimistic, cheerful, glad.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Bujaybah",
+                        "arabic":  "بجيبه",
+                        "meaning":  "A narrator who transmitted from Shaybah bin Usman and Sabit Al-Shimale narrated from her. (AN)",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Cemal",
+                        "arabic":  "كمال",
+                        "meaning":  "Perfection, completion, integrity.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Coman",
+                        "arabic":  "كمان",
+                        "meaning":  "Noble",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Daib",
+                        "arabic":  "ديب",
+                        "meaning":  "Happy fellow.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Daoud",
+                        "arabic":  "داود",
+                        "meaning":  "Form of DAVID - beloved",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Davar",
+                        "arabic":  "ضفر",
+                        "meaning":  "Davar is a Persian name for boys that means judge, arbitrator, lord, king.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Derakhshan",
+                        "arabic":  "درخشا",
+                        "meaning":  "Derakhshan is a Persian name for girls that means shining like the Sun, brilliant, dazzling.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Dil-afroze",
+                        "arabic":  "ديليفرز",
+                        "meaning":  "Captivating, attractive.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Djamel",
+                        "arabic":  "دجيمل",
+                        "meaning":  "beauty",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Durrah",
+                        "arabic":  "دوره",
+                        "meaning":  "Companion of prophet muhammad (bpuh)",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Eima",
+                        "arabic":  "إِيْمَاء",
+                        "meaning":  "to make a subtle gesture, mark, insignia, to quote or reference something.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Esam",
+                        "arabic":  "عصام",
+                        "meaning":  "Safeguard",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Faariha",
+                        "arabic":  "فارعها",
+                        "meaning":  "Happy, glad, delighted, cheerful, joyful fem. of Farih.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Faeq",
+                        "arabic":  "فائق",
+                        "meaning":  "Surpassing, excellent",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Fahyim",
+                        "arabic":  "فهيم",
+                        "meaning":  "Very Clever",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Fajer",
+                        "arabic":  "فجر",
+                        "meaning":  "Dawn,Morning",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Faleehah",
+                        "arabic":  "فالحه",
+                        "meaning":  "Faleehah is an Arabic name for girls that means successful.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Farahnaz",
+                        "arabic":  "فرحناز",
+                        "meaning":  "Happiness, Laughter, Joy and Delight",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Farhad",
+                        "arabic":  "فرهاد",
+                        "meaning":  "Happiness, A character in Shahnameh (The Epic of Kings - written by Persion poet Ferdowsi)",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Farishta",
+                        "arabic":  "فرشت",
+                        "meaning":  "Angel.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Faryal",
+                        "arabic":  "فريال",
+                        "meaning":  "Angel",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Fathiyya",
+                        "arabic":  "فتحية",
+                        "meaning":  "Feminine form of Arabic Fathi, meaning \u0027conqueror.\u0027",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Fawzia",
+                        "arabic":  "فوزية",
+                        "meaning":  "Successful, winner, Victorious",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Fazl",
+                        "arabic":  "فظل",
+                        "meaning":  "Favour, grace, kindness, gift, present, bounty, excellence, virtue, extra.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Fikriyyah",
+                        "arabic":  "فكريه",
+                        "meaning":  "Meditative,Having many ideas",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Forouzan",
+                        "arabic":  "فرزان",
+                        "meaning":  "Shining.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Furqan",
+                        "arabic":  "فرقان",
+                        "meaning":  "Criterion (between right and wrong), proof, evidence, another name for he Quran.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Gazbiyya",
+                        "arabic":  "جاذبية",
+                        "meaning":  "Variant of Arabic Jathibiyya, meaning \u0027attractive and charming.\u0027",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Ghakhtalay",
+                        "arabic":  "غختل",
+                        "meaning":  "Strong.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Gharras",
+                        "arabic":  "غرس",
+                        "meaning":  "Gharras is an Arabic name for boys that means one who plants trees.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Ghazal",
+                        "arabic":  "غزال",
+                        "meaning":  "Ode, poem",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Ghunaim",
+                        "arabic":  "غنيم",
+                        "meaning":  "A person who takes booty. Name of a Sahabi RA.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Golchaman",
+                        "arabic":  "جعلكما",
+                        "meaning":  "Golchaman is a Persian name for girls that means lawn flower, grassland flower, figuratively meaning beautiful",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Gulbahar",
+                        "arabic":  "جلبهار",
+                        "meaning":  "Rose spring",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Haadiya",
+                        "arabic":  "هادية",
+                        "meaning":  "Guide to righteousness, calm",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Habeeb",
+                        "arabic":  "حبيب",
+                        "meaning":  "Friend, beloved",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Hadiah",
+                        "arabic":  "هديه",
+                        "meaning":  "Guide to Righteousness",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Haibah",
+                        "arabic":  "هيبه",
+                        "meaning":  "Haibah is an Arabic name for girls that means greatness, majesty, gravity, solemnity.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Haleem",
+                        "arabic":  "حلم",
+                        "meaning":  "Patient, Tolerant",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Hameesi",
+                        "arabic":  "هاميس",
+                        "meaning":  "protector, Patron, Supporter, defender.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Hanafi",
+                        "arabic":  "حنفي",
+                        "meaning":  "Follower of Imam Abu Hanifah",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Hanunah",
+                        "arabic":  "حنونه",
+                        "meaning":  "Hanunah is an Arabic name for girls that means affectionate, tender.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Haseem",
+                        "arabic":  "هزيم",
+                        "meaning":  "Haseem is an Arabic name for boys that means diligent, assiduous, persevering.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Hassana",
+                        "arabic":  "حسنة",
+                        "meaning":  "Most beautiful woman, most sweetheart.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Hayat",
+                        "arabic":  "حياة",
+                        "meaning":  "Life, Existence",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Hedeyah",
+                        "arabic":  "هديه",
+                        "meaning":  "Gift",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Hijab",
+                        "arabic":  "حجاب",
+                        "meaning":  "Daughter of a Scholar from Baghdad, Veil.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Hoda",
+                        "arabic":  "هدى",
+                        "meaning":  "Wealth",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Hubbee",
+                        "arabic":  "حبي",
+                        "meaning":  "Hubbee is an Arabic name for boys that means loving, affectionate.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Humayrah",
+                        "arabic":  "حميرة",
+                        "meaning":  "Red, Of reddish complexion, nickname the Prophet gave to his wife Aishah (R.A)",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Husayni",
+                        "arabic":  "حسيني",
+                        "meaning":  "Of Husayn, nisba (relation) through ancestry to Husayn.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Ibn-sina",
+                        "arabic":  "بنزين",
+                        "meaning":  "Sina was the father of Abu Ali Ib-e-Sina, the celebrated physician Avicenna.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Ihab",
+                        "arabic":  "إيهاب",
+                        "meaning":  "Leather",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Ilahi",
+                        "arabic":  "إلهي",
+                        "meaning":  "My lord (for Allah), divine.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Imram",
+                        "arabic":  "عمرام",
+                        "meaning":  "Arabic form of AMRAM",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Ins",
+                        "arabic":  "إنس",
+                        "meaning":  "Ins is an Arabic name for boys that means tranquility, calmness of the heart and lack of fear.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Iravat",
+                        "arabic":  "عرفات",
+                        "meaning":  "Rain clouds",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Ishraq",
+                        "arabic":  "إشراق",
+                        "meaning":  "Brilliance, radiance, shining, The coming up of the sun(sunrise).",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Itrat",
+                        "arabic":  "عطرة",
+                        "meaning":  "Lineage, descendants of Holy Prophet (PBUH).",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Jaad",
+                        "arabic":  "جاد",
+                        "meaning":  "Hardworking",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Jadud",
+                        "arabic":  "جدد",
+                        "meaning":  "Jadud is an Arabic name for boys that means great, fortunate, lucky.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Jahudah",
+                        "arabic":  "جهوده",
+                        "meaning":  "Jahudah is an Arabic name for girls that means one who strives, one who struggles.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Jameena",
+                        "arabic":  "جمعنا",
+                        "meaning":  "Progressive, productive",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Jareer",
+                        "arabic":  "جرير",
+                        "meaning":  "Corpulent, A distinguished companion.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Javed",
+                        "arabic":  "جفيد",
+                        "meaning":  "Eternal, perpetual, Immortal, living forever, Everlasting",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Jazib",
+                        "arabic":  "جذب",
+                        "meaning":  "Absorber, attractive, Beautiful, Handsome",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Jihadah",
+                        "arabic":  "جهده",
+                        "meaning":  "Jihadah is an Arabic name for girls that means struggle, strife. It is the feminine form of Jihad.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Jugnu",
+                        "arabic":  "جوجن",
+                        "meaning":  "a fire fly",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Jurayj",
+                        "arabic":  "جريج",
+                        "meaning":  "This was the name of a teacher of Tabari, he was also an authority for Hadith.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Kabshah",
+                        "arabic":  "كبشة",
+                        "meaning":  "She was a companion she was the daughter of Sabit bin al-Munzir al-Ansari (AN)",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Kalam",
+                        "arabic":  "كلام",
+                        "meaning":  "Another name for the quran, speech,, conversation.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Kamra",
+                        "arabic":  "قمرا",
+                        "meaning":  "Moon",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Karma",
+                        "arabic":  "كرما",
+                        "meaning":  "Vine, grapevine, kind, generous.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Kateb",
+                        "arabic":  "كاتب",
+                        "meaning":  "Writer, scribe.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Kerbal",
+                        "arabic":  "كربل",
+                        "meaning":  "Kerbal is an Arabic name for boys that refers to a device used for combing cotton.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Khairiya",
+                        "arabic":  "خيرية",
+                        "meaning":  "Charity, benevolence, beneficence, good.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Khaliq",
+                        "arabic":  "خلق",
+                        "meaning":  "Creator,One of the ninety-nine names of Allah, who creates.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Khatar",
+                        "arabic":  "خاطر",
+                        "meaning":  "Khatar is an Arabic name for boys that means lion, perfume maker.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Khayyat",
+                        "arabic":  "خياط",
+                        "meaning":  "Tailor, Name of Abu Muhammad al-=Qasim, a reciter of The Quran.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Khorshed",
+                        "arabic":  "خورشيد",
+                        "meaning":  "MuslimVariant of KHURSHID",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Khusbakht",
+                        "arabic":  "خصبخة",
+                        "meaning":  "Lucky",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Kinan",
+                        "arabic":  "قينان",
+                        "meaning":  "Kinan is an Arabic name for boys that means covering, wrap, veil.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Kyda",
+                        "arabic":  "كيدا",
+                        "meaning":  "Preserved, Strong",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Lakhsha",
+                        "arabic":  "لخصها",
+                        "meaning":  "Glittering.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Latifah",
+                        "arabic":  "لطيفه",
+                        "meaning":  "Gentle, kind, pleasant, friendly",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Lina",
+                        "arabic":  "لتي",
+                        "meaning":  "Gentle, kind, pleasant, friendly",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Lulua",
+                        "arabic":  "لولا",
+                        "meaning":  "pearl -singular",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Maali",
+                        "arabic":  "مالي",
+                        "meaning":  "Noble, sublime, Greatness, Excellency.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Madiyan",
+                        "arabic":  "ماديين",
+                        "meaning":  "Name of place in Saudi Arabia",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mahdi",
+                        "arabic":  "مهدي",
+                        "meaning":  "Guided to the right path",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mahmudah",
+                        "arabic":  "محموده",
+                        "meaning":  "Praiseworthy, Praised, Glorified.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Mahulah",
+                        "arabic":  "محله",
+                        "meaning":  "Mahulah is an Arabic name for girls that means gorgeous, extremely beautiful.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Majdan",
+                        "arabic":  "مجدا",
+                        "meaning":  "Majdan is an Arabic name for boys that means praiseworthy, glorious.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Maktoonah",
+                        "arabic":  "مقتنعه",
+                        "meaning":  "Name of a singer and a beautiful lady of the past.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Mamur",
+                        "arabic":  "مامور",
+                        "meaning":  "Prosperous, Inhabited",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mansoorah",
+                        "arabic":  "منصوره",
+                        "meaning":  "Aided, protected, defended, victorious, conquering, triumphant, succored.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Maraqab",
+                        "arabic":  "مراقب",
+                        "meaning":  "Ranks, praises.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Martia",
+                        "arabic":  "مرتعا",
+                        "meaning":  "Martia is a Persian name for boys that means human. It comes from the Pahlavi (ancient Persian) language.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mashahid",
+                        "arabic":  "مَشَاهِد",
+                        "meaning":  "landscapes, panoramas, spectacles, views",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mastana",
+                        "arabic":  "مستنى",
+                        "meaning":  "Happy, Joyous",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Mausoof",
+                        "arabic":  "موصوف",
+                        "meaning":  "Worthy of description, endowed with laudable qualities.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Maysam",
+                        "arabic":  "ميسم",
+                        "meaning":  "Beautiful. The pollen in the flower, honey, sweet",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Meher",
+                        "arabic":  "مهر",
+                        "meaning":  "Benevolence",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Mehrnoush",
+                        "arabic":  "محرنش",
+                        "meaning":  "Mehrnoush is a Persian name for girls that means eternally beautiful. Its literal meaning is eternal sun.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Mihran",
+                        "arabic":  "مهران",
+                        "meaning":  "Name of a companion of the Prophet",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mirah",
+                        "arabic":  "ميره",
+                        "meaning":  "Provisions, supply",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Misk",
+                        "arabic":  "مسك",
+                        "meaning":  "Misk is an Arabic name for boys that means musk. It can also refer to any type of perfume.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Moin-uddin",
+                        "arabic":  "منددين",
+                        "meaning":  "Supporter of the religion (Islam)",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mousir",
+                        "arabic":  "مصير",
+                        "meaning":  "Mousir is an Arabic name for boys that means rich, wealthy, needless.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Muashir",
+                        "arabic":  "مشير",
+                        "meaning":  "Muashir is an Arabic name for boys that means close friend, fellow, companion.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mubasysyir",
+                        "arabic":  "مبسيسير",
+                        "meaning":  "Bearer of happy news",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mufeed",
+                        "arabic":  "مفيد",
+                        "meaning":  "from the verb fada to overflow, Useful, helpful",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Muhanna",
+                        "arabic":  "مهنة",
+                        "meaning":  "Happy, delighted",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Muhsad",
+                        "arabic":  "محسد",
+                        "meaning":  "Muhsad is an Arabic name for boys that means sensible, wise.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mujawir",
+                        "arabic":  "مجاور",
+                        "meaning":  "Mujawir is an Arabic name for boys that means neighbor, neighboring.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mukhtar",
+                        "arabic":  "مختار",
+                        "meaning":  "Selected, chosen, preferred, favorite, the most exquisite.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Munabbahan",
+                        "arabic":  "منبها",
+                        "meaning":  "Munabbahan is an Arabic name for boys that means awake, wakeful, vigilant.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Munif",
+                        "arabic":  "منيف",
+                        "meaning":  "Eminent, exalted, superior, high, lofty.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Muqaddasah",
+                        "arabic":  "مقدسة",
+                        "meaning":  "Holy, sacred.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Muriha",
+                        "arabic":  "مريحة",
+                        "meaning":  "Restful, soothing.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Musadan",
+                        "arabic":  "مصعدا",
+                        "meaning":  "Musadan is an Arabic name for boys that means happy, joyful. It is a plural of Musad.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Musharraf",
+                        "arabic":  "مشرف",
+                        "meaning":  "One who is honoured, exalted",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Muslihuddin",
+                        "arabic":  "مسليهدن",
+                        "meaning":  "Reformer of the religion (Islam)",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mustansir",
+                        "arabic":  "مستانسير",
+                        "meaning":  "One who asks for help.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Mutamid",
+                        "arabic":  "معتمد",
+                        "meaning":  "One who relies upon Allah.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Muwaqqa",
+                        "arabic":  "مواقع",
+                        "meaning":  "Muwaqqa is an Arabic name for boys that means brave.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Naailah",
+                        "arabic":  "نايلة",
+                        "meaning":  "Earner, winner, Some thing special.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Nabeeha",
+                        "arabic":  "نبيها",
+                        "meaning":  "Noble, famous, eminent, distinguished, brilliant, intelligent, fem. of Nabih.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Nadida",
+                        "arabic":  "نضيد",
+                        "meaning":  "Rival, equal.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Nafisa",
+                        "arabic":  "نفيسة",
+                        "meaning":  "Refined, pure, precious, delicate, choice, exquisite.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Nahshal",
+                        "arabic":  "نهشل",
+                        "meaning":  "Nahshal is an Arabic name for boys that means falcon. It also means wolf.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Najeemah",
+                        "arabic":  "نجمه",
+                        "meaning":  "Najeemah is an Arabic name for girls that means radiant, brilliant.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Najm-us-saqib",
+                        "arabic":  "نجمسصقب",
+                        "meaning":  "Shining star",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Naqid",
+                        "arabic":  "نقيض",
+                        "meaning":  "A critic, a reviewer, a fault-finder.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Naser",
+                        "arabic":  "ناصر",
+                        "meaning":  "Assister, Friend, Protector",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Nasim",
+                        "arabic":  "نسيم",
+                        "meaning":  "Breath of Fresh air, breeze",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Nathifa",
+                        "arabic":  "نظيفة",
+                        "meaning":  "Clean, pure",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Nawla",
+                        "arabic":  "ناول",
+                        "meaning":  "Gift, present, grant, favour, grace.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Nazarat",
+                        "arabic":  "نظارات",
+                        "meaning":  "Freshness of splendour.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Nazir-uddin",
+                        "arabic":  "نظيردن",
+                        "meaning":  "Warner of Islam, Warner of the religion, Religious teacher, Nazir (Warner), ud (the), Din (religion)",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Negar",
+                        "arabic":  "نجار",
+                        "meaning":  "Sweetheart.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Nihar",
+                        "arabic":  "نهار",
+                        "meaning":  "Dawn, morning, early day.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Nisrin",
+                        "arabic":  "نسرين",
+                        "meaning":  "Kind of aromatic plant, corrupted in the Subcontinent as Nasreen",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Noorien",
+                        "arabic":  "نورين",
+                        "meaning":  "Light",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Noureddine",
+                        "arabic":  "نردين",
+                        "meaning":  "Light of faith",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Nujaidah",
+                        "arabic":  "نجده",
+                        "meaning":  "Nujaidah is an Arabic name for girls that means rescue, being the diminutive form Najdah.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Nusaim",
+                        "arabic":  "نسيم",
+                        "meaning":  "Nusaim is an Arabic name for boys that means breath (of life), soft breeze.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Nyla",
+                        "arabic":  "نيلة",
+                        "meaning":  "Winner, Achiever",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Orzala",
+                        "arabic":  "أرذل",
+                        "meaning":  "Brightness of Fire.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Pareerou",
+                        "arabic":  "برير",
+                        "meaning":  "Having a face like a fairy (beautiful).",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Patang",
+                        "arabic":  "بطنج",
+                        "meaning":  "Butterfly, kite.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Qaanit",
+                        "arabic":  "قانية",
+                        "meaning":  "Satisfied,contented.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Qahhar",
+                        "arabic":  "قاهر",
+                        "meaning":  "The Subduer A Name For Allah",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Qarsafah",
+                        "arabic":  "قرصفة",
+                        "meaning":  "She was a narrator of Hadith known as Qarsafah al-Zahliyah.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Qayyim",
+                        "arabic":  "قييم",
+                        "meaning":  "Another name for the Quran",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Qudus",
+                        "arabic":  "قدس",
+                        "meaning":  "Name of Ibn Maalik RA a companion of the Prophet PBUH",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Raafat",
+                        "arabic":  "رافت",
+                        "meaning":  "Kindness, Compasion",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Rabbiya",
+                        "arabic":  "رابية",
+                        "meaning":  "Cool breeze of spring season",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Radman",
+                        "arabic":  "ردمان",
+                        "meaning":  "Radman is a Persian name for boys that means generous, selfless.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Rafida",
+                        "arabic":  "رفيدة",
+                        "meaning":  "Gift, Support, prop.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Rahbah",
+                        "arabic":  "رهبه",
+                        "meaning":  "Rahbah is an Arabic name for girls that means vast, open area of and, vast expanse of land.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Raifa",
+                        "arabic":  "ريفا",
+                        "meaning":  "Kind, Compassionate and Tenderhearted",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Rakeed",
+                        "arabic":  "راقد",
+                        "meaning":  "Rakeed is an Arabic name for boys that means serene, tranquil, calm.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Ramidha",
+                        "arabic":  "رميض",
+                        "meaning":  "White rose",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Raoofah",
+                        "arabic":  "رفح",
+                        "meaning":  "Raoofah is an Arabic name for girls that menas merciful, compassionate, tender-hearted.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Rashiqah",
+                        "arabic":  "رشيقه",
+                        "meaning":  "Rashiqah is an Arabic name for girls that means graceful, nimble, slim, slender.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Rawan",
+                        "arabic":  "روان",
+                        "meaning":  "Sensitive",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Rayyis",
+                        "arabic":  "رييس",
+                        "meaning":  "Rayyis is an Arabic name for boys that means chief, leader, commander.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Reema",
+                        "arabic":  "ريما",
+                        "meaning":  "White antalope",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Ridhwan",
+                        "arabic":  "رضوان",
+                        "meaning":  "Acceptance, Good will, Name of the keeper of the Gates of Heaven",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Riyad",
+                        "arabic":  "رياض",
+                        "meaning":  "Gardens",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Roobi",
+                        "arabic":  "روبي",
+                        "meaning":  "Ruby, pearl.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Rubay",
+                        "arabic":  "روبي",
+                        "meaning":  "She was the daughter of Muawwiz and a companion of the Prophet PBUH from her young age.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Rukhsaar",
+                        "arabic":  "رخصر",
+                        "meaning":  "Cheek, Face.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Rushan",
+                        "arabic":  "روشان",
+                        "meaning":  "Illuminated",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Saabir",
+                        "arabic":  "صابر",
+                        "meaning":  "One who patienly and stoically edures al hardships and diffichlties, title of Ayyoob(peace be upon him).",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Saaiq",
+                        "arabic":  "سايق",
+                        "meaning":  "He who drives on the right path",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Sabaha",
+                        "arabic":  "صباحا",
+                        "meaning":  "Morning, Dawn, Beautiful",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Sabiqa",
+                        "arabic":  "سابقة",
+                        "meaning":  "First, winner, fem. of Sabiq.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Sadan",
+                        "arabic":  "سادن",
+                        "meaning":  "Happy, fortunate, glad (happy)",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Saduh",
+                        "arabic":  "صادوه",
+                        "meaning":  "Singer, singing.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Safiyy",
+                        "arabic":  "صافي",
+                        "meaning":  "Chosen One",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Saheim",
+                        "arabic":  "سحيم",
+                        "meaning":  "Warrior",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Saiful-azman",
+                        "arabic":  "سيفعلزما",
+                        "meaning":  "Sword of dream",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Sakhir",
+                        "arabic":  "صخير",
+                        "meaning":  "He who wins heart.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Saleena",
+                        "arabic":  "صلينا",
+                        "meaning":  "Moon",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Salsabeel",
+                        "arabic":  "سلسبيل",
+                        "meaning":  "A fountain in Paradise, spring in Jannah",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Sameenah",
+                        "arabic":  "سميناه",
+                        "meaning":  "Valuable, costly, precious, priceless excellent, Overweight, fat, fem. of Smeen.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Samit",
+                        "arabic":  "سميت",
+                        "meaning":  "Quiet",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Sandah",
+                        "arabic":  "سنده",
+                        "meaning":  "Sandah is an Arabic name for girls that means to depend upon, to refer to. It also means to go up a mountain",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Saqif",
+                        "arabic":  "ثقيف",
+                        "meaning":  "Proficient, skilful.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Sarima",
+                        "arabic":  "صارمة",
+                        "meaning":  "Brave, Strong and Courageous | Wise, Wisdom and Decisiveness",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Satila",
+                        "arabic":  "ستيلا",
+                        "meaning":  "Royal.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Sayah",
+                        "arabic":  "صياح",
+                        "meaning":  "Shade, shadow",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Seif-al-din",
+                        "arabic":  "سيفعلدن",
+                        "meaning":  "Sword of the faith",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Shaaz",
+                        "arabic":  "شاذ",
+                        "meaning":  "Unique, One in many",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Shadee",
+                        "arabic":  "شادي",
+                        "meaning":  "Singing sweetly",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Shafiqah",
+                        "arabic":  "شفيقه",
+                        "meaning":  "Compassionate, sympathetic, tender",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Shaheer",
+                        "arabic":  "شهير",
+                        "meaning":  "Well-Known",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Shahrin",
+                        "arabic":  "شهرين",
+                        "meaning":  "Month. Shahrin, the fully inflected form of Shahr appears in verse 3 of surat al-Qadr (no. 97).",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Shaira",
+                        "arabic":  "شاعرة",
+                        "meaning":  "Poetess, endowed with deep insight or intuition, fem. of Shair.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Shalal",
+                        "arabic":  "شلل",
+                        "meaning":  "Shalal is an Arabic name for girls that means waterfall.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Shamis",
+                        "arabic":  "شمس",
+                        "meaning":  "Shamis is an Arabic name boys that means bright, sunlit.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Shanze",
+                        "arabic":  "شينز",
+                        "meaning":  "Rose.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Sharfan",
+                        "arabic":  "شرفان",
+                        "meaning":  "Sharfan is an Arabic name for boys that means honorable, noble, high in status.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Shawq",
+                        "arabic":  "شوق",
+                        "meaning":  "Longing",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Sheba",
+                        "arabic":  "شبة",
+                        "meaning":  "Kingdom in arabia",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Sheyla",
+                        "arabic":  "شيلى",
+                        "meaning":  "Pine tree",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Shoulah",
+                        "arabic":  "سهوله",
+                        "meaning":  "Shoula is the Persian pronunciation of the Arabic word Shu`lah, which means flame.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Shukriyah",
+                        "arabic":  "شكريه",
+                        "meaning":  "Of thanks",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Siddeeq",
+                        "arabic":  "صديق",
+                        "meaning":  "Just, sincere, a true friend, one who is true in word",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Simmah",
+                        "arabic":  "سماه",
+                        "meaning":  "Simmah is an Arabic name for girls that means mark, sign, token, attribute, trait.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Sohaib",
+                        "arabic":  "صهيب",
+                        "meaning":  "Reddish or Sandy (Hair)",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Subah-uddin",
+                        "arabic":  "صباحدن",
+                        "meaning":  "Beautiful (person) of the religion (Islam).",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Suhaid",
+                        "arabic":  "زهيد",
+                        "meaning":  "Suhaid is an Arabic name for boys that means good-looking.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Sulaiman",
+                        "arabic":  "سليمان",
+                        "meaning":  "A Prophet, the biblical Solomon, son of Prophet Dawood.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Suml",
+                        "arabic":  "سمل",
+                        "meaning":  "Name of an early distinguished woman.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Sutait",
+                        "arabic":  "صوتية",
+                        "meaning":  "Sutait is an Arabic name for girls that means lady. It is the diminutive form of Sitt (lady, madam).",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Syammakh",
+                        "arabic":  "سيماخ",
+                        "meaning":  "High Position",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Taasees",
+                        "arabic":  "تاسيس",
+                        "meaning":  "Inception, foundation.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Tahannud",
+                        "arabic":  "تهاند",
+                        "meaning":  "Tahannud is an Arabic name for boys that means gentleness, friendliness.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Taima",
+                        "arabic":  "تيما",
+                        "meaning":  "Oasis in Northwest Arabia.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Talhah",
+                        "arabic":  "طلحه",
+                        "meaning":  "Kind of tree",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Tammaam",
+                        "arabic":  "تمام",
+                        "meaning":  "Generous,Sahabi",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Tara",
+                        "arabic":  "ترى",
+                        "meaning":  "Star",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Taseefa",
+                        "arabic":  "تسيف",
+                        "meaning":  "Smart, Clever",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Tawadud",
+                        "arabic":  "تودد",
+                        "meaning":  "Tawadud is an Arabic name for boys and girls that means love, affection.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Tayyiba",
+                        "arabic":  "طيبة",
+                        "meaning":  "Good, good-natured, sweet",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Thanaa",
+                        "arabic":  "ثناء",
+                        "meaning":  "Praise, applause, eulogy.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Tina",
+                        "arabic":  "تينا",
+                        "meaning":  "Clay",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Turan",
+                        "arabic":  "توران",
+                        "meaning":  "Brave.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Ukkashah",
+                        "arabic":  "عكاشه",
+                        "meaning":  "Web, Cobweb, Spider web.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Ummul-khair",
+                        "arabic":  "أملكهر",
+                        "meaning":  "Nice mother",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Usman",
+                        "arabic":  "عثمان",
+                        "meaning":  "The young of a lark, A nice pen (a literary person), name of the third Caliph of Islam.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Vina",
+                        "arabic":  "فينا",
+                        "meaning":  "Vina is a Persian name for girls that means perception, recognition.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Wadaan",
+                        "arabic":  "ودان",
+                        "meaning":  "Prosperous.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Wafii",
+                        "arabic":  "وفي",
+                        "meaning":  "Perfect, Keeps promises, Capable of paying debt",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Wahid-uddin",
+                        "arabic":  "وهددن",
+                        "meaning":  "Unique (manifestation) of the religion (Islam).",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Wakalat",
+                        "arabic":  "وكالة",
+                        "meaning":  "Advocacy, Agency",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Waniya",
+                        "arabic":  "ونية",
+                        "meaning":  "Gift of Allah (swt), \tPearl.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Wasaf",
+                        "arabic":  "وصف",
+                        "meaning":  "full of qualities",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Wasiyy",
+                        "arabic":  "وصيي",
+                        "meaning":  "An executor, administrator (of a will), preceptor.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Wilan",
+                        "arabic":  "والأن",
+                        "meaning":  "Friendship, affection.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Yaeesh",
+                        "arabic":  "يعيش",
+                        "meaning":  "Bin al-Jahm was a narrator of Hadith.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Yaqaazah",
+                        "arabic":  "يقظه",
+                        "meaning":  "Watchful, Providant",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Yasm",
+                        "arabic":  "يسم",
+                        "meaning":  "Persian and Arabic for the jasmine flower. Singular form of Yasmin.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Yumnaat",
+                        "arabic":  "يمنات",
+                        "meaning":  "Yumnaat is an Arabic name for girls that means blessings, blessedness.",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Zaamat",
+                        "arabic":  "ذمة",
+                        "meaning":  "Power, Authority, Command, Glory, Honour",
+                        "gender":  "female"
+                    },
+                    {
+                        "name":  "Zafrul",
+                        "arabic":  "زفرل",
+                        "meaning":  "Honest, Reliable and very ambitous",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Zahl",
+                        "arabic":  "زحل",
+                        "meaning":  "Zahl is an Arabic name for boys that means sureness of the heart, confidence, distance from evil and danger.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Zaka",
+                        "arabic":  "زكى",
+                        "meaning":  "Intelligent",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Zamaair",
+                        "arabic":  "ذمار",
+                        "meaning":  "Arabic for hearts, minds, consciences.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Zarang",
+                        "arabic":  "زارنج",
+                        "meaning":  "Clever.",
+                        "gender":  "male"
+                    },
+                    {
+                        "name":  "Zarmast",
+                        "arabic":  "زرمسة",
+                        "meaning":  "Zar - Gold, Mast - Excitement",
+                        "gender":  "male"
+                    }
+                ]
+}

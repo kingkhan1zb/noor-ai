@@ -95,6 +95,8 @@ flutter:
     - assets/seed/qasas_anbiya.json
     - assets/seed/wudu_namaz_guide.json
     - assets/seed/asma_ul_husna.json
+    - assets/seed/learning_quiz.json
+    - assets/seed/islamic_baby_names.json
     - assets/seed/hajj_umrah_guide.json
     - assets/seed/janazah_guide.json
     - assets/seed/seerah_timeline.json

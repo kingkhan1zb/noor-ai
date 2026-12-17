@@ -23,6 +23,7 @@ import '../widgets/noor_ornaments.dart';
 import 'about/about_screen.dart';
 import 'about/feedback_screen.dart';
 import 'about/privacy_screen.dart';
+import 'community/dua_board_screen.dart';
 import 'community/halaqah_list_screen.dart';
 import 'kids/kids_home_screen.dart';
 import 'security/family_screen.dart';
@@ -746,6 +747,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(builder: (_) => const HalaqahListScreen()),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              SoftCard(
+                padding: EdgeInsets.zero,
+                child: ListTile(
+                  leading: const Icon(Icons.volunteer_activism_outlined),
+                  title: Text(strings.t('dua.title')),
+                  subtitle: Text(strings.t('dua.boardSubtitle')),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const DuaBoardScreen()),
                   ),
                 ),
               ),

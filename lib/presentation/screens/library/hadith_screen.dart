@@ -11,6 +11,7 @@ import '../../../core/theme/noor_icons.dart';
 import '../../widgets/noor_ornaments.dart';
 import 'hadith_detail_screen.dart';
 import '../qasas/qasas_screen.dart';
+import '../learning/learning_hub_screen.dart';
 import 'janazah_guide_screen.dart';
 import 'seerah_timeline_screen.dart';
 
@@ -194,6 +195,7 @@ class _HadithScreenState extends State<HadithScreen> {
               final route = switch (value) {
                 'janazah' => MaterialPageRoute<void>(builder: (_) => const JanazahGuideScreen()),
                 'qasas' => MaterialPageRoute<void>(builder: (_) => const QasasScreen()),
+                'learning' => MaterialPageRoute<void>(builder: (_) => const LearningHubScreen()),
                 _ => MaterialPageRoute<void>(builder: (_) => const SeerahTimelineScreen()),
               };
               Navigator.of(context).push(route);
@@ -231,6 +233,18 @@ class _HadithScreenState extends State<HadithScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(context.strings.t('qasas.title')),
+                    ),
+                  ],
+                ),
+              ),
+              PopupMenuItem<String>(
+                value: 'learning',
+                child: Row(
+                  children: <Widget>[
+                    Icon(Icons.school_outlined, size: 20, color: noor.goldInk),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(context.strings.t('learning.hubTitle')),
                     ),
                   ],
                 ),
