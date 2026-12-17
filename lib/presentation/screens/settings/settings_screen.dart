@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/l10n/noor_l10n.dart';
+import '../../../core/l10n/phase5_strings.dart';
 import '../../../core/l10n/settings_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/sources/quran_translation_source.dart';
@@ -12,6 +13,8 @@ import '../../widgets/noor_ornaments.dart';
 import '../about/about_screen.dart';
 import '../about/privacy_screen.dart';
 import '../profile_screen.dart';
+import 'accessibility_tile.dart';
+import 'download_manager_screen.dart';
 import 'fiqh_school_tile.dart';
 
 /// One place for appearance, language, reading preferences and account links.
@@ -289,6 +292,21 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 22),
             const FiqhSchoolTile(),
+            const SizedBox(height: 12),
+            const AccessibilityTile(),
+            const SizedBox(height: 12),
+            SoftCard(
+              padding: EdgeInsets.zero,
+              child: ListTile(
+                leading: const Icon(Icons.download_outlined),
+                title: Text(context.p5('downloads.hubCard')),
+                subtitle: Text(context.p5('downloads.hubCardBody')),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const DownloadManagerScreen()),
+                ),
+              ),
+            ),
             const SizedBox(height: 22),
             SectionHeader(
               title: s('settings.reminders'),

@@ -16,6 +16,8 @@ import 'data/sources/llm_client.dart';
 import 'data/sources/preferences_store.dart';
 import 'data/sources/supabase_media_source.dart';
 import 'data/sources/supabase_study_data_source.dart';
+import 'domain/repositories/quran_repository.dart';
+import 'state/accessibility_controller.dart';
 import 'state/ai_controller.dart';
 import 'state/audio_controller.dart';
 import 'state/auth_controller.dart';
@@ -48,6 +50,7 @@ class _NoorAppState extends State<NoorApp> {
   late final MediaController _media;
   late final LocaleController _locale;
   late final DisplayController _display;
+  late final AccessibilityController _accessibility;
   StreamSubscription<void>? _remoteChanges;
   bool _remoteSync = false;
 
@@ -92,6 +95,7 @@ class _NoorAppState extends State<NoorApp> {
     );
     _locale = LocaleController(widget.bootstrap.preferences);
     _display = DisplayController();
+    _accessibility = AccessibilityController();
     _auth.start();
     _study.loadQuran();
     _media.load();
@@ -119,6 +123,7 @@ class _NoorAppState extends State<NoorApp> {
     }
     _locale.dispose();
     _display.dispose();
+    _accessibility.dispose();
     _media.dispose();
     _auth.dispose();
     _ai.dispose();
@@ -134,6 +139,26 @@ class _NoorAppState extends State<NoorApp> {
         _ => ThemeMode.system,
       };
 
+  /// Stronger outlines and text colours when high contrast is on.
+  /// The Noor palette itself is kept, only its ink is pushed to pure
+  /// black/white for readability.
+  ThemeData _contrast(ThemeData base, bool enabled) {
+    if (!enabled) return base;
+    final ink = base.brightness == Brightness.light ? Colors.black : Colors.white;
+    final noor = base.extension<NoorTheme>();
+    return base.copyWith(
+      colorScheme: base.colorScheme.copyWith(
+        onSurface: ink,
+        onSurfaceVariant: ink,
+        outline: ink,
+        outlineVariant: ink.withValues(alpha: 0.7),
+      ),
+      extensions: <ThemeExtension<dynamic>>[
+        if (noor != null) noor.copyWith(goldInk: ink, accent: ink),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -146,34 +171,45 @@ class _NoorAppState extends State<NoorApp> {
         ChangeNotifierProvider.value(value: _media),
         ChangeNotifierProvider.value(value: _locale),
         ChangeNotifierProvider.value(value: _display),
+        ChangeNotifierProvider.value(value: _accessibility),
         Provider<ReminderService>.value(value: widget.bootstrap.reminders),
         Provider<PreferencesStore>.value(value: widget.bootstrap.preferences),
+        Provider<QuranRepository>.value(value: _quran),
       ],
-      child: Consumer3<SettingsController, LocaleController, DisplayController>(
-        builder: (context, settings, locale, display, _) {
+      child: Consumer4<SettingsController, LocaleController, DisplayController,
+          AccessibilityController>(
+        builder: (context, settings, locale, display, accessibility, _) {
           final strings = NoorStrings(locale.language);
           final seed = display.dynamicColor ? display.seed : null;
           return MaterialApp(
             debugShowCheckedModeBanner: false,
             title: 'Noor AI',
-            theme: buildTheme(Brightness.light, seed: seed),
-            darkTheme: buildTheme(
-              Brightness.dark,
-              amoled: display.amoledDark,
-              seed: seed,
+            theme: _contrast(buildTheme(Brightness.light, seed: seed), accessibility.highContrast),
+            darkTheme: _contrast(
+              buildTheme(Brightness.dark, amoled: display.amoledDark, seed: seed),
+              accessibility.highContrast,
             ),
             themeMode: _themeMode(settings.themeMode),
             locale: locale.language.locale,
             supportedLocales:
                 AppLanguage.values.map((language) => language.locale).toList(growable: false),
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
-            builder: (context, child) => NoorLocalizations(
-              strings: strings,
-              child: Directionality(
-                textDirection: strings.isRtl ? TextDirection.rtl : TextDirection.ltr,
-                child: child ?? const SizedBox.shrink(),
-              ),
-            ),
+            builder: (context, child) {
+              final media = MediaQuery.of(context);
+              return MediaQuery(
+                data: media.copyWith(
+                  textScaler: TextScaler.linear(accessibility.textScale),
+                  highContrast: accessibility.highContrast,
+                ),
+                child: NoorLocalizations(
+                  strings: strings,
+                  child: Directionality(
+                    textDirection: strings.isRtl ? TextDirection.rtl : TextDirection.ltr,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
+                ),
+              );
+            },
             home: AppGate(preferences: widget.bootstrap.preferences),
           );
         },

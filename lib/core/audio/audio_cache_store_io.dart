@@ -135,4 +135,22 @@ class AudioCacheStore {
     if (index[reciterId]?.isEmpty ?? false) index.remove(reciterId);
     await _saveIndex();
   }
+
+  /// Bytes stored per ayah for [reciterId], keyed by global ayah number.
+  ///
+  /// Reads the index once and stats each file, so the download manager can
+  /// show per-surah sizes without one query per surah.
+  Future<Map<int, int>> sizesByAyah(String reciterId) async {
+    final index = await _loadIndex();
+    final files = index[reciterId];
+    if (files == null) return <int, int>{};
+    final sizes = <int, int>{};
+    for (final ayah in files.keys) {
+      final number = int.tryParse(ayah);
+      if (number == null) continue;
+      final file = await _audioFile(reciterId, number);
+      if (await file.exists()) sizes[number] = await file.length();
+    }
+    return sizes;
+  }
 }

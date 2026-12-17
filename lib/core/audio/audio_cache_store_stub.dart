@@ -21,4 +21,6 @@ class AudioCacheStore {
   }
 
   Future<void> delete(String reciterId, int globalAyahNumber) async {}
+
+  Future<Map<int, int>> sizesByAyah(String reciterId) async => <int, int>{};
 }

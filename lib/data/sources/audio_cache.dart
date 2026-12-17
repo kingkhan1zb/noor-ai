@@ -144,6 +144,10 @@ class AudioCache {
     }
   }
 
+  /// Bytes stored per ayah for [reciterId], keyed by global ayah number.
+  Future<Map<int, int>> sizesByAyah(String reciterId) =>
+      _store.sizesByAyah(reciterId);
+
   /// Releases the underlying HTTP client.
   void dispose() => _client.close();
 }

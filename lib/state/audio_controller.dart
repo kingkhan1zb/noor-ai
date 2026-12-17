@@ -419,6 +419,10 @@ class AudioController extends ChangeNotifier implements RecitationCommands {
     _notify();
   }
 
+  /// Bytes cached per ayah for the current reciter, so the download manager
+  /// can show per-surah sizes in one pass.
+  Future<Map<int, int>> cachedSizesByAyah() => _audioCache.sizesByAyah(_reciter.id);
+
   Future<void> _playCurrent({bool autoPlay = true}) async {
     final verse = _queue[_index];
     final player = _player;
